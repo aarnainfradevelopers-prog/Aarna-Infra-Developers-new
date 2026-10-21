@@ -1,5 +1,16 @@
 
 import Link from "next/link";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaLinkedinIn,
+  FaWhatsapp,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaArrowRight,
+} from "react-icons/fa";
 import Container from "./Container";
 import CurrentYear from "./CurrentYear";
 
@@ -28,28 +39,35 @@ const featuredProjects = [
 ];
 
 const locations = [
-  { label: "Shadnagar", href: "/open-plots-in-shadnagar" },
-  { label: "Kothur", href: "/open-plots-in-kothur" },
-  { label: "Kadthal", href: "/open-plots-in-kadthal" },
-  { label: "Sadashivpet", href: "/open-plots-in-sadashivpet" },
+  { label: "Open Plots in Shadnagar", href: "/open-plots-in-shadnagar" },
+  { label: "Open Plots in Kothur", href: "/open-plots-in-kothur" },
+  { label: "Open Plots in Kadthal", href: "/open-plots-in-kadthal" },
+  {
+    label: "Open Plots in Sadashivpet",
+    href: "/open-plots-in-sadashivpet",
+  },
 ];
 
 const socials = [
   {
     label: "Facebook",
     href: "https://www.facebook.com/aarnainfradevelopers",
+    icon: FaFacebookF,
   },
   {
     label: "Instagram",
     href: "https://www.instagram.com/aarnainfradevelopers/",
+    icon: FaInstagram,
   },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@aarnainfradevelopers",
+    icon: FaYoutube,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
+    icon: FaLinkedinIn,
   },
 ];
 
@@ -61,64 +79,64 @@ function FooterLinks({
   links: { label: string; href: string }[];
 }) {
   return (
-    <div>
-      <h2 className="text-base font-extrabold text-white sm:text-lg">
+    <nav aria-label={title}>
+      <h2 className="text-base font-extrabold tracking-wide text-white sm:text-lg">
         {title}
       </h2>
 
-      <div className="mb-5 mt-3 h-1 w-12 rounded-full bg-[#FFFF00]" />
+      <div
+        aria-hidden="true"
+        className="mb-5 mt-3 h-1 w-12 rounded-full bg-[#FFFF00]"
+      />
 
       <ul className="space-y-3">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="group inline-flex items-start gap-2 text-sm leading-6 text-white/70 transition hover:text-[#FFFF00]"
+              className="group inline-flex items-start gap-2 text-sm leading-6 text-white/70 transition-colors duration-200 hover:text-[#FFFF00]"
             >
-              <span
+              <FaArrowRight
                 aria-hidden="true"
-                className="mt-0.5 text-[#FFFF00] transition-transform group-hover:translate-x-1"
-              >
-                →
-              </span>
-              {link.label}
+                className="mt-1.5 shrink-0 text-[10px] text-[#FFFF00] transition-transform duration-200 group-hover:translate-x-1"
+              />
+              <span>{link.label}</span>
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#183323] text-white">
-      {/* Decorative brand accents */}
+    <footer className="relative isolate overflow-hidden bg-[#183323] text-white">
+      {/* Decorative background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#FFFF00]/5 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-[#FFFF00]/5 blur-3xl"
       />
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-[#800000]/30 blur-3xl"
+        className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-[#800000]/25 blur-3xl"
       />
 
       <Container className="relative py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          {/* Company information */}
+          {/* Brand and contact information */}
           <div>
             <Link
               href="/"
               aria-label="Aarna Infra Developers homepage"
-              className="inline-flex items-center gap-3"
+              className="group inline-flex items-center gap-3"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-xl font-black text-[#800000]">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFFF00] text-2xl font-black text-[#183323] shadow-lg transition-transform duration-300 group-hover:scale-105">
                 A
               </span>
 
               <span>
-                <span className="block text-lg font-black text-white">
+                <span className="block text-lg font-black tracking-wide text-white">
                   Aarna Infra
                 </span>
                 <span className="mt-0.5 block text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
@@ -129,122 +147,158 @@ export default function Footer() {
 
             <div className="mt-5 h-1 w-14 rounded-full bg-[#FFFF00]" />
 
-            <p className="mt-5 text-sm leading-7 text-white/70">
-              Aarna Infra Developers helps property buyers explore open
-              plots, farm lands, apartments, villas and residential
-              property options around Hyderabad.
+            <p className="mt-5 max-w-sm text-sm leading-7 text-white/70">
+              Aarna Infra Developers helps property buyers explore
+              residential plots, open plots, farm lands, apartments and
+              villas around Hyderabad. Connect with our team to learn
+              more about available projects, locations and property
+              options.
             </p>
 
-            <h3 className="mt-6 text-sm font-extrabold text-white">
+            <h2 className="mt-6 text-sm font-extrabold text-white">
               Contact Our Team
-            </h3>
+            </h2>
 
-            <ul className="mt-3 space-y-3 text-sm text-white/75">
+            <ul className="mt-4 space-y-4 text-sm">
               <li>
-                <span className="text-white/50">Mobile: </span>
                 <a
                   href="tel:+919959354255"
-                  className="transition hover:text-[#FFFF00]"
+                  className="group inline-flex items-center gap-3 text-white/75 transition hover:text-[#FFFF00]"
+                  aria-label="Call Aarna Infra at 9959354255"
                 >
-                  +91 99593 54255
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#FFFF00] transition group-hover:border-[#FFFF00]/50">
+                    <FaPhoneAlt aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-white/45">
+                      Mobile
+                    </span>
+                    <span className="mt-1 block font-semibold">
+                      +91 99593 54255
+                    </span>
+                  </span>
                 </a>
               </li>
 
               <li>
-                <span className="text-white/50">Phone: </span>
                 <a
                   href="tel:+917337317289"
-                  className="transition hover:text-[#FFFF00]"
+                  className="group inline-flex items-center gap-3 text-white/75 transition hover:text-[#FFFF00]"
+                  aria-label="Call Aarna Infra at 7337317289"
                 >
-                  +91 73373 17289
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#FFFF00] transition group-hover:border-[#FFFF00]/50">
+                    <FaPhoneAlt aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-white/45">
+                      Phone
+                    </span>
+                    <span className="mt-1 block font-semibold">
+                      +91 73373 17289
+                    </span>
+                  </span>
                 </a>
               </li>
 
-              <li className="break-words">
-                <span className="text-white/50">Email: </span>
+              <li>
                 <a
                   href="mailto:info@aarnainfradevelopers.com"
-                  className="transition hover:text-[#FFFF00]"
+                  className="group inline-flex items-center gap-3 break-all text-white/75 transition hover:text-[#FFFF00]"
                 >
-                  info@aarnainfradevelopers.com
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#FFFF00] transition group-hover:border-[#FFFF00]/50">
+                    <FaEnvelope aria-hidden="true" />
+                  </span>
+                  <span className="text-sm">
+                    info@aarnainfradevelopers.com
+                  </span>
                 </a>
               </li>
             </ul>
 
-            <div className="mt-6">
-              <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-white/50">
-                Follow Aarna Infra
-              </h3>
+            {/* Social media */}
+            <h2 className="mb-3 mt-7 text-xs font-bold uppercase tracking-[0.16em] text-white/55">
+              Follow Us
+            </h2>
 
-              <ul className="flex flex-wrap gap-2">
-                {socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      aria-label={social.label}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold text-white/80 transition hover:border-[#FFFF00] hover:bg-[#FFFF00] hover:text-[#183323]"
-                    >
-                      {social.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="flex flex-wrap gap-3">
+              {socials.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow Aarna Infra Developers on ${label}`}
+                    title={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-1 hover:border-[#FFFF00] hover:bg-[#FFFF00] hover:text-[#183323]"
+                  >
+                    <Icon aria-hidden="true" size={17} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Useful links */}
+          {/* Quick links */}
           <FooterLinks title="Quick Links" links={usefulLinks} />
 
-          {/* Project links */}
+          {/* Featured projects */}
           <FooterLinks
             title="Featured Projects"
             links={featuredProjects}
           />
 
-          {/* Location links and enquiry */}
+          {/* Locations and enquiry */}
           <div>
             <FooterLinks
               title="Explore Locations"
               links={locations}
             />
 
-            <div className="mt-7 rounded-2xl border border-white/10 bg-white/5 p-5">
-              <h3 className="text-base font-extrabold text-white">
-                Looking for a Property?
-              </h3>
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-xl">
+              <span className="inline-flex items-center rounded-full border border-[#FFFF00]/25 bg-[#FFFF00]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FFFF00]">
+                Property Enquiry
+              </span>
+
+              <h2 className="mt-4 text-lg font-extrabold text-white">
+                Find Your Ideal Property
+              </h2>
 
               <p className="mt-2 text-sm leading-6 text-white/65">
-                Tell us your preferred location and property type.
+                Looking for plots, farm lands, apartments or villas?
+                Tell our team what you need.
               </p>
 
               <Link
                 href="/contact"
-                className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#FFFF00] px-4 py-3 text-sm font-extrabold text-[#183323] transition hover:bg-yellow-300"
+                className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#FFFF00] px-4 py-3 text-sm font-extrabold text-[#183323] transition duration-300 hover:-translate-y-0.5 hover:bg-yellow-300"
               >
                 Send an Enquiry
-                <span aria-hidden="true">→</span>
+                <FaArrowRight aria-hidden="true" size={12} />
               </Link>
 
               <a
-                href="https://wa.me/919959354255"
+                href="https://wa.me/919959354255?text=Hi%20Aarna%20Infra%20Developers%2C%20I%20am%20interested%20in%20your%20properties."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-4 py-3 text-sm font-bold text-white transition hover:border-[#FFFF00] hover:text-[#FFFF00]"
+                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 px-4 py-3 text-sm font-bold text-white transition duration-300 hover:border-[#25D366] hover:bg-[#25D366]/10"
               >
-                WhatsApp Us ↗
+                <FaWhatsapp
+                  aria-hidden="true"
+                  className="text-[#25D366]"
+                  size={18}
+                />
+                Chat on WhatsApp
               </a>
             </div>
           </div>
         </div>
       </Container>
 
-      {/* Copyright and legal links */}
-      <div className="relative border-t border-white/10">
+      {/* Copyright and legal navigation */}
+      <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-3 py-5 text-center sm:flex-row sm:text-left">
           <p className="text-xs leading-6 text-white/55">
-          © <CurrentYear />{" "}
+            © <CurrentYear />{" "}
             <Link
               href="/"
               className="font-bold text-white transition hover:text-[#FFFF00]"
@@ -254,7 +308,10 @@ export default function Footer() {
             . All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
+          <nav
+            aria-label="Legal links"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs"
+          >
             <Link
               href="/privacy-policy"
               className="text-white/60 transition hover:text-[#FFFF00]"
@@ -268,7 +325,7 @@ export default function Footer() {
             >
               Terms of Service
             </Link>
-          </div>
+          </nav>
         </Container>
       </div>
     </footer>
