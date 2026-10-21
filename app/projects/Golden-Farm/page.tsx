@@ -859,7 +859,7 @@ export default function GoldenFarmPage() {
                 Project Video
               </div>
               <video controls className="aspect-video w-full bg-black" preload="metadata">
-                <source src="/assets/img/videos/Golden-Farm.mp4" type="video/mp4" />
+                {/* <source src="/assets/img/videos/Golden-Farm.mp4" type="video/mp4" /> */}
                 Your browser does not support the video tag.
               </video>
             </div>
