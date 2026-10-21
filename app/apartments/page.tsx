@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/apartments.html`;
+const pageUrl = `${siteUrl}/apartments`;
 
 export const metadata: Metadata = {
   title:

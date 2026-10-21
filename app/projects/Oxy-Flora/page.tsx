@@ -1,122 +1,17 @@
+// app/projects/Oxy-Flora/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 
+/* ============================================================
+   CONSTANTS
+   ============================================================ */
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Oxy-Flora`;
 
 /* ============================================================
-   SEO METADATA
-   ============================================================ */
-export const metadata: Metadata = {
-  title:
-    "Oxy Flora — Farm Lands in Nednur near Pharma City, Srisailam Highway | Aarna Infra",
-  description:
-    "Buy premium managed farm lands at Oxy Flora, Nednur on Srisailam Highway near Pharma City, Kandukur. Phase-1: 8.22 acres of red sandy soil, proposed 30-acre gated community. Plots 2–5 Guntas (242–605 sq.yds) with drip irrigation, electricity, 20 fruit shrubs & 5 lush green trees per plot. 24x7 security, farmhouse engineering support, weekend cottages. Book a site visit.",
-  keywords: [
-    // Head terms
-    "farm lands in Hyderabad",
-    "farm lands near Hyderabad",
-    "farm lands for sale Hyderabad",
-    "managed farm lands Hyderabad",
-    "farm plots near Srisailam Highway",
-    "farm lands Nednur",
-    "farm lands Kandukur",
-    "farm land near Pharma City",
-    "farm land investment Hyderabad",
-    "weekend farm house plots Hyderabad",
-
-    // Project
-    "Oxy Flora",
-    "Oxy Flora farm lands",
-    "Oxy Flora Nednur",
-    "Oxy Flora Hyderabad",
-    "Oxy Flora farm lands price",
-    "Oxy Flora layout",
-    "Oxy Flora 8.22 acres",
-    "Oxy Flora 30 acres",
-    "Oxy Flora gated community",
-
-    // Location long-tail
-    "farm lands near RGIA airport",
-    "farm lands near ORR Exit 14",
-    "farm lands near Electronic City",
-    "farm lands near Foxconn Hyderabad",
-    "farm lands near Wipro TCS Amazon",
-    "farm lands near Maisigandi Temple",
-    "farm lands near LB Nagar",
-    "farm lands near Medical College",
-    "farm lands near Pharma City green zone",
-
-    // Buyer intent
-    "buy farm land near Hyderabad",
-    "farm land investment guide Hyderabad",
-    "managed farm land for weekend home",
-    "farm house plots near Hyderabad",
-    "2 to 5 guntas farm plots Hyderabad",
-    "sandy soil farm land Hyderabad",
-    "drip irrigation farm plots Hyderabad",
-    "farm land with electricity Hyderabad",
-    "gated farm land community Hyderabad",
-
-    // Brand
-    "Aarna Infra Developers",
-    "Aarna Infra farm lands",
-    "Aarna Infra Oxy Flora",
-  ],
-  authors: [{ name: "Aarna Infra Developers" }],
-  creator: "Aarna Infra Developers",
-  publisher: "Aarna Infra Developers",
-  category: "Real Estate",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title:
-      "Oxy Flora — Managed Farm Lands in Nednur near Pharma City | Aarna Infra",
-    description:
-      "8.22-acre Phase-1 + proposed 30-acre gated community of farm lands at Nednur, Srisailam Highway. 2–5 Guntas plots with drip irrigation, 20 fruit shrubs & 5 lush trees per plot.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    type: "website",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${siteUrl}/assets/img/projects/farmlands/Oxy-Flora-1.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Oxy Flora farm lands in Nednur, Srisailam Highway — Aarna Infra Developers",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Oxy Flora — Farm Lands near Pharma City, Hyderabad | Aarna Infra",
-    description:
-      "8.22-acre + proposed 30-acre gated farm land community. 2–5 Guntas plots, drip irrigation, 20 fruit shrubs & 5 lush trees per plot.",
-    images: [`${siteUrl}/assets/img/projects/farmlands/Oxy-Flora-1.jpg`],
-    site: "@Aarnainfradev",
-  },
-  icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/apple-touch-icon.png",
-  },
-  verification: {
-    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
-  },
-};
-
-/* ============================================================
-   STATIC DATA
+   STATIC DATA — module scope, computed once
    ============================================================ */
 const images = [
   {
@@ -139,7 +34,7 @@ const images = [
     src: "/assets/img/projects/farmlands/Oxy-Flora-5.jpg",
     alt: "Oxy Flora farm lands layout Nednur Kandukur",
   },
-];
+] as const;
 
 const summary = [
   { label: "Location", value: "Nednur, Srisailam Highway" },
@@ -151,7 +46,7 @@ const summary = [
   { label: "Soil Type", value: "Red Sandy Soil" },
   { label: "Per Plot", value: "20 Fruit Shrubs + 5 Lush Trees" },
   { label: "Utilities", value: "Drip Irrigation + Electricity" },
-];
+] as const;
 
 const amenities = [
   { icon: "🏡", label: "Customised Farmhouses" },
@@ -163,7 +58,7 @@ const amenities = [
   { icon: "💧", label: "Drip Irrigation" },
   { icon: "🎠", label: "Children's Play Area" },
   { icon: "⚡", label: "Electricity Provision" },
-];
+] as const;
 
 const highlights = [
   { icon: "✈", label: "RGIA (Airport) — 20 Min" },
@@ -175,14 +70,14 @@ const highlights = [
   { icon: "🛕", label: "Maisigandi Temple — 10 Min" },
   { icon: "🏢", label: "Wipro · TCS · Amazon — 15 Min" },
   { icon: "🌱", label: "Pharma City (Green) — 6 Min" },
-];
+] as const;
 
 const stats = [
   { value: "8.22", label: "Acres Phase-1" },
   { value: "2–5", label: "Guntas per Plot" },
   { value: "20+5", label: "Trees per Plot" },
   { value: "24x7", label: "Security & CCTV" },
-];
+] as const;
 
 const faqs = [
   {
@@ -217,10 +112,233 @@ const faqs = [
     q: "How do I book a site visit to Oxy Flora?",
     a: "Call us at +91 99593 54255, message on WhatsApp, or fill the site visit form on this page. Our team will coordinate your visit at your preferred date and time.",
   },
-];
+] as const;
+
+const timeSlots = Array.from({ length: 25 }, (_, i) => {
+  const total = 360 + i * 30;
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  const suffix = h < 12 ? "AM" : "PM";
+  const hh = ((h + 11) % 12) + 1;
+  return {
+    value: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
+    label: `${String(hh).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`,
+  };
+});
+
+const enquiryProjects = [
+  "Oxy Flora",
+  "Magadha",
+  "Golden City",
+  "Golden Terra",
+  "Green Meadows",
+  "The Prestige City",
+  "Prestige Spring Heights",
+  "Myscape Songs Of The Sun",
+  "SLN Sundaram Palm Villas",
+] as const;
 
 /* ============================================================
-   SERVER ACTIONS (Forms)
+   JSON-LD — built ONCE at module load
+   ============================================================ */
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    name: "Aarna Infra Developers",
+    url: siteUrl,
+    logo: `${siteUrl}/assets/img/Logo.jpg`,
+    image: `${siteUrl}/assets/img/Logo.jpg`,
+    telephone: "+91-9959354255",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Premnagar, Khairtabad",
+      addressLocality: "Hyderabad",
+      addressRegion: "Telangana",
+      postalCode: "500004",
+      addressCountry: "IN",
+    },
+    sameAs: [
+      "https://www.facebook.com/aarnainfradevelopers",
+      "https://twitter.com/Aarnainfradev",
+      "https://www.instagram.com/aarnainfradevelopers/",
+      "https://www.youtube.com/@aarnainfradevelopers",
+      "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: `${siteUrl}/projects`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Farm Lands",
+        item: `${siteUrl}/farmlands`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: "Oxy Flora",
+        item: pageUrl,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "Oxy Flora — Managed Farm Lands in Nednur, Hyderabad",
+    description:
+      "8.22-acre Phase-1 + proposed 30-acre gated farm land community at Nednur on Srisailam Highway near Pharma City, Kandukur. Plots 2–5 Guntas with drip irrigation, electricity, 20 fruit shrubs & 5 lush trees per plot.",
+    url: pageUrl,
+    image: images.map((i) => `${siteUrl}${i.src}`),
+    brand: { "@type": "Brand", name: "Aarna Infra Developers" },
+    category: "Farm Lands / Agricultural Plots",
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "INR",
+      url: pageUrl,
+      seller: { "@type": "Organization", name: "Aarna Infra Developers" },
+      areaServed: {
+        "@type": "Place",
+        name: "Nednur, Srisailam Highway, Telangana",
+      },
+    },
+    additionalProperty: [
+      { "@type": "PropertyValue", name: "Project Type", value: "Farm Lands" },
+      { "@type": "PropertyValue", name: "Plot Area", value: "2–5 Guntas" },
+      { "@type": "PropertyValue", name: "Phase-1", value: "8.22 Acres" },
+      { "@type": "PropertyValue", name: "Proposed Total", value: "30 Acres" },
+      { "@type": "PropertyValue", name: "Soil Type", value: "Red Sandy Soil" },
+    ],
+    amenityFeature: amenities.map((a) => ({
+      "@type": "LocationFeatureSpecification",
+      name: a.label,
+      value: true,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+].map((s) => JSON.stringify(s).replace(/</g, "\\u003c"));
+
+/* ============================================================
+   SEO METADATA
+   ============================================================ */
+export const metadata: Metadata = {
+  title:
+    "Oxy Flora — Farm Lands in Nednur near Pharma City, Srisailam Highway | Aarna Infra",
+  description:
+    "Buy premium managed farm lands at Oxy Flora, Nednur on Srisailam Highway near Pharma City, Kandukur. Phase-1: 8.22 acres of red sandy soil, proposed 30-acre gated community. Plots 2–5 Guntas (242–605 sq.yds) with drip irrigation, electricity, 20 fruit shrubs & 5 lush green trees per plot. 24x7 security, farmhouse engineering support, weekend cottages. Book a site visit.",
+  keywords: [
+    "farm lands in Hyderabad",
+    "farm lands near Hyderabad",
+    "farm lands for sale Hyderabad",
+    "managed farm lands Hyderabad",
+    "farm plots near Srisailam Highway",
+    "farm lands Nednur",
+    "farm lands Kandukur",
+    "farm land near Pharma City",
+    "farm land investment Hyderabad",
+    "weekend farm house plots Hyderabad",
+    "Oxy Flora",
+    "Oxy Flora farm lands",
+    "Oxy Flora Nednur",
+    "Oxy Flora Hyderabad",
+    "Oxy Flora farm lands price",
+    "Oxy Flora layout",
+    "Oxy Flora 8.22 acres",
+    "Oxy Flora 30 acres",
+    "Oxy Flora gated community",
+    "farm lands near RGIA airport",
+    "farm lands near ORR Exit 14",
+    "farm lands near Electronic City",
+    "farm lands near Foxconn Hyderabad",
+    "farm lands near Wipro TCS Amazon",
+    "farm lands near Maisigandi Temple",
+    "farm lands near LB Nagar",
+    "farm lands near Medical College",
+    "farm lands near Pharma City green zone",
+    "buy farm land near Hyderabad",
+    "farm land investment guide Hyderabad",
+    "managed farm land for weekend home",
+    "farm house plots near Hyderabad",
+    "2 to 5 guntas farm plots Hyderabad",
+    "sandy soil farm land Hyderabad",
+    "drip irrigation farm plots Hyderabad",
+    "farm land with electricity Hyderabad",
+    "gated farm land community Hyderabad",
+    "Aarna Infra Developers",
+    "Aarna Infra farm lands",
+    "Aarna Infra Oxy Flora",
+  ],
+  authors: [{ name: "Aarna Infra Developers" }],
+  creator: "Aarna Infra Developers",
+  publisher: "Aarna Infra Developers",
+  category: "Real Estate",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title:
+      "Oxy Flora — Managed Farm Lands in Nednur near Pharma City | Aarna Infra",
+    description:
+      "8.22-acre Phase-1 + proposed 30-acre gated community of farm lands at Nednur, Srisailam Highway. 2–5 Guntas plots with drip irrigation, 20 fruit shrubs & 5 lush trees per plot.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}${images[0].src}`,
+        width: 1200,
+        height: 630,
+        alt: "Oxy Flora farm lands in Nednur, Srisailam Highway — Aarna Infra Developers",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Oxy Flora — Farm Lands near Pharma City, Hyderabad | Aarna Infra",
+    description:
+      "8.22-acre + proposed 30-acre gated farm land community. 2–5 Guntas plots, drip irrigation, 20 fruit shrubs & 5 lush trees per plot.",
+    images: [`${siteUrl}${images[0].src}`],
+    site: "@Aarnainfradev",
+  },
+  icons: {
+    icon: "/assets/img/favicon.png",
+    apple: "/assets/img/apple-touch-icon.png",
+  },
+  verification: {
+    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
+  },
+};
+
+/* ============================================================
+   SERVER ACTIONS
    ============================================================ */
 async function submitSiteVisit(formData: FormData) {
   "use server";
@@ -234,7 +352,6 @@ async function submitSiteVisit(formData: FormData) {
     message: formData.get("textMessage"),
     submittedAt: new Date().toISOString(),
   };
-  // TODO: Save to CRM / DB / send email
   console.log("Site Visit Lead:", payload);
   redirect("/thank-you?type=site_visit");
 }
@@ -269,7 +386,7 @@ async function submitEnquiry(formData: FormData) {
 }
 
 /* ============================================================
-   SMALL HELPERS
+   HELPERS
    ============================================================ */
 function ArrowIcon() {
   return (
@@ -290,139 +407,21 @@ function ArrowIcon() {
   );
 }
 
-const timeSlots = Array.from({ length: 25 }, (_, i) => {
-  const total = 360 + i * 30; // 06:00 → 18:00
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  const suffix = h < 12 ? "AM" : "PM";
-  const hh = ((h + 11) % 12) + 1;
-  return {
-    value: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
-    label: `${String(hh).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`,
-  };
-});
-
 /* ============================================================
-   PAGE COMPONENT
+   PAGE
    ============================================================ */
 export default function OxyFloraPage() {
-  /* ---------- JSON-LD SCHEMAS ---------- */
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Aarna Infra Developers",
-    url: siteUrl,
-    logo: `${siteUrl}/assets/img/Logo.jpg`,
-    image: `${siteUrl}/assets/img/Logo.jpg`,
-    telephone: "+91-9959354255",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: "500004",
-      addressCountry: "IN",
-    },
-    sameAs: [
-      "https://www.facebook.com/aarnainfradevelopers",
-      "https://twitter.com/Aarnainfradev",
-      "https://www.instagram.com/aarnainfradevelopers/",
-      "https://www.youtube.com/@aarnainfradevelopers",
-      "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
-    ],
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Projects",
-        item: `${siteUrl}/projects`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Farm Lands",
-        item: `${siteUrl}/farmlands`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: "Oxy Flora",
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const listingSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: "Oxy Flora — Managed Farm Lands in Nednur, Hyderabad",
-    description:
-      "8.22-acre Phase-1 + proposed 30-acre gated farm land community at Nednur on Srisailam Highway near Pharma City, Kandukur. Plots 2–5 Guntas with drip irrigation, electricity, 20 fruit shrubs & 5 lush trees per plot.",
-    url: pageUrl,
-    image: images.map((i) => `${siteUrl}${i.src}`),
-    brand: { "@type": "Brand", name: "Aarna Infra Developers" },
-    category: "Farm Lands / Agricultural Plots",
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "INR",
-      url: pageUrl,
-      seller: { "@type": "Organization", name: "Aarna Infra Developers" },
-      areaServed: {
-        "@type": "Place",
-        name: "Nednur, Srisailam Highway, Telangana",
-      },
-    },
-    additionalProperty: [
-      { "@type": "PropertyValue", name: "Project Type", value: "Farm Lands" },
-      { "@type": "PropertyValue", name: "Plot Area", value: "2–5 Guntas" },
-      { "@type": "PropertyValue", name: "Phase-1", value: "8.22 Acres" },
-      { "@type": "PropertyValue", name: "Proposed Total", value: "30 Acres" },
-      { "@type": "PropertyValue", name: "Soil Type", value: "Red Sandy Soil" },
-    ],
-    amenityFeature: amenities.map((a) => ({
-      "@type": "LocationFeatureSpecification",
-      name: a.label,
-      value: true,
-    })),
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
-  const schemas = [
-    organizationSchema,
-    breadcrumbSchema,
-    listingSchema,
-    faqSchema,
-  ];
-
   return (
     <main id="top" className="overflow-hidden bg-[#F7F6F2] text-black">
       {schemas.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
 
-      {/* ============================ HERO ============================ */}
+      {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
@@ -462,7 +461,6 @@ export default function OxyFloraPage() {
               >
                 Book a Site Visit <ArrowIcon />
               </a>
-
               <a
                 href="#brochure-popup"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
@@ -475,33 +473,30 @@ export default function OxyFloraPage() {
               aria-label="Breadcrumb"
               className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
-                Home
-              </Link>
+              <Link href="/" className="transition hover:text-[#800000]">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">
-                Projects
-              </Link>
+              <Link href="/projects" className="transition hover:text-[#800000]">Projects</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/farmlands" className="transition hover:text-[#800000]">
-                Farm Lands
-              </Link>
+              <Link href="/farmlands" className="transition hover:text-[#800000]">Farm Lands</Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#800000]">Oxy Flora</span>
             </nav>
           </div>
 
-          {/* Hero image */}
           <div className="relative">
             <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#FFFF00] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
-              <img
-                src={images[0].src}
-                alt={images[0].alt}
-                className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
-                fetchPriority="high"
-              />
+              <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
+                <Image
+                  src={images[0].src}
+                  alt={images[0].alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 hover:scale-105"
+                />
+              </div>
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
@@ -521,7 +516,7 @@ export default function OxyFloraPage() {
         <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#FFFF00] to-[#800000]" />
       </section>
 
-      {/* ======================== STATS STRIP ======================== */}
+      {/* STATS */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {stats.map((item, index) => (
@@ -542,9 +537,8 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ================== CAROUSEL + SUMMARY + DESC ================== */}
+      {/* CAROUSEL + SUMMARY */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-28">
-        {/* Image carousel (CSS scroll-snap) */}
         <div>
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
             <div
@@ -552,12 +546,17 @@ export default function OxyFloraPage() {
               style={{ scrollBehavior: "smooth", scrollbarWidth: "none" }}
             >
               {images.map((img, i) => (
-                <div key={img.src} className="w-full shrink-0 snap-center">
-                  <img
+                <div
+                  key={img.src}
+                  className="relative h-[300px] w-full shrink-0 snap-center sm:h-[420px] lg:h-[480px]"
+                >
+                  <Image
                     src={img.src}
                     alt={img.alt}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="h-[300px] w-full object-cover sm:h-[420px] lg:h-[480px]"
+                    fill
+                    priority={i === 0}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
+                    className="object-cover"
                   />
                 </div>
               ))}
@@ -568,11 +567,8 @@ export default function OxyFloraPage() {
           </p>
         </div>
 
-        {/* Quick summary + description */}
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-            Quick Summary
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Quick Summary</p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
             Oxy Flora at a Glance
           </h2>
@@ -583,9 +579,7 @@ export default function OxyFloraPage() {
                 key={item.label}
                 className="flex items-center justify-between gap-4 px-5 py-3 text-sm sm:px-6 sm:text-base"
               >
-                <strong className="font-bold text-black/70">
-                  {item.label}
-                </strong>
+                <strong className="font-bold text-black/70">{item.label}</strong>
                 <span className="text-right text-black/80">{item.value}</span>
               </li>
             ))}
@@ -632,22 +626,17 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ==================== AMENITIES + HIGHLIGHTS ==================== */}
+      {/* AMENITIES + HIGHLIGHTS */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Amenities */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Amenities
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Amenities</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Project Amenities
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Every plot comes nature-ready — with trees, irrigation, and
-              electricity already provided.
+              Every plot comes nature-ready — with trees, irrigation, and electricity already provided.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {amenities.map((a) => (
                 <li
@@ -666,19 +655,14 @@ export default function OxyFloraPage() {
             </ul>
           </div>
 
-          {/* Location highlights */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Location
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Location</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Location Highlights
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Minutes from Pharma City, Electronic City, ORR, and the airport —
-              the best of both worlds for work and weekend.
+              Minutes from Pharma City, Electronic City, ORR, and the airport — the best of both worlds for work and weekend.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {highlights.map((h) => (
                 <li
@@ -695,10 +679,9 @@ export default function OxyFloraPage() {
                 </li>
               ))}
             </ul>
-
             <a
               href="#brochure-popup"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
             >
               Download Brochure <ArrowIcon />
             </a>
@@ -706,54 +689,45 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ==================== MEDIA (VIDEO + LAYOUT + MAP) ==================== */}
+      {/* MEDIA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Explore
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Explore</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Project Video, Layout &amp; Location
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Watch the walkthrough, review the layout plan, and see exactly
-              where Oxy Flora is on the map.
+              Watch the walkthrough, review the layout plan, and see exactly where Oxy Flora is on the map.
             </p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {/* Video (local MP4) */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Project Video
               </div>
-              <video
-                controls
-                className="aspect-video w-full bg-black"
-                preload="metadata"
-              >
-                <source
-                  src="/assets/img/videos/Oxy-Flora.mp4"
-                  type="video/mp4"
-                />
+              <video controls className="aspect-video w-full bg-black" preload="metadata">
+                <source src="/assets/img/videos/Oxy-Flora.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
 
-            {/* Layout */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Layout Plan
               </div>
-              <img
-                src="/assets/img/layouts/Oxy-Flora Layout.jpg"
-                alt="Oxy Flora farm lands layout plan — Nednur, Srisailam Highway"
-                className="h-full max-h-[460px] w-full object-contain"
-              />
+              <div className="relative h-[460px] w-full">
+                <Image
+                  src="/assets/img/layouts/Oxy-Flora Layout.jpg"
+                  alt="Oxy Flora farm lands layout plan — Nednur, Srisailam Highway"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </div>
             </div>
 
-            {/* Map */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm lg:col-span-2">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Location on Map
@@ -773,29 +747,25 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ==================== SITE VISIT FORM ==================== */}
+      {/* SITE VISIT */}
       <section
         id="site-visit"
         className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Visit Oxy Flora
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Visit Oxy Flora</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Book a Site Visit
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Schedule a personalised visit to experience Oxy Flora in person.
-              Our team will coordinate your visit at your preferred date and
-              time.
+              Schedule a personalised visit to experience Oxy Flora in person. Our team will coordinate your visit at your preferred date and time.
             </p>
           </div>
 
           <div className="grid gap-6 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-12">
             <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-              <video autoPlay muted loop className="h-full w-full object-cover">
+              <video autoPlay muted loop playsInline className="h-full w-full object-cover">
                 <source src="/assets/img/car.mp4" type="video/mp4" />
               </video>
             </div>
@@ -804,10 +774,7 @@ export default function OxyFloraPage() {
               <input type="hidden" name="project_name" value="Oxy Flora" />
 
               <div>
-                <label
-                  htmlFor="inputName"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputName" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Full Name
                 </label>
                 <input
@@ -821,10 +788,7 @@ export default function OxyFloraPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="inputMobile"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputMobile" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Mobile Number
                 </label>
                 <input
@@ -839,10 +803,7 @@ export default function OxyFloraPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label
-                    htmlFor="visitDate"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitDate" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Date
                   </label>
                   <input
@@ -854,10 +815,7 @@ export default function OxyFloraPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="visitTime"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitTime" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Time
                   </label>
                   <select
@@ -867,23 +825,16 @@ export default function OxyFloraPage() {
                     defaultValue=""
                     className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
                   >
-                    <option value="" disabled>
-                      Select
-                    </option>
+                    <option value="" disabled>Select</option>
                     {timeSlots.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
-                      </option>
+                      <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="textMessage"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="textMessage" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Message
                 </label>
                 <textarea
@@ -907,19 +858,16 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ==================== FAQ ==================== */}
+      {/* FAQ */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Answers
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Answers</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Common questions about Oxy Flora farm lands, plot sizes,
-              amenities, and site visits.
+              Common questions about Oxy Flora farm lands, plot sizes, amenities, and site visits.
             </p>
           </div>
 
@@ -943,7 +891,7 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ==================== CTA ==================== */}
+      {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -958,9 +906,7 @@ export default function OxyFloraPage() {
                 Ready to Own a Farm Land at Oxy Flora?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team to know availability, pricing, plot sizes, or
-                to book a site visit. Prime farm land plots at this Nednur
-                location are moving fast.
+                Contact our team to know availability, pricing, plot sizes, or to book a site visit. Prime farm land plots at this Nednur location are moving fast.
               </p>
             </div>
 
@@ -984,11 +930,8 @@ export default function OxyFloraPage() {
         </div>
       </section>
 
-      {/* ==================== CATEGORY NAV ==================== */}
-      <nav
-        aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
-      >
+      {/* CATEGORY NAV */}
+      <nav aria-label="Property categories" className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
           <Link
             href="/apartments"
@@ -1017,7 +960,7 @@ export default function OxyFloraPage() {
         </div>
       </nav>
 
-      {/* ==================== BROCHURE POPUP (:target) ==================== */}
+      {/* BROCHURE POPUP */}
       <div
         id="brochure-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1030,9 +973,7 @@ export default function OxyFloraPage() {
           >
             ×
           </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">
-            Download Brochure
-          </h3>
+          <h3 className="text-xl font-extrabold text-[#800000]">Download Brochure</h3>
           <p className="mt-1 text-sm text-black/70">
             Fill in your details to receive the Oxy Flora brochure.
           </p>
@@ -1069,7 +1010,7 @@ export default function OxyFloraPage() {
         </div>
       </div>
 
-      {/* ==================== ENQUIRE POPUP (:target) ==================== */}
+      {/* ENQUIRE POPUP */}
       <div
         id="enquire-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1115,20 +1056,8 @@ export default function OxyFloraPage() {
               className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
             >
               <option value="">Select Project</option>
-              {[
-                "Oxy Flora",
-                "Magadha",
-                "Golden City",
-                "Golden Terra",
-                "Green Meadows",
-                "The Prestige City",
-                "Prestige Spring Heights",
-                "Myscape Songs Of The Sun",
-                "SLN Sundaram Palm Villas",
-              ].map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
+              {enquiryProjects.map((p) => (
+                <option key={p} value={p}>{p}</option>
               ))}
             </select>
             <textarea
@@ -1148,7 +1077,7 @@ export default function OxyFloraPage() {
         </div>
       </div>
 
-      {/* ==================== FLOATING CONTACT ==================== */}
+      {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
           href="https://wa.me/919959354255"

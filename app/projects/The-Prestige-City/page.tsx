@@ -1,129 +1,17 @@
+// app/projects/The-Prestige-City/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 
+/* ============================================================
+   CONSTANTS
+   ============================================================ */
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/The-Prestige-City`;
 
 /* ============================================================
-   SEO METADATA
-   ============================================================ */
-export const metadata: Metadata = {
-  title:
-    "The Prestige City — 1 to 5 BHK Apartments in Rajendra Nagar, Hyderabad | Aarna Infra Developers",
-  description:
-    "Buy premium 1, 2.5, 3, 3.5, 4 & 5 BHK luxury apartments at The Prestige City, Rajendra Nagar, Hyderabad. 64-acre HMDA & RERA approved township (RERA P02400007209), 14 towers G+41, 4,647 units. Near RGI Airport, PVNR Expressway, ORR & Hitech City. Possession 2028 onwards. Book a site visit.",
-  keywords: [
-    // Head terms
-    "apartments in Hyderabad",
-    "flats for sale Hyderabad",
-    "luxury apartments Hyderabad",
-    "3 BHK flats Hyderabad",
-    "2 BHK apartments Hyderabad",
-    "4 BHK flats Hyderabad",
-    "premium apartments Hyderabad",
-    "apartments for sale Rajendra Nagar",
-    "flats in Rajendra Nagar",
-
-    // Project
-    "The Prestige City",
-    "The Prestige City Hyderabad",
-    "The Prestige City Rajendra Nagar",
-    "The Prestige City price",
-    "The Prestige City 1 BHK",
-    "The Prestige City 2.5 BHK",
-    "The Prestige City 3 BHK",
-    "The Prestige City 3.5 BHK",
-    "The Prestige City 4 BHK",
-    "The Prestige City 5 BHK",
-    "The Prestige City township",
-    "The Prestige City RERA P02400007209",
-    "Prestige City Hyderabad master plan",
-    "Prestige City 64 acres",
-
-    // Approvals / documentation
-    "HMDA approved apartments Hyderabad",
-    "RERA approved apartments Hyderabad",
-    "RERA registered flats Rajendra Nagar",
-
-    // Location long-tail
-    "apartments near RGI Airport",
-    "flats near PVNR Express Highway",
-    "apartments near Outer Ring Road Hyderabad",
-    "flats near GMR Aerospace",
-    "apartments near Hitech City",
-    "flats near Solitaire Global School",
-    "apartments near KIMS Hospitals",
-    "flats near Mantra Mall",
-    "apartments in Rajendra Nagar Hyderabad",
-
-    // Buyer intent
-    "buy flat in Rajendra Nagar",
-    "luxury apartment buying guide Hyderabad",
-    "apartment investment Hyderabad",
-    "RERA registered flats Hyderabad",
-    "gated community apartments Hyderabad",
-    "best apartments in Rajendra Nagar",
-    "Prestige City price per sqft",
-
-    // Brand
-    "Aarna Infra Developers",
-    "Aarna Infra apartments Hyderabad",
-    "Aarna Infra Prestige City",
-  ],
-  authors: [{ name: "Aarna Infra Developers" }],
-  creator: "Aarna Infra Developers",
-  publisher: "Aarna Infra Developers",
-  category: "Real Estate",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title:
-      "The Prestige City — 1–5 BHK Luxury Apartments in Rajendra Nagar, Hyderabad",
-    description:
-      "64-acre HMDA & RERA approved township with 4,647 apartments in 14 G+41 towers. Near RGI Airport, PVNR Expressway, ORR. 1–5 BHK. Possession 2028 onwards.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    type: "website",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${siteUrl}/assets/img/projects/apartments/The-Prestige-City-1.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "The Prestige City apartments in Rajendra Nagar, Hyderabad — Aarna Infra Developers",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "The Prestige City — 1–5 BHK Apartments in Rajendra Nagar | Aarna Infra",
-    description:
-      "64-acre HMDA & RERA approved township. 14 towers, G+41. 4,647 apartments. 1–5 BHK. Near RGI Airport & ORR.",
-    images: [`${siteUrl}/assets/img/projects/apartments/The-Prestige-City-1.jpg`],
-    site: "@Aarnainfradev",
-  },
-  icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/apple-touch-icon.png",
-  },
-  verification: {
-    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
-  },
-};
-
-/* ============================================================
-   STATIC DATA
+   STATIC DATA — module scope, computed once
    ============================================================ */
 const images = [
   {
@@ -138,7 +26,7 @@ const images = [
     src: "/assets/img/projects/apartments/The-Prestige-City-3.jpg",
     alt: "The Prestige City 1 to 5 BHK apartments Rajendra Nagar",
   },
-];
+] as const;
 
 const summary = [
   { label: "Location", value: "Rajendra Nagar, Hyderabad" },
@@ -150,7 +38,7 @@ const summary = [
   { label: "Towers & Blocks", value: "14 Towers · G+41 Floors" },
   { label: "Unit Variants", value: "1, 2.5, 3, 3.5, 4 & 5 BHK" },
   { label: "Possession", value: "2028 Onwards" },
-];
+] as const;
 
 const amenities = [
   { icon: "🏊", label: "Swimming Pool" },
@@ -163,7 +51,7 @@ const amenities = [
   { icon: "🍽", label: "Food Court" },
   { icon: "🏥", label: "Clinic & Pharmacy" },
   { icon: "🛒", label: "Daily Convenience Stores" },
-];
+] as const;
 
 const highlights = [
   { icon: "✈", label: "RGI Airport — 15 Mins" },
@@ -174,14 +62,14 @@ const highlights = [
   { icon: "🏫", label: "Solitaire Global School — 7 Mins" },
   { icon: "🏥", label: "KIMS Hospitals — 25 Mins" },
   { icon: "🛍", label: "Mantra Mall — 9 Mins" },
-];
+] as const;
 
 const stats = [
   { value: "64", label: "Acre Township" },
   { value: "4,647", label: "Luxury Apartments" },
   { value: "1–5 BHK", label: "Unit Variants" },
   { value: "G+41", label: "14 Towers · 2028" },
-];
+] as const;
 
 const faqs = [
   {
@@ -216,81 +104,10 @@ const faqs = [
     q: "How do I book a site visit to The Prestige City?",
     a: "Call us at +91 99593 54255, message on WhatsApp, or fill the site visit form on this page. Our team will coordinate your visit at your preferred date and time.",
   },
-];
-
-/* ============================================================
-   SERVER ACTIONS (Forms)
-   ============================================================ */
-async function submitSiteVisit(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "site_visit",
-    project: "The Prestige City",
-    name: formData.get("inputName"),
-    mobile: formData.get("inputMobile"),
-    visitDate: formData.get("visitDate"),
-    visitTime: formData.get("visitTime"),
-    message: formData.get("textMessage"),
-    submittedAt: new Date().toISOString(),
-  };
-  // TODO: Save to CRM / DB / send email
-  console.log("Site Visit Lead:", payload);
-  redirect("/thank-you?type=site_visit");
-}
-
-async function submitBrochure(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "brochure",
-    project: "The Prestige City",
-    name: formData.get("brochure-name"),
-    email: formData.get("brochure-email"),
-    phone: formData.get("brochure-phone"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Brochure Download:", payload);
-  redirect("/thank-you?type=brochure");
-}
-
-async function submitEnquiry(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "enquiry",
-    project: formData.get("customProjectNameEnquire"),
-    name: formData.get("customFullNameEnquire"),
-    email: formData.get("customEmailIdEnquire"),
-    phone: formData.get("customMobileNumberEnquire"),
-    message: formData.get("customMessageEnquire"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Enquiry:", payload);
-  redirect("/thank-you?type=enquiry");
-}
-
-/* ============================================================
-   SMALL HELPERS
-   ============================================================ */
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M5 12h14m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+] as const;
 
 const timeSlots = Array.from({ length: 25 }, (_, i) => {
-  const total = 360 + i * 30; // 06:00 → 18:00
+  const total = 360 + i * 30;
   const h = Math.floor(total / 60);
   const m = total % 60;
   const suffix = h < 12 ? "AM" : "PM";
@@ -301,12 +118,23 @@ const timeSlots = Array.from({ length: 25 }, (_, i) => {
   };
 });
 
+const enquiryProjects = [
+  "The Prestige City",
+  "Magadha",
+  "Golden City",
+  "Golden Terra",
+  "Green Meadows",
+  "Yuva Park",
+  "Karthikeya Green County",
+  "Golden Valley",
+  "SLN Sundaram Palm Villas",
+] as const;
+
 /* ============================================================
-   PAGE COMPONENT
+   JSON-LD — built ONCE at module load
    ============================================================ */
-export default function ThePrestigeCityPage() {
-  /* ---------- JSON-LD SCHEMAS ---------- */
-  const organizationSchema = {
+const schemas = [
+  {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     name: "Aarna Infra Developers",
@@ -329,9 +157,8 @@ export default function ThePrestigeCityPage() {
       "https://www.youtube.com/@aarnainfradevelopers",
       "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
     ],
-  };
-
-  const breadcrumbSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -355,9 +182,8 @@ export default function ThePrestigeCityPage() {
         item: pageUrl,
       },
     ],
-  };
-
-  const apartmentComplexSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "ApartmentComplex",
     name: "The Prestige City",
@@ -394,9 +220,8 @@ export default function ThePrestigeCityPage() {
         unitText: "BHK",
       },
     },
-  };
-
-  const faqSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -404,28 +229,200 @@ export default function ThePrestigeCityPage() {
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  },
+].map((s) => JSON.stringify(s).replace(/</g, "\\u003c"));
+
+/* ============================================================
+   SEO METADATA
+   ============================================================ */
+export const metadata: Metadata = {
+  title:
+    "The Prestige City — 1 to 5 BHK Apartments in Rajendra Nagar, Hyderabad | Aarna Infra Developers",
+  description:
+    "Buy premium 1, 2.5, 3, 3.5, 4 & 5 BHK luxury apartments at The Prestige City, Rajendra Nagar, Hyderabad. 64-acre HMDA & RERA approved township (RERA P02400007209), 14 towers G+41, 4,647 units. Near RGI Airport, PVNR Expressway, ORR & Hitech City. Possession 2028 onwards. Book a site visit.",
+  keywords: [
+    "apartments in Hyderabad",
+    "flats for sale Hyderabad",
+    "luxury apartments Hyderabad",
+    "3 BHK flats Hyderabad",
+    "2 BHK apartments Hyderabad",
+    "4 BHK flats Hyderabad",
+    "premium apartments Hyderabad",
+    "apartments for sale Rajendra Nagar",
+    "flats in Rajendra Nagar",
+    "The Prestige City",
+    "The Prestige City Hyderabad",
+    "The Prestige City Rajendra Nagar",
+    "The Prestige City price",
+    "The Prestige City 1 BHK",
+    "The Prestige City 2.5 BHK",
+    "The Prestige City 3 BHK",
+    "The Prestige City 3.5 BHK",
+    "The Prestige City 4 BHK",
+    "The Prestige City 5 BHK",
+    "The Prestige City township",
+    "The Prestige City RERA P02400007209",
+    "Prestige City Hyderabad master plan",
+    "Prestige City 64 acres",
+    "HMDA approved apartments Hyderabad",
+    "RERA approved apartments Hyderabad",
+    "RERA registered flats Rajendra Nagar",
+    "apartments near RGI Airport",
+    "flats near PVNR Express Highway",
+    "apartments near Outer Ring Road Hyderabad",
+    "flats near GMR Aerospace",
+    "apartments near Hitech City",
+    "flats near Solitaire Global School",
+    "apartments near KIMS Hospitals",
+    "flats near Mantra Mall",
+    "apartments in Rajendra Nagar Hyderabad",
+    "buy flat in Rajendra Nagar",
+    "luxury apartment buying guide Hyderabad",
+    "apartment investment Hyderabad",
+    "RERA registered flats Hyderabad",
+    "gated community apartments Hyderabad",
+    "best apartments in Rajendra Nagar",
+    "Prestige City price per sqft",
+    "Aarna Infra Developers",
+    "Aarna Infra apartments Hyderabad",
+    "Aarna Infra Prestige City",
+  ],
+  authors: [{ name: "Aarna Infra Developers" }],
+  creator: "Aarna Infra Developers",
+  publisher: "Aarna Infra Developers",
+  category: "Real Estate",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title:
+      "The Prestige City — 1–5 BHK Luxury Apartments in Rajendra Nagar, Hyderabad",
+    description:
+      "64-acre HMDA & RERA approved township with 4,647 apartments in 14 G+41 towers. Near RGI Airport, PVNR Expressway, ORR. 1–5 BHK. Possession 2028 onwards.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}${images[0].src}`,
+        width: 1200,
+        height: 630,
+        alt: "The Prestige City apartments in Rajendra Nagar, Hyderabad — Aarna Infra Developers",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "The Prestige City — 1–5 BHK Apartments in Rajendra Nagar | Aarna Infra",
+    description:
+      "64-acre HMDA & RERA approved township. 14 towers, G+41. 4,647 apartments. 1–5 BHK. Near RGI Airport & ORR.",
+    images: [`${siteUrl}${images[0].src}`],
+    site: "@Aarnainfradev",
+  },
+  icons: {
+    icon: "/assets/img/favicon.png",
+    apple: "/assets/img/apple-touch-icon.png",
+  },
+  verification: {
+    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
+  },
+};
+
+/* ============================================================
+   SERVER ACTIONS
+   ============================================================ */
+async function submitSiteVisit(formData: FormData) {
+  "use server";
+  const payload = {
+    type: "site_visit",
+    project: "The Prestige City",
+    name: formData.get("inputName"),
+    mobile: formData.get("inputMobile"),
+    visitDate: formData.get("visitDate"),
+    visitTime: formData.get("visitTime"),
+    message: formData.get("textMessage"),
+    submittedAt: new Date().toISOString(),
   };
+  console.log("Site Visit Lead:", payload);
+  redirect("/thank-you?type=site_visit");
+}
 
-  const schemas = [
-    organizationSchema,
-    breadcrumbSchema,
-    apartmentComplexSchema,
-    faqSchema,
-  ];
+async function submitBrochure(formData: FormData) {
+  "use server";
+  const payload = {
+    type: "brochure",
+    project: "The Prestige City",
+    name: formData.get("brochure-name"),
+    email: formData.get("brochure-email"),
+    phone: formData.get("brochure-phone"),
+    submittedAt: new Date().toISOString(),
+  };
+  console.log("Brochure Download:", payload);
+  redirect("/thank-you?type=brochure");
+}
 
+async function submitEnquiry(formData: FormData) {
+  "use server";
+  const payload = {
+    type: "enquiry",
+    project: formData.get("customProjectNameEnquire"),
+    name: formData.get("customFullNameEnquire"),
+    email: formData.get("customEmailIdEnquire"),
+    phone: formData.get("customMobileNumberEnquire"),
+    message: formData.get("customMessageEnquire"),
+    submittedAt: new Date().toISOString(),
+  };
+  console.log("Enquiry:", payload);
+  redirect("/thank-you?type=enquiry");
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+    >
+      <path
+        d="M5 12h14m-6-6 6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+export default function ThePrestigeCityPage() {
   return (
     <main id="top" className="overflow-hidden bg-[#F7F6F2] text-black">
       {schemas.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
 
-      {/* ============================ HERO ============================ */}
+      {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
@@ -463,7 +460,6 @@ export default function ThePrestigeCityPage() {
               >
                 Book a Site Visit <ArrowIcon />
               </a>
-
               <a
                 href="#brochure-popup"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
@@ -476,41 +472,42 @@ export default function ThePrestigeCityPage() {
               aria-label="Breadcrumb"
               className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
-                Home
-              </Link>
+              <Link href="/" className="transition hover:text-[#800000]">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">
-                Projects
-              </Link>
+              <Link href="/projects" className="transition hover:text-[#800000]">Projects</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/apartments" className="transition hover:text-[#800000]">
-                Apartments
-              </Link>
+              <Link href="/apartments" className="transition hover:text-[#800000]">Apartments</Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#800000]">The Prestige City</span>
             </nav>
           </div>
 
-          {/* Hero image + brand logo overlay */}
           <div className="relative">
             <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#FFFF00] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
-              <img
-                src={images[0].src}
-                alt={images[0].alt}
-                className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
-                fetchPriority="high"
-              />
+              <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
+                <Image
+                  src={images[0].src}
+                  alt={images[0].alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 hover:scale-105"
+                />
+              </div>
 
               {/* Project logo badge */}
               <div className="absolute left-5 top-5 flex h-16 items-center rounded-xl border border-white/40 bg-white/90 px-3 shadow-lg backdrop-blur-sm sm:left-7 sm:top-7">
-                <img
-                  src="/assets/img/logos/The-Prestige-City.png"
-                  alt="The Prestige City logo"
-                  className="h-10 w-auto object-contain"
-                />
+                <div className="relative h-10 w-32">
+                  <Image
+                    src="/assets/img/logos/The-Prestige-City.png"
+                    alt="The Prestige City logo"
+                    fill
+                    sizes="128px"
+                    className="object-contain"
+                  />
+                </div>
               </div>
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
@@ -533,7 +530,7 @@ export default function ThePrestigeCityPage() {
         <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#FFFF00] to-[#800000]" />
       </section>
 
-      {/* ======================== STATS STRIP ======================== */}
+      {/* STATS */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {stats.map((item, index) => (
@@ -554,9 +551,8 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ================== CAROUSEL + SUMMARY + DESC ================== */}
+      {/* CAROUSEL + SUMMARY */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-28">
-        {/* Image carousel (CSS scroll-snap) */}
         <div>
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
             <div
@@ -564,12 +560,17 @@ export default function ThePrestigeCityPage() {
               style={{ scrollBehavior: "smooth", scrollbarWidth: "none" }}
             >
               {images.map((img, i) => (
-                <div key={img.src} className="w-full shrink-0 snap-center">
-                  <img
+                <div
+                  key={img.src}
+                  className="relative h-[300px] w-full shrink-0 snap-center sm:h-[420px] lg:h-[480px]"
+                >
+                  <Image
                     src={img.src}
                     alt={img.alt}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="h-[300px] w-full object-cover sm:h-[420px] lg:h-[480px]"
+                    fill
+                    priority={i === 0}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
+                    className="object-cover"
                   />
                 </div>
               ))}
@@ -580,11 +581,8 @@ export default function ThePrestigeCityPage() {
           </p>
         </div>
 
-        {/* Quick summary + description */}
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-            Quick Summary
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Quick Summary</p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
             The Prestige City at a Glance
           </h2>
@@ -595,9 +593,7 @@ export default function ThePrestigeCityPage() {
                 key={item.label}
                 className="flex items-center justify-between gap-4 px-5 py-3 text-sm sm:px-6 sm:text-base"
               >
-                <strong className="font-bold text-black/70">
-                  {item.label}
-                </strong>
+                <strong className="font-bold text-black/70">{item.label}</strong>
                 <span className="text-right text-black/80">{item.value}</span>
               </li>
             ))}
@@ -635,21 +631,17 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ==================== AMENITIES + HIGHLIGHTS ==================== */}
+      {/* AMENITIES + HIGHLIGHTS */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Amenities */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Amenities
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Amenities</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Project Amenities
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
               A complete urban lifestyle packed into a 64-acre gated township.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {amenities.map((a) => (
                 <li
@@ -668,19 +660,14 @@ export default function ThePrestigeCityPage() {
             </ul>
           </div>
 
-          {/* Location highlights */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Location
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Location</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Location Highlights
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Unmatched connectivity to the airport, ORR, and Hyderabad&apos;s
-              major employment hubs.
+              Unmatched connectivity to the airport, ORR, and Hyderabad&apos;s major employment hubs.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {highlights.map((h) => (
                 <li
@@ -697,10 +684,9 @@ export default function ThePrestigeCityPage() {
                 </li>
               ))}
             </ul>
-
             <a
               href="#brochure-popup"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
             >
               Download Brochure <ArrowIcon />
             </a>
@@ -708,24 +694,20 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ==================== MEDIA (VIDEO + MASTER PLAN + MAP) ==================== */}
+      {/* MEDIA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Explore
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Explore</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Project Video, Master Plan &amp; Location
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Watch the walkthrough, review the master plan, and see exactly
-              where The Prestige City is on the map.
+              Watch the walkthrough, review the master plan, and see exactly where The Prestige City is on the map.
             </p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {/* Video (YouTube) */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Project Video
@@ -742,19 +724,21 @@ export default function ThePrestigeCityPage() {
               </div>
             </div>
 
-            {/* Master Plan */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Master Plan
               </div>
-              <img
-                src="/assets/img/layouts/The-Prestige-City Layout.jpg"
-                alt="The Prestige City master plan — Rajendra Nagar, Hyderabad"
-                className="h-full max-h-[460px] w-full object-contain"
-              />
+              <div className="relative h-[460px] w-full">
+                <Image
+                  src="/assets/img/layouts/The-Prestige-City Layout.jpg"
+                  alt="The Prestige City master plan — Rajendra Nagar, Hyderabad"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </div>
             </div>
 
-            {/* Map */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm lg:col-span-2">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Location on Map
@@ -774,45 +758,34 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ==================== SITE VISIT FORM ==================== */}
+      {/* SITE VISIT */}
       <section
         id="site-visit"
         className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Visit The Prestige City
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Visit The Prestige City</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Book a Site Visit
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Schedule a personalised visit to experience The Prestige City in
-              person. Our team will coordinate your visit at your preferred
-              date and time.
+              Schedule a personalised visit to experience The Prestige City in person. Our team will coordinate your visit at your preferred date and time.
             </p>
           </div>
 
           <div className="grid gap-6 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-12">
             <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-              <video autoPlay muted loop className="h-full w-full object-cover">
+              <video autoPlay muted loop playsInline className="h-full w-full object-cover">
                 <source src="/assets/img/car.mp4" type="video/mp4" />
               </video>
             </div>
 
             <form action={submitSiteVisit} className="space-y-4">
-              <input
-                type="hidden"
-                name="project_name"
-                value="The Prestige City"
-              />
+              <input type="hidden" name="project_name" value="The Prestige City" />
 
               <div>
-                <label
-                  htmlFor="inputName"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputName" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Full Name
                 </label>
                 <input
@@ -826,10 +799,7 @@ export default function ThePrestigeCityPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="inputMobile"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputMobile" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Mobile Number
                 </label>
                 <input
@@ -844,10 +814,7 @@ export default function ThePrestigeCityPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label
-                    htmlFor="visitDate"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitDate" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Date
                   </label>
                   <input
@@ -859,10 +826,7 @@ export default function ThePrestigeCityPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="visitTime"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitTime" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Time
                   </label>
                   <select
@@ -872,23 +836,16 @@ export default function ThePrestigeCityPage() {
                     defaultValue=""
                     className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
                   >
-                    <option value="" disabled>
-                      Select
-                    </option>
+                    <option value="" disabled>Select</option>
                     {timeSlots.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
-                      </option>
+                      <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="textMessage"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="textMessage" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Message
                 </label>
                 <textarea
@@ -912,19 +869,16 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ==================== FAQ ==================== */}
+      {/* FAQ */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Answers
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Answers</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Common questions about The Prestige City apartments, approvals,
-              unit configurations and site visits.
+              Common questions about The Prestige City apartments, approvals, unit configurations and site visits.
             </p>
           </div>
 
@@ -948,7 +902,7 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ==================== CTA ==================== */}
+      {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -963,9 +917,7 @@ export default function ThePrestigeCityPage() {
                 Ready to Own a Home at The Prestige City?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team to know availability, pricing, unit
-                configurations, or to book a site visit. Premium apartments at
-                this landmark Rajendra Nagar township are in high demand.
+                Contact our team to know availability, pricing, unit configurations, or to book a site visit. Premium apartments at this landmark Rajendra Nagar township are in high demand.
               </p>
             </div>
 
@@ -989,11 +941,8 @@ export default function ThePrestigeCityPage() {
         </div>
       </section>
 
-      {/* ==================== CATEGORY NAV ==================== */}
-      <nav
-        aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
-      >
+      {/* CATEGORY NAV */}
+      <nav aria-label="Property categories" className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
           <span
             aria-current="page"
@@ -1022,7 +971,7 @@ export default function ThePrestigeCityPage() {
         </div>
       </nav>
 
-      {/* ==================== BROCHURE POPUP (:target) ==================== */}
+      {/* BROCHURE POPUP */}
       <div
         id="brochure-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1035,9 +984,7 @@ export default function ThePrestigeCityPage() {
           >
             ×
           </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">
-            Download Brochure
-          </h3>
+          <h3 className="text-xl font-extrabold text-[#800000]">Download Brochure</h3>
           <p className="mt-1 text-sm text-black/70">
             Fill in your details to receive The Prestige City brochure.
           </p>
@@ -1074,7 +1021,7 @@ export default function ThePrestigeCityPage() {
         </div>
       </div>
 
-      {/* ==================== ENQUIRE POPUP (:target) ==================== */}
+      {/* ENQUIRE POPUP */}
       <div
         id="enquire-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1120,20 +1067,8 @@ export default function ThePrestigeCityPage() {
               className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
             >
               <option value="">Select Project</option>
-              {[
-                "The Prestige City",
-                "Magadha",
-                "Golden City",
-                "Golden Terra",
-                "Green Meadows",
-                "Yuva Park",
-                "Karthikeya Green County",
-                "Golden Valley",
-                "SLN Sundaram Palm Villas",
-              ].map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
+              {enquiryProjects.map((p) => (
+                <option key={p} value={p}>{p}</option>
               ))}
             </select>
             <textarea
@@ -1153,7 +1088,7 @@ export default function ThePrestigeCityPage() {
         </div>
       </div>
 
-      {/* ==================== FLOATING CONTACT ==================== */}
+      {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
           href="https://wa.me/919959354255"
