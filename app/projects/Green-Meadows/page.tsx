@@ -1,130 +1,17 @@
+// app/projects/Green-Meadows/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 
+/* ============================================================
+   CONSTANTS
+   ============================================================ */
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Green-Meadows`;
 
 /* ============================================================
-   SEO METADATA
-   ============================================================ */
-export const metadata: Metadata = {
-  title:
-    "Green Meadows — Open Plots in Balanagar Town | Aarna Infra Developers",
-  description:
-    "Buy MUDA (DTCP) & TG RERA approved luxury villa open plots at Green Meadows, Balanagar Town near Shadnagar. 200–1000 sq.yds plots just 300m from RRR and 200m from NH-44. 80' & 60' CC roads, underground drainage, 24/7 security, bank loan available. Price from ₹18,999/sq.yd. Book a site visit.",
-  keywords: [
-    // Head terms
-    "open plots in Balanagar Town",
-    "plots for sale Balanagar",
-    "villa plots Balanagar",
-    "plots near Shadnagar",
-    "land for sale Balanagar",
-    "residential plots Balanagar",
-    "plots near RRR Shadnagar",
-    "plots near NH-44",
-    "real estate Balanagar",
-
-    // Approvals
-    "MUDA approved plots Balanagar",
-    "DTCP approved plots Balanagar",
-    "TG RERA approved plots",
-    "RERA plots Balanagar",
-    "MUDA plots Shadnagar",
-    "Green Meadows DTCP LP/GP/204883/0017/2024",
-    "Green Meadows RERA P01400008728",
-
-    // Project
-    "Green Meadows plots",
-    "Green Meadows Balanagar",
-    "Green Meadows Aarna Infra",
-    "Green Meadows Shadnagar price",
-    "Green Meadows layout Balanagar",
-    "Green Meadows open plots",
-
-    // Price
-    "Green Meadows plot price 18999",
-    "plots at 18999 per sq yard",
-    "cheap plots near Shadnagar",
-    "budget plots near RRR",
-
-    // Location long-tail
-    "plots near Balanagar railway station",
-    "plots near Geetanjali College",
-    "plots near Geetanjali High School",
-    "plots near MRO Office Balanagar",
-    "plots near Police Station Balanagar",
-    "plots near Govt Hospital Balanagar",
-    "plots near Hill Park Restaurant",
-    "plots near Silver Spoon Restaurant",
-
-    // Buyer intent
-    "best plots to invest in Balanagar",
-    "plot buying guide Balanagar",
-    "invest in open plots near Shadnagar",
-    "plot price Balanagar 2025",
-    "200 to 1000 sq yards plots Balanagar",
-    "80 feet road plots Balanagar",
-    "mortgage plots with registration Balanagar",
-
-    // Brand
-    "Aarna Infra Developers",
-    "Aarna Infra plots Balanagar",
-    "Aarna Infra Green Meadows",
-  ],
-  authors: [{ name: "Aarna Infra Developers" }],
-  creator: "Aarna Infra Developers",
-  publisher: "Aarna Infra Developers",
-  category: "Real Estate",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title:
-      "Green Meadows — MUDA & TG RERA Approved Open Plots in Balanagar | Aarna Infra Developers",
-    description:
-      "200–1000 sq.yds villa plots at Green Meadows, Balanagar Town — 300m from RRR, 200m from NH-44. 80' & 60' CC roads, underground drainage, bank loan available.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    type: "website",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${siteUrl}/assets/img/projects/openplots/Green-Meadows-1.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Green Meadows open plots Balanagar Town — Aarna Infra Developers",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Green Meadows — Open Plots in Balanagar Town | Aarna Infra Developers",
-    description:
-      "MUDA & TG RERA approved villa plots, 300m from RRR & 200m from NH-44. From ₹18,999/sq.yd. Bank loan available.",
-    images: [`${siteUrl}/assets/img/projects/openplots/Green-Meadows-1.jpg`],
-    site: "@Aarnainfradev",
-  },
-  icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/apple-touch-icon.png",
-  },
-  verification: {
-    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
-  },
-};
-
-/* ============================================================
-   STATIC DATA
+   STATIC DATA — module scope, computed once
    ============================================================ */
 const images = [
   {
@@ -147,7 +34,7 @@ const images = [
     src: "/assets/img/projects/openplots/Green-Meadows-5.jpg",
     alt: "Green Meadows open plots layout Balanagar — Aarna Infra Developers",
   },
-];
+] as const;
 
 const summary = [
   { label: "Location", value: "Near Shadnagar, Balanagar" },
@@ -160,7 +47,7 @@ const summary = [
   { label: "Road Sizes", value: "80' & 60' Feet Roads" },
   { label: "Price", value: "From ₹18,999 / Sq. Yd." },
   { label: "Bank Loan", value: "Available" },
-];
+] as const;
 
 const amenities = [
   { icon: "🚪", label: "Entrance Arch with Compound Wall" },
@@ -175,7 +62,7 @@ const amenities = [
   { icon: "🛡", label: "24/7 Security" },
   { icon: "👣", label: "Footpaths" },
   { icon: "🌧", label: "Rainwater Harvesting Pits" },
-];
+] as const;
 
 const highlights = [
   { icon: "🚔", label: "Police Station — Walking Distance" },
@@ -192,14 +79,14 @@ const highlights = [
   { icon: "🚉", label: "Railway Station — Close Proximity" },
   { icon: "🏢", label: "Geetanjali College — Nearby" },
   { icon: "🛤", label: "RRR & NH-44 — 300 Meters" },
-];
+] as const;
 
 const stats = [
   { value: "200–1000", label: "Sq. Yds. Plot Sizes" },
   { value: "MUDA", label: "& TG RERA Approved" },
   { value: "₹18,999", label: "Per Sq. Yard From" },
   { value: "80'/60'", label: "Feet CC Roads" },
-];
+] as const;
 
 const faqs = [
   {
@@ -238,81 +125,10 @@ const faqs = [
     q: "How do I book a site visit to Green Meadows?",
     a: "Call us at +91 99593 54255, message on WhatsApp, or fill the site visit form on this page. Our team will coordinate your visit at your preferred date and time.",
   },
-];
-
-/* ============================================================
-   SERVER ACTIONS (Forms)
-   ============================================================ */
-async function submitSiteVisit(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "site_visit",
-    project: "Green Meadows",
-    name: formData.get("inputName"),
-    mobile: formData.get("inputMobile"),
-    visitDate: formData.get("visitDate"),
-    visitTime: formData.get("visitTime"),
-    message: formData.get("textMessage"),
-    submittedAt: new Date().toISOString(),
-  };
-  // TODO: Save to CRM / DB / send email
-  console.log("Site Visit Lead:", payload);
-  redirect("/thank-you");
-}
-
-async function submitBrochure(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "brochure",
-    project: "Green Meadows",
-    name: formData.get("brochure-name"),
-    email: formData.get("brochure-email"),
-    phone: formData.get("brochure-phone"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Brochure Download:", payload);
-  redirect("/thank-you");
-}
-
-async function submitEnquiry(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "enquiry",
-    project: formData.get("customProjectNameEnquire"),
-    name: formData.get("customFullNameEnquire"),
-    email: formData.get("customEmailIdEnquire"),
-    phone: formData.get("customMobileNumberEnquire"),
-    message: formData.get("customMessageEnquire"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Enquiry:", payload);
-  redirect("/thank-you");
-}
-
-/* ============================================================
-   SMALL HELPERS
-   ============================================================ */
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M5 12h14m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+] as const;
 
 const timeSlots = Array.from({ length: 25 }, (_, i) => {
-  const total = 360 + i * 30; // 06:00 → 18:00
+  const total = 360 + i * 30;
   const h = Math.floor(total / 60);
   const m = total % 60;
   const suffix = h < 12 ? "AM" : "PM";
@@ -323,12 +139,22 @@ const timeSlots = Array.from({ length: 25 }, (_, i) => {
   };
 });
 
+const enquiryProjects = [
+  "Green Meadows",
+  "Magadha",
+  "Golden City",
+  "Golden Terra",
+  "Yuva Park",
+  "Karthikeya Green County",
+  "Golden Valley",
+  "SLN Sundaram Palm Villas",
+] as const;
+
 /* ============================================================
-   PAGE COMPONENT
+   JSON-LD — built ONCE at module load
    ============================================================ */
-export default function GreenMeadowsPage() {
-  /* ---------- JSON-LD SCHEMAS ---------- */
-  const organizationSchema = {
+const schemas = [
+  {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     name: "Aarna Infra Developers",
@@ -351,9 +177,8 @@ export default function GreenMeadowsPage() {
       "https://www.youtube.com/@aarnainfradevelopers",
       "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
     ],
-  };
-
-  const breadcrumbSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -377,9 +202,8 @@ export default function GreenMeadowsPage() {
         item: pageUrl,
       },
     ],
-  };
-
-  const listingSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "RealEstateListing",
     name: "Green Meadows — Open Plots in Balanagar Town",
@@ -419,9 +243,8 @@ export default function GreenMeadowsPage() {
       name: a.label,
       value: true,
     })),
-  };
-
-  const faqSchema = {
+  },
+  {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -429,28 +252,199 @@ export default function GreenMeadowsPage() {
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  },
+].map((s) => JSON.stringify(s).replace(/</g, "\\u003c"));
+
+/* ============================================================
+   SEO METADATA
+   ============================================================ */
+export const metadata: Metadata = {
+  title:
+    "Green Meadows — Open Plots in Balanagar Town | Aarna Infra Developers",
+  description:
+    "Buy MUDA (DTCP) & TG RERA approved luxury villa open plots at Green Meadows, Balanagar Town near Shadnagar. 200–1000 sq.yds plots just 300m from RRR and 200m from NH-44. 80' & 60' CC roads, underground drainage, 24/7 security, bank loan available. Price from ₹18,999/sq.yd. Book a site visit.",
+  keywords: [
+    "open plots in Balanagar Town",
+    "plots for sale Balanagar",
+    "villa plots Balanagar",
+    "plots near Shadnagar",
+    "land for sale Balanagar",
+    "residential plots Balanagar",
+    "plots near RRR Shadnagar",
+    "plots near NH-44",
+    "real estate Balanagar",
+    "MUDA approved plots Balanagar",
+    "DTCP approved plots Balanagar",
+    "TG RERA approved plots",
+    "RERA plots Balanagar",
+    "MUDA plots Shadnagar",
+    "Green Meadows DTCP LP/GP/204883/0017/2024",
+    "Green Meadows RERA P01400008728",
+    "Green Meadows plots",
+    "Green Meadows Balanagar",
+    "Green Meadows Aarna Infra",
+    "Green Meadows Shadnagar price",
+    "Green Meadows layout Balanagar",
+    "Green Meadows open plots",
+    "Green Meadows plot price 18999",
+    "plots at 18999 per sq yard",
+    "cheap plots near Shadnagar",
+    "budget plots near RRR",
+    "plots near Balanagar railway station",
+    "plots near Geetanjali College",
+    "plots near Geetanjali High School",
+    "plots near MRO Office Balanagar",
+    "plots near Police Station Balanagar",
+    "plots near Govt Hospital Balanagar",
+    "plots near Hill Park Restaurant",
+    "plots near Silver Spoon Restaurant",
+    "best plots to invest in Balanagar",
+    "plot buying guide Balanagar",
+    "invest in open plots near Shadnagar",
+    "plot price Balanagar 2025",
+    "200 to 1000 sq yards plots Balanagar",
+    "80 feet road plots Balanagar",
+    "mortgage plots with registration Balanagar",
+    "Aarna Infra Developers",
+    "Aarna Infra plots Balanagar",
+    "Aarna Infra Green Meadows",
+  ],
+  authors: [{ name: "Aarna Infra Developers" }],
+  creator: "Aarna Infra Developers",
+  publisher: "Aarna Infra Developers",
+  category: "Real Estate",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title:
+      "Green Meadows — MUDA & TG RERA Approved Open Plots in Balanagar | Aarna Infra Developers",
+    description:
+      "200–1000 sq.yds villa plots at Green Meadows, Balanagar Town — 300m from RRR, 200m from NH-44. 80' & 60' CC roads, underground drainage, bank loan available.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}${images[0].src}`,
+        width: 1200,
+        height: 630,
+        alt: "Green Meadows open plots Balanagar Town — Aarna Infra Developers",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Green Meadows — Open Plots in Balanagar Town | Aarna Infra Developers",
+    description:
+      "MUDA & TG RERA approved villa plots, 300m from RRR & 200m from NH-44. From ₹18,999/sq.yd. Bank loan available.",
+    images: [`${siteUrl}${images[0].src}`],
+    site: "@Aarnainfradev",
+  },
+  icons: {
+    icon: "/assets/img/favicon.png",
+    apple: "/assets/img/apple-touch-icon.png",
+  },
+  verification: {
+    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
+  },
+};
+
+/* ============================================================
+   SERVER ACTIONS
+   ============================================================ */
+async function submitSiteVisit(formData: FormData) {
+  "use server";
+  const payload = {
+    type: "site_visit",
+    project: "Green Meadows",
+    name: formData.get("inputName"),
+    mobile: formData.get("inputMobile"),
+    visitDate: formData.get("visitDate"),
+    visitTime: formData.get("visitTime"),
+    message: formData.get("textMessage"),
+    submittedAt: new Date().toISOString(),
   };
+  console.log("Site Visit Lead:", payload);
+  redirect("/thank-you");
+}
 
-  const schemas = [
-    organizationSchema,
-    breadcrumbSchema,
-    listingSchema,
-    faqSchema,
-  ];
+async function submitBrochure(formData: FormData) {
+  "use server";
+  const payload = {
+    type: "brochure",
+    project: "Green Meadows",
+    name: formData.get("brochure-name"),
+    email: formData.get("brochure-email"),
+    phone: formData.get("brochure-phone"),
+    submittedAt: new Date().toISOString(),
+  };
+  console.log("Brochure Download:", payload);
+  redirect("/thank-you");
+}
 
+async function submitEnquiry(formData: FormData) {
+  "use server";
+  const payload = {
+    type: "enquiry",
+    project: formData.get("customProjectNameEnquire"),
+    name: formData.get("customFullNameEnquire"),
+    email: formData.get("customEmailIdEnquire"),
+    phone: formData.get("customMobileNumberEnquire"),
+    message: formData.get("customMessageEnquire"),
+    submittedAt: new Date().toISOString(),
+  };
+  console.log("Enquiry:", payload);
+  redirect("/thank-you");
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+    >
+      <path
+        d="M5 12h14m-6-6 6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+export default function GreenMeadowsPage() {
   return (
     <main id="top" className="overflow-hidden bg-[#F7F6F2] text-black">
       {schemas.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
 
-      {/* ============================ HERO ============================ */}
+      {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
@@ -490,7 +484,6 @@ export default function GreenMeadowsPage() {
               >
                 Book a Site Visit <ArrowIcon />
               </a>
-
               <a
                 href="#brochure-popup"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
@@ -503,33 +496,30 @@ export default function GreenMeadowsPage() {
               aria-label="Breadcrumb"
               className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
-                Home
-              </Link>
+              <Link href="/" className="transition hover:text-[#800000]">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">
-                Projects
-              </Link>
+              <Link href="/projects" className="transition hover:text-[#800000]">Projects</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/openplots" className="transition hover:text-[#800000]">
-                Open Plots
-              </Link>
+              <Link href="/openplots" className="transition hover:text-[#800000]">Open Plots</Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#800000]">Green Meadows</span>
             </nav>
           </div>
 
-          {/* Hero image */}
           <div className="relative">
             <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#FFFF00] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
-              <img
-                src={images[0].src}
-                alt={images[0].alt}
-                className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
-                fetchPriority="high"
-              />
+              <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
+                <Image
+                  src={images[0].src}
+                  alt={images[0].alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 hover:scale-105"
+                />
+              </div>
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
@@ -551,7 +541,7 @@ export default function GreenMeadowsPage() {
         <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#FFFF00] to-[#800000]" />
       </section>
 
-      {/* ======================== STATS STRIP ======================== */}
+      {/* STATS */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {stats.map((item, index) => (
@@ -572,9 +562,8 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ================== CAROUSEL + SUMMARY + DESC ================== */}
+      {/* CAROUSEL + SUMMARY */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-28">
-        {/* Image carousel (CSS scroll-snap) */}
         <div>
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
             <div
@@ -582,12 +571,17 @@ export default function GreenMeadowsPage() {
               style={{ scrollBehavior: "smooth", scrollbarWidth: "none" }}
             >
               {images.map((img, i) => (
-                <div key={img.src} className="w-full shrink-0 snap-center">
-                  <img
+                <div
+                  key={img.src}
+                  className="relative h-[300px] w-full shrink-0 snap-center sm:h-[420px] lg:h-[480px]"
+                >
+                  <Image
                     src={img.src}
                     alt={img.alt}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="h-[300px] w-full object-cover sm:h-[420px] lg:h-[480px]"
+                    fill
+                    priority={i === 0}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
+                    className="object-cover"
                   />
                 </div>
               ))}
@@ -598,11 +592,8 @@ export default function GreenMeadowsPage() {
           </p>
         </div>
 
-        {/* Quick summary + description */}
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-            Quick Summary
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Quick Summary</p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
             Green Meadows at a Glance
           </h2>
@@ -613,9 +604,7 @@ export default function GreenMeadowsPage() {
                 key={item.label}
                 className="flex items-center justify-between gap-4 px-5 py-3 text-sm sm:px-6 sm:text-base"
               >
-                <strong className="font-bold text-black/70">
-                  {item.label}
-                </strong>
+                <strong className="font-bold text-black/70">{item.label}</strong>
                 <span className="text-right text-black/80">{item.value}</span>
               </li>
             ))}
@@ -658,22 +647,17 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ==================== AMENITIES + HIGHLIGHTS ==================== */}
+      {/* AMENITIES + HIGHLIGHTS */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Amenities */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Amenities
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Amenities</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Project Amenities
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Every detail designed for comfort, sustainability, and long-term
-              value.
+              Every detail designed for comfort, sustainability, and long-term value.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {amenities.map((a) => (
                 <li
@@ -692,19 +676,14 @@ export default function GreenMeadowsPage() {
             </ul>
           </div>
 
-          {/* Location highlights */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Location
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Location</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Location Highlights
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Everything you need within walking distance — schools,
-              hospitals, offices, railway station, restaurants, and more.
+              Everything you need within walking distance — schools, hospitals, offices, railway station, restaurants, and more.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {highlights.map((h) => (
                 <li
@@ -721,10 +700,9 @@ export default function GreenMeadowsPage() {
                 </li>
               ))}
             </ul>
-
             <a
               href="#brochure-popup"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
             >
               Download Brochure <ArrowIcon />
             </a>
@@ -732,54 +710,45 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ==================== MEDIA (VIDEO + LAYOUT + MAP) ==================== */}
+      {/* MEDIA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Explore
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Explore</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Project Video, Layout &amp; Location
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Watch the walkthrough, review the layout plan, and see exactly
-              where Green Meadows is on the map.
+              Watch the walkthrough, review the layout plan, and see exactly where Green Meadows is on the map.
             </p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {/* Video */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Project Video
               </div>
-              <video
-                controls
-                className="aspect-video w-full bg-black"
-                preload="metadata"
-              >
-                <source
-                  src="/assets/img/videos/Green-Meadows.mp4"
-                  type="video/mp4"
-                />
+              <video controls className="aspect-video w-full bg-black" preload="metadata">
+                <source src="/assets/img/videos/Green-Meadows.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
 
-            {/* Layout */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Layout Plan
               </div>
-              <img
-                src="/assets/img/layouts/Green-Meadows-Layout.jpg"
-                alt="Green Meadows open plots layout plan in Balanagar Town"
-                className="h-full max-h-[460px] w-full object-contain"
-              />
+              <div className="relative h-[460px] w-full">
+                <Image
+                  src="/assets/img/layouts/Green-Meadows-Layout.jpg"
+                  alt="Green Meadows open plots layout plan in Balanagar Town"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </div>
             </div>
 
-            {/* Map */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm lg:col-span-2">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Location on Map
@@ -799,29 +768,25 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ==================== SITE VISIT FORM ==================== */}
+      {/* SITE VISIT */}
       <section
         id="site-visit"
         className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Visit Green Meadows
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Visit Green Meadows</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Book a Site Visit
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Schedule a personalised visit to experience Green Meadows in
-              person. Our team will coordinate your visit at your preferred
-              date and time.
+              Schedule a personalised visit to experience Green Meadows in person. Our team will coordinate your visit at your preferred date and time.
             </p>
           </div>
 
           <div className="grid gap-6 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-12">
             <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-              <video autoPlay muted loop className="h-full w-full object-cover">
+              <video autoPlay muted loop playsInline className="h-full w-full object-cover">
                 <source src="/assets/img/car.mp4" type="video/mp4" />
               </video>
             </div>
@@ -830,10 +795,7 @@ export default function GreenMeadowsPage() {
               <input type="hidden" name="project_name" value="Green Meadows" />
 
               <div>
-                <label
-                  htmlFor="inputName"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputName" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Full Name
                 </label>
                 <input
@@ -847,10 +809,7 @@ export default function GreenMeadowsPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="inputMobile"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputMobile" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Mobile Number
                 </label>
                 <input
@@ -865,10 +824,7 @@ export default function GreenMeadowsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label
-                    htmlFor="visitDate"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitDate" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Date
                   </label>
                   <input
@@ -880,10 +836,7 @@ export default function GreenMeadowsPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="visitTime"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitTime" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Time
                   </label>
                   <select
@@ -893,23 +846,16 @@ export default function GreenMeadowsPage() {
                     defaultValue=""
                     className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
                   >
-                    <option value="" disabled>
-                      Select
-                    </option>
+                    <option value="" disabled>Select</option>
                     {timeSlots.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
-                      </option>
+                      <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="textMessage"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="textMessage" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Message
                 </label>
                 <textarea
@@ -933,19 +879,16 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ==================== FAQ ==================== */}
+      {/* FAQ */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Answers
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Answers</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Common questions about Green Meadows plots, approvals, amenities
-              and site visits.
+              Common questions about Green Meadows plots, approvals, amenities and site visits.
             </p>
           </div>
 
@@ -969,7 +912,7 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ==================== CTA ==================== */}
+      {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -984,9 +927,7 @@ export default function GreenMeadowsPage() {
                 Ready to Own a Plot at Green Meadows?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team to know availability, current pricing, or to
-                book a site visit. Prime plots at this landmark Balanagar
-                location are moving fast.
+                Contact our team to know availability, current pricing, or to book a site visit. Prime plots at this landmark Balanagar location are moving fast.
               </p>
             </div>
 
@@ -1010,11 +951,8 @@ export default function GreenMeadowsPage() {
         </div>
       </section>
 
-      {/* ==================== CATEGORY NAV ==================== */}
-      <nav
-        aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
-      >
+      {/* CATEGORY NAV */}
+      <nav aria-label="Property categories" className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
           <Link
             href="/apartments"
@@ -1043,7 +981,7 @@ export default function GreenMeadowsPage() {
         </div>
       </nav>
 
-      {/* ==================== BROCHURE POPUP (:target) ==================== */}
+      {/* BROCHURE POPUP */}
       <div
         id="brochure-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1056,9 +994,7 @@ export default function GreenMeadowsPage() {
           >
             ×
           </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">
-            Download Brochure
-          </h3>
+          <h3 className="text-xl font-extrabold text-[#800000]">Download Brochure</h3>
           <p className="mt-1 text-sm text-black/70">
             Fill in your details to receive the Green Meadows brochure.
           </p>
@@ -1095,7 +1031,7 @@ export default function GreenMeadowsPage() {
         </div>
       </div>
 
-      {/* ==================== ENQUIRE POPUP (:target) ==================== */}
+      {/* ENQUIRE POPUP */}
       <div
         id="enquire-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1141,19 +1077,8 @@ export default function GreenMeadowsPage() {
               className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
             >
               <option value="">Select Project</option>
-              {[
-                "Green Meadows",
-                "Magadha",
-                "Golden City",
-                "Golden Terra",
-                "Yuva Park",
-                "Karthikeya Green County",
-                "Golden Valley",
-                "SLN Sundaram Palm Villas",
-              ].map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
+              {enquiryProjects.map((p) => (
+                <option key={p} value={p}>{p}</option>
               ))}
             </select>
             <textarea
@@ -1173,7 +1098,7 @@ export default function GreenMeadowsPage() {
         </div>
       </div>
 
-      {/* ==================== FLOATING CONTACT ==================== */}
+      {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
           href="https://wa.me/919959354255"

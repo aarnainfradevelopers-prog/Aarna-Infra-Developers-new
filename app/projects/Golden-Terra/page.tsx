@@ -1,123 +1,17 @@
+// app/projects/Golden-Terra/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 
+/* ============================================================
+   CONSTANTS
+   ============================================================ */
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-Terra`;
 
 /* ============================================================
-   SEO METADATA
-   ============================================================ */
-export const metadata: Metadata = {
-  title:
-    "Open Plots in Shadnagar | Golden Terra by Aarna Infra Developers",
-  description:
-    "Buy HMDA & RERA approved highway-facing commercial and residential open plots at Golden Terra, Shadnagar. Located beside Shadnagar Tollgate, 2 mins from RRR & ORR, 3 mins from NRSC (ISRO), 7 mins from Microsoft Data Center. Plot sizes 150–1100 sq.yds. Bank loan available. Book a site visit today.",
-  keywords: [
-    // Head terms
-    "open plots in Shadnagar",
-    "plots for sale in Shadnagar",
-    "plots near Shadnagar Tollgate",
-    "highway facing plots Shadnagar",
-    "commercial plots Shadnagar",
-    "residential plots Shadnagar",
-    "land for sale Shadnagar",
-    "plot ventures Shadnagar",
-    "real estate Shadnagar",
-
-    // Approvals
-    "HMDA approved plots Shadnagar",
-    "RERA approved plots Shadnagar",
-    "DTCP approved plots Shadnagar",
-    "HMDA LP 0466/HMDA/SWDL/2025",
-    "RERA P02400010212",
-
-    // Project
-    "Golden Terra plots",
-    "Golden Terra Shadnagar",
-    "Golden Terra Aarna Infra",
-    "Golden Terra Shadnagar price",
-    "Golden Terra layout Shadnagar",
-    "Golden Terra open plots",
-
-    // Location long-tail
-    "plots near RRR Shadnagar",
-    "plots near ORR Shadnagar",
-    "plots near NRSC ISRO",
-    "plots near Microsoft Data Center Hyderabad",
-    "plots near Shadnagar Railway Station",
-    "plots on Bangalore NH-44",
-    "plots near Amazon Hyderabad",
-    "plots near Hyderabad Airport",
-    "highway plots near Shadnagar tollgate",
-
-    // Buyer intent
-    "best plots to invest in Shadnagar",
-    "plot buying guide Shadnagar",
-    "invest in open plots near Hyderabad",
-    "Shadnagar plot price 2025",
-    "150 to 1100 sq yards plots Shadnagar",
-    "plots for commercial use Hyderabad",
-    "plots for investment near ORR",
-
-    // Brand
-    "Aarna Infra Developers",
-    "Aarna Infra plots Shadnagar",
-    "Aarna Infra Golden Terra",
-  ],
-  authors: [{ name: "Aarna Infra Developers" }],
-  creator: "Aarna Infra Developers",
-  publisher: "Aarna Infra Developers",
-  category: "Real Estate",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title:
-      "Golden Terra — HMDA & RERA Approved Open Plots in Shadnagar | Aarna Infra Developers",
-    description:
-      "Highway-facing commercial & residential plots beside Shadnagar Tollgate, 2 mins from RRR & ORR, 3 mins from NRSC (ISRO), 7 mins from Microsoft Data Center. 150–1100 sq.yds with bank loan available.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    type: "website",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${siteUrl}/assets/img/projects/openplots/Golden-Terra-1.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Golden Terra open plots in Shadnagar — Aarna Infra Developers",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Golden Terra — Open Plots in Shadnagar | Aarna Infra Developers",
-    description:
-      "HMDA & RERA approved highway-facing plots beside Shadnagar Tollgate. 2 mins from RRR, 3 mins from NRSC (ISRO), 7 mins from Microsoft Data Center.",
-    images: [`${siteUrl}/assets/img/projects/openplots/Golden-Terra-1.jpg`],
-    site: "@Aarnainfradev",
-  },
-  icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/apple-touch-icon.png",
-  },
-  verification: {
-    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
-  },
-};
-
-/* ============================================================
-   STATIC DATA
+   STATIC DATA — module scope, computed once
    ============================================================ */
 const images = [
   {
@@ -140,7 +34,7 @@ const images = [
     src: "/assets/img/projects/openplots/Golden-Terra-5.jpg",
     alt: "Golden Terra open plots layout Shadnagar — Aarna Infra Developers",
   },
-];
+] as const;
 
 const summary = [
   { label: "Project Name", value: "Golden Terra" },
@@ -151,7 +45,7 @@ const summary = [
   { label: "Location", value: "Beside Shadnagar Tollgate, near RRR" },
   { label: "Plot Sizes", value: "150 – 1100 Sq. Yds." },
   { label: "Bank Loan", value: "Yes, Available" },
-];
+] as const;
 
 const amenities = [
   { icon: "🛣", label: "33 Feet Wide BT Roads" },
@@ -163,7 +57,7 @@ const amenities = [
   { icon: "🚪", label: "Grand Entrance Arch" },
   { icon: "⚡", label: "Electric Lines" },
   { icon: "💡", label: "Street Lights" },
-];
+] as const;
 
 const highlights = [
   { icon: "🛤", label: "Bangalore NH-44 Facing" },
@@ -174,14 +68,14 @@ const highlights = [
   { icon: "✈", label: "Airport — 35 Mins" },
   { icon: "🖥", label: "Microsoft Data Center — 7 Mins" },
   { icon: "🚉", label: "Shadnagar Railway Station — 5 Mins" },
-];
+] as const;
 
 const stats = [
   { value: "150–1100", label: "Sq. Yds. Plot Sizes" },
   { value: "HMDA", label: "& RERA Approved" },
   { value: "NH-44", label: "Highway Facing" },
   { value: "RRR", label: "Just 2 Mins Away" },
-];
+] as const;
 
 const faqs = [
   {
@@ -216,10 +110,231 @@ const faqs = [
     q: "How do I book a site visit to Golden Terra?",
     a: "Call us at +91 99593 54255, message on WhatsApp, or fill the site visit form on this page. Our team will coordinate your visit at your preferred date and time.",
   },
-];
+] as const;
+
+const timeSlots = Array.from({ length: 25 }, (_, i) => {
+  const total = 360 + i * 30;
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  const suffix = h < 12 ? "AM" : "PM";
+  const hh = ((h + 11) % 12) + 1;
+  return {
+    value: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
+    label: `${String(hh).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`,
+  };
+});
+
+const enquiryProjects = [
+  "Golden Terra",
+  "Magadha",
+  "Golden City",
+  "Yuva Park",
+  "Karthikeya Green County",
+  "Golden Valley",
+  "Green Meadows",
+  "SLN Sundaram Palm Villas",
+] as const;
 
 /* ============================================================
-   SERVER ACTIONS (Forms)
+   JSON-LD — built ONCE at module load
+   ============================================================ */
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    name: "Aarna Infra Developers",
+    url: siteUrl,
+    logo: `${siteUrl}/assets/img/Logo.jpg`,
+    image: `${siteUrl}/assets/img/Logo.jpg`,
+    telephone: "+91-9959354255",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Premnagar, Khairtabad",
+      addressLocality: "Hyderabad",
+      addressRegion: "Telangana",
+      postalCode: "500004",
+      addressCountry: "IN",
+    },
+    sameAs: [
+      "https://www.facebook.com/aarnainfradevelopers",
+      "https://twitter.com/Aarnainfradev",
+      "https://www.instagram.com/aarnainfradevelopers/",
+      "https://www.youtube.com/@aarnainfradevelopers",
+      "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: `${siteUrl}/projects`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Open Plots",
+        item: `${siteUrl}/openplots`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: "Golden Terra",
+        item: pageUrl,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    name: "Golden Terra — Open Plots in Shadnagar",
+    description:
+      "HMDA & RERA approved highway-facing commercial and residential open plots beside Shadnagar Tollgate, near RRR. Plot sizes 150–1100 sq.yds with bank loan available.",
+    url: pageUrl,
+    image: images.map((i) => `${siteUrl}${i.src}`),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Beside Shadnagar Tollgate, near RRR",
+      addressLocality: "Shadnagar",
+      addressRegion: "Telangana",
+      postalCode: "509216",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 17.003751,
+      longitude: 78.194008,
+    },
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "INR",
+      url: pageUrl,
+      seller: { "@type": "Organization", name: "Aarna Infra Developers" },
+    },
+    amenityFeature: amenities.map((a) => ({
+      "@type": "LocationFeatureSpecification",
+      name: a.label,
+      value: true,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+].map((s) => JSON.stringify(s).replace(/</g, "\\u003c"));
+
+/* ============================================================
+   SEO METADATA
+   ============================================================ */
+export const metadata: Metadata = {
+  title:
+    "Open Plots in Shadnagar | Golden Terra by Aarna Infra Developers",
+  description:
+    "Buy HMDA & RERA approved highway-facing commercial and residential open plots at Golden Terra, Shadnagar. Located beside Shadnagar Tollgate, 2 mins from RRR & ORR, 3 mins from NRSC (ISRO), 7 mins from Microsoft Data Center. Plot sizes 150–1100 sq.yds. Bank loan available. Book a site visit today.",
+  keywords: [
+    "open plots in Shadnagar",
+    "plots for sale in Shadnagar",
+    "plots near Shadnagar Tollgate",
+    "highway facing plots Shadnagar",
+    "commercial plots Shadnagar",
+    "residential plots Shadnagar",
+    "land for sale Shadnagar",
+    "plot ventures Shadnagar",
+    "real estate Shadnagar",
+    "HMDA approved plots Shadnagar",
+    "RERA approved plots Shadnagar",
+    "DTCP approved plots Shadnagar",
+    "HMDA LP 0466/HMDA/SWDL/2025",
+    "RERA P02400010212",
+    "Golden Terra plots",
+    "Golden Terra Shadnagar",
+    "Golden Terra Aarna Infra",
+    "Golden Terra Shadnagar price",
+    "Golden Terra layout Shadnagar",
+    "Golden Terra open plots",
+    "plots near RRR Shadnagar",
+    "plots near ORR Shadnagar",
+    "plots near NRSC ISRO",
+    "plots near Microsoft Data Center Hyderabad",
+    "plots near Shadnagar Railway Station",
+    "plots on Bangalore NH-44",
+    "plots near Amazon Hyderabad",
+    "plots near Hyderabad Airport",
+    "highway plots near Shadnagar tollgate",
+    "best plots to invest in Shadnagar",
+    "plot buying guide Shadnagar",
+    "invest in open plots near Hyderabad",
+    "Shadnagar plot price 2025",
+    "150 to 1100 sq yards plots Shadnagar",
+    "plots for commercial use Hyderabad",
+    "plots for investment near ORR",
+    "Aarna Infra Developers",
+    "Aarna Infra plots Shadnagar",
+    "Aarna Infra Golden Terra",
+  ],
+  authors: [{ name: "Aarna Infra Developers" }],
+  creator: "Aarna Infra Developers",
+  publisher: "Aarna Infra Developers",
+  category: "Real Estate",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: { canonical: pageUrl },
+  openGraph: {
+    title:
+      "Golden Terra — HMDA & RERA Approved Open Plots in Shadnagar | Aarna Infra Developers",
+    description:
+      "Highway-facing commercial & residential plots beside Shadnagar Tollgate, 2 mins from RRR & ORR, 3 mins from NRSC (ISRO), 7 mins from Microsoft Data Center. 150–1100 sq.yds with bank loan available.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}${images[0].src}`,
+        width: 1200,
+        height: 630,
+        alt: "Golden Terra open plots in Shadnagar — Aarna Infra Developers",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Golden Terra — Open Plots in Shadnagar | Aarna Infra Developers",
+    description:
+      "HMDA & RERA approved highway-facing plots beside Shadnagar Tollgate. 2 mins from RRR, 3 mins from NRSC (ISRO), 7 mins from Microsoft Data Center.",
+    images: [`${siteUrl}${images[0].src}`],
+    site: "@Aarnainfradev",
+  },
+  icons: {
+    icon: "/assets/img/favicon.png",
+    apple: "/assets/img/apple-touch-icon.png",
+  },
+  verification: {
+    google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8",
+  },
+};
+
+/* ============================================================
+   SERVER ACTIONS
    ============================================================ */
 async function submitSiteVisit(formData: FormData) {
   "use server";
@@ -233,7 +348,6 @@ async function submitSiteVisit(formData: FormData) {
     message: formData.get("textMessage"),
     submittedAt: new Date().toISOString(),
   };
-  // TODO: Save to CRM / DB / send email
   console.log("Site Visit Lead:", payload);
   redirect("/thank-you");
 }
@@ -268,7 +382,7 @@ async function submitEnquiry(formData: FormData) {
 }
 
 /* ============================================================
-   SMALL HELPERS
+   HELPERS
    ============================================================ */
 function ArrowIcon() {
   return (
@@ -289,139 +403,21 @@ function ArrowIcon() {
   );
 }
 
-const timeSlots = Array.from({ length: 25 }, (_, i) => {
-  const total = 360 + i * 30; // 06:00 → 18:00
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  const suffix = h < 12 ? "AM" : "PM";
-  const hh = ((h + 11) % 12) + 1;
-  return {
-    value: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
-    label: `${String(hh).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`,
-  };
-});
-
 /* ============================================================
-   PAGE COMPONENT
+   PAGE
    ============================================================ */
 export default function GoldenTerraPage() {
-  /* ---------- JSON-LD SCHEMAS ---------- */
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Aarna Infra Developers",
-    url: siteUrl,
-    logo: `${siteUrl}/assets/img/Logo.jpg`,
-    image: `${siteUrl}/assets/img/Logo.jpg`,
-    telephone: "+91-9959354255",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: "500004",
-      addressCountry: "IN",
-    },
-    sameAs: [
-      "https://www.facebook.com/aarnainfradevelopers",
-      "https://twitter.com/Aarnainfradev",
-      "https://www.instagram.com/aarnainfradevelopers/",
-      "https://www.youtube.com/@aarnainfradevelopers",
-      "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
-    ],
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Projects",
-        item: `${siteUrl}/projects`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Open Plots",
-        item: `${siteUrl}/openplots`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: "Golden Terra",
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const listingSchema = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateListing",
-    name: "Golden Terra — Open Plots in Shadnagar",
-    description:
-      "HMDA & RERA approved highway-facing commercial and residential open plots beside Shadnagar Tollgate, near RRR. Plot sizes 150–1100 sq.yds with bank loan available.",
-    url: pageUrl,
-    image: images.map((i) => `${siteUrl}${i.src}`),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Beside Shadnagar Tollgate, near RRR",
-      addressLocality: "Shadnagar",
-      addressRegion: "Telangana",
-      postalCode: "509216",
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 17.003751,
-      longitude: 78.194008,
-    },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "INR",
-      url: pageUrl,
-      seller: { "@type": "Organization", name: "Aarna Infra Developers" },
-    },
-    amenityFeature: amenities.map((a) => ({
-      "@type": "LocationFeatureSpecification",
-      name: a.label,
-      value: true,
-    })),
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
-  const schemas = [
-    organizationSchema,
-    breadcrumbSchema,
-    listingSchema,
-    faqSchema,
-  ];
-
   return (
     <main id="top" className="overflow-hidden bg-[#F7F6F2] text-black">
       {schemas.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: schema }}
         />
       ))}
 
-      {/* ============================ HERO ============================ */}
+      {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
@@ -459,7 +455,6 @@ export default function GoldenTerraPage() {
               >
                 Book a Site Visit <ArrowIcon />
               </a>
-
               <a
                 href="#brochure-popup"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
@@ -472,33 +467,30 @@ export default function GoldenTerraPage() {
               aria-label="Breadcrumb"
               className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
-                Home
-              </Link>
+              <Link href="/" className="transition hover:text-[#800000]">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">
-                Projects
-              </Link>
+              <Link href="/projects" className="transition hover:text-[#800000]">Projects</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/openplots" className="transition hover:text-[#800000]">
-                Open Plots
-              </Link>
+              <Link href="/openplots" className="transition hover:text-[#800000]">Open Plots</Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#800000]">Golden Terra</span>
             </nav>
           </div>
 
-          {/* Hero image */}
           <div className="relative">
             <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#FFFF00] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
-              <img
-                src={images[0].src}
-                alt={images[0].alt}
-                className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
-                fetchPriority="high"
-              />
+              <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
+                <Image
+                  src={images[0].src}
+                  alt={images[0].alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition duration-700 hover:scale-105"
+                />
+              </div>
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
@@ -520,7 +512,7 @@ export default function GoldenTerraPage() {
         <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#FFFF00] to-[#800000]" />
       </section>
 
-      {/* ======================== STATS STRIP ======================== */}
+      {/* STATS */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {stats.map((item, index) => (
@@ -541,9 +533,8 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ================== CAROUSEL + SUMMARY + DESC ================== */}
+      {/* CAROUSEL + SUMMARY */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-28">
-        {/* Image carousel (CSS scroll-snap) */}
         <div>
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
             <div
@@ -551,12 +542,17 @@ export default function GoldenTerraPage() {
               style={{ scrollBehavior: "smooth", scrollbarWidth: "none" }}
             >
               {images.map((img, i) => (
-                <div key={img.src} className="w-full shrink-0 snap-center">
-                  <img
+                <div
+                  key={img.src}
+                  className="relative h-[300px] w-full shrink-0 snap-center sm:h-[420px] lg:h-[480px]"
+                >
+                  <Image
                     src={img.src}
                     alt={img.alt}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="h-[300px] w-full object-cover sm:h-[420px] lg:h-[480px]"
+                    fill
+                    priority={i === 0}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
+                    className="object-cover"
                   />
                 </div>
               ))}
@@ -567,11 +563,8 @@ export default function GoldenTerraPage() {
           </p>
         </div>
 
-        {/* Quick summary + description */}
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-            Quick Summary
-          </p>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Quick Summary</p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
             Golden Terra at a Glance
           </h2>
@@ -582,9 +575,7 @@ export default function GoldenTerraPage() {
                 key={item.label}
                 className="flex items-center justify-between gap-4 px-5 py-3 text-sm sm:px-6 sm:text-base"
               >
-                <strong className="font-bold text-black/70">
-                  {item.label}
-                </strong>
+                <strong className="font-bold text-black/70">{item.label}</strong>
                 <span className="text-right text-black/80">{item.value}</span>
               </li>
             ))}
@@ -623,22 +614,17 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ==================== AMENITIES + HIGHLIGHTS ==================== */}
+      {/* AMENITIES + HIGHLIGHTS */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Amenities */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Amenities
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Amenities</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Project Amenities
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Modern infrastructure designed for comfort, safety, and a secure
-              long-term investment.
+              Modern infrastructure designed for comfort, safety, and a secure long-term investment.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {amenities.map((a) => (
                 <li
@@ -657,19 +643,14 @@ export default function GoldenTerraPage() {
             </ul>
           </div>
 
-          {/* Location highlights */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Location
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Location</p>
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Location Highlights
             </h2>
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Strategically positioned on NH-44 with direct access to RRR, ORR,
-              and Hyderabad&apos;s biggest employment and data hubs.
+              Strategically positioned on NH-44 with direct access to RRR, ORR, and Hyderabad&apos;s biggest employment and data hubs.
             </p>
-
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {highlights.map((h) => (
                 <li
@@ -686,10 +667,9 @@ export default function GoldenTerraPage() {
                 </li>
               ))}
             </ul>
-
             <a
               href="#brochure-popup"
-              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
             >
               Download Brochure <ArrowIcon />
             </a>
@@ -697,24 +677,20 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ==================== MEDIA (VIDEO + LAYOUT + MAP) ==================== */}
+      {/* MEDIA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Explore
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Explore</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Project Video, Layout &amp; Location
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Watch the walkthrough, review the layout plan, and see exactly
-              where Golden Terra is on the map.
+              Watch the walkthrough, review the layout plan, and see exactly where Golden Terra is on the map.
             </p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {/* Video (YouTube) */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Project Video
@@ -731,19 +707,21 @@ export default function GoldenTerraPage() {
               </div>
             </div>
 
-            {/* Layout */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Layout Plan
               </div>
-              <img
-                src="/assets/img/layouts/Golden-Terra Layout.jpg"
-                alt="Golden Terra open plots layout plan in Shadnagar"
-                className="h-full max-h-[460px] w-full object-contain"
-              />
+              <div className="relative h-[460px] w-full">
+                <Image
+                  src="/assets/img/layouts/Golden-Terra Layout.jpg"
+                  alt="Golden Terra open plots layout plan in Shadnagar"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain"
+                />
+              </div>
             </div>
 
-            {/* Map */}
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm lg:col-span-2">
               <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
                 Location on Map
@@ -763,29 +741,25 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ==================== SITE VISIT FORM ==================== */}
+      {/* SITE VISIT */}
       <section
         id="site-visit"
         className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Visit Golden Terra
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Visit Golden Terra</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Book a Site Visit
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Schedule a personalised visit to experience Golden Terra in
-              person. Our team will coordinate your visit at your preferred
-              date and time.
+              Schedule a personalised visit to experience Golden Terra in person. Our team will coordinate your visit at your preferred date and time.
             </p>
           </div>
 
           <div className="grid gap-6 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-12">
             <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-              <video autoPlay muted loop className="h-full w-full object-cover">
+              <video autoPlay muted loop playsInline className="h-full w-full object-cover">
                 <source src="/assets/img/car.mp4" type="video/mp4" />
               </video>
             </div>
@@ -794,10 +768,7 @@ export default function GoldenTerraPage() {
               <input type="hidden" name="project_name" value="Golden Terra" />
 
               <div>
-                <label
-                  htmlFor="inputName"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputName" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Full Name
                 </label>
                 <input
@@ -811,10 +782,7 @@ export default function GoldenTerraPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="inputMobile"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="inputMobile" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Mobile Number
                 </label>
                 <input
@@ -829,10 +797,7 @@ export default function GoldenTerraPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label
-                    htmlFor="visitDate"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitDate" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Date
                   </label>
                   <input
@@ -844,10 +809,7 @@ export default function GoldenTerraPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="visitTime"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                  >
+                  <label htmlFor="visitTime" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                     Time
                   </label>
                   <select
@@ -857,23 +819,16 @@ export default function GoldenTerraPage() {
                     defaultValue=""
                     className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
                   >
-                    <option value="" disabled>
-                      Select
-                    </option>
+                    <option value="" disabled>Select</option>
                     {timeSlots.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
-                      </option>
+                      <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="textMessage"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60"
-                >
+                <label htmlFor="textMessage" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
                   Message
                 </label>
                 <textarea
@@ -897,19 +852,16 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ==================== FAQ ==================== */}
+      {/* FAQ */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Answers
-            </p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Answers</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Common questions about Golden Terra plots, approvals, amenities
-              and site visits.
+              Common questions about Golden Terra plots, approvals, amenities and site visits.
             </p>
           </div>
 
@@ -933,7 +885,7 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ==================== CTA ==================== */}
+      {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -948,9 +900,7 @@ export default function GoldenTerraPage() {
                 Ready to Own a Plot at Golden Terra?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team to know availability, pricing, or to book a
-                site visit. Prime highway-facing plots at this landmark
-                Shadnagar location are moving fast.
+                Contact our team to know availability, pricing, or to book a site visit. Prime highway-facing plots at this landmark Shadnagar location are moving fast.
               </p>
             </div>
 
@@ -974,11 +924,8 @@ export default function GoldenTerraPage() {
         </div>
       </section>
 
-      {/* ==================== CATEGORY NAV ==================== */}
-      <nav
-        aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
-      >
+      {/* CATEGORY NAV */}
+      <nav aria-label="Property categories" className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
           <Link
             href="/apartments"
@@ -1007,7 +954,7 @@ export default function GoldenTerraPage() {
         </div>
       </nav>
 
-      {/* ==================== BROCHURE POPUP (:target) ==================== */}
+      {/* BROCHURE POPUP */}
       <div
         id="brochure-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1020,9 +967,7 @@ export default function GoldenTerraPage() {
           >
             ×
           </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">
-            Download Brochure
-          </h3>
+          <h3 className="text-xl font-extrabold text-[#800000]">Download Brochure</h3>
           <p className="mt-1 text-sm text-black/70">
             Fill in your details to receive the Golden Terra brochure.
           </p>
@@ -1059,7 +1004,7 @@ export default function GoldenTerraPage() {
         </div>
       </div>
 
-      {/* ==================== ENQUIRE POPUP (:target) ==================== */}
+      {/* ENQUIRE POPUP */}
       <div
         id="enquire-popup"
         className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
@@ -1105,19 +1050,8 @@ export default function GoldenTerraPage() {
               className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
             >
               <option value="">Select Project</option>
-              {[
-                "Golden Terra",
-                "Magadha",
-                "Golden City",
-                "Yuva Park",
-                "Karthikeya Green County",
-                "Golden Valley",
-                "Green Meadows",
-                "SLN Sundaram Palm Villas",
-              ].map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
+              {enquiryProjects.map((p) => (
+                <option key={p} value={p}>{p}</option>
               ))}
             </select>
             <textarea
@@ -1137,7 +1071,7 @@ export default function GoldenTerraPage() {
         </div>
       </div>
 
-      {/* ==================== FLOATING CONTACT ==================== */}
+      {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
           href="https://wa.me/919959354255"
