@@ -6,7 +6,7 @@
   
 "scripts": {
   "dev": "next dev",
- "build": "node --max-old-space-size=4096 ./node_modules/next/dist/bin/next build --webpack --experimental-debug-memory-usage",
+  "build": "cross-env NODE_OPTIONS=--max-old-space-size=6144 next build --webpack",
   "start": "next start"
 }
 ,
