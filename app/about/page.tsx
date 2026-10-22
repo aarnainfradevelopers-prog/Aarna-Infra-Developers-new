@@ -462,7 +462,7 @@ export default function AboutPage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 Explore Our Projects <ArrowIcon />
               </Link>
@@ -674,7 +674,7 @@ export default function AboutPage() {
 
           <Link
             href="/projects"
-            className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full border border-[#800000]/30 bg-white px-6 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+            className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full border border-[#800000]/30 bg-white px-6 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
           >
             View All Projects <ArrowIcon />
           </Link>
@@ -791,7 +791,7 @@ export default function AboutPage() {
         <div className="mt-10 text-center">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#800000]/30 bg-white px-6 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#800000]/30 bg-white px-6 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
           >
             View All Locations <ArrowIcon />
           </Link>
@@ -1280,7 +1280,7 @@ export default function AboutPage() {
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FFFF00]  px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
               >
                 ☎ Call 9959354255
               </a>
@@ -1289,7 +1289,7 @@ export default function AboutPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
               >
                 Chat on WhatsApp
               </a>

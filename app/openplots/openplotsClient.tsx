@@ -442,7 +442,7 @@ export default function OpenPlotsPage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 Explore Projects <ArrowIcon />
               </a>
@@ -993,25 +993,24 @@ export default function OpenPlotsPage() {
             </div>
 
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-              <button
-                type="button"
-                onClick={() => openPopup("callback")}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
-              >
-                Request a Call Back
-              </button>
+           
+  <Link
+    href="/contact"
+    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FFFF00] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
+  >
+    Request a Call Back
+  </Link>
 
-              <button
-                type="button"
-                onClick={() => openPopup("enquiry")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
-              >
-                Enquire Now
-              </button>
+  <Link
+    href="/contact"
+    className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
+  >
+    Enquire Now
+  </Link>
 
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white  hover:text-white"
               >
                 ☎ Call 9959354255
               </a>
@@ -1056,158 +1055,9 @@ export default function OpenPlotsPage() {
         </div>
       </nav>
 
-      {/* FLOATING CONTACT SHORTCUTS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-sm font-extrabold text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
+      
 
-      {/* POPUP FORM */}
-      {popup && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closePopup();
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            className="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={closePopup}
-              disabled={loading}
-              aria-label="Close enquiry form"
-              className="absolute right-4 top-3 text-3xl text-black/50 hover:text-black disabled:opacity-40"
-            >
-              &times;
-            </button>
-
-            <h2
-              id="project-modal-title"
-              className="pr-8 text-2xl font-extrabold text-[#800000]"
-            >
-              {popup === "callback" ? "Request a Call Back" : "Enquire Now"}
-            </h2>
-
-            <p className="mt-2 text-sm leading-6 text-black/60">
-              Fill out the form below and we&apos;ll get back to you shortly.
-            </p>
-
-            <form onSubmit={submitForm} className="mt-6 space-y-4">
-              <input
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                autoComplete="name"
-                maxLength={100}
-                required
-                className={fieldClass}
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                autoComplete="email"
-                maxLength={254}
-                required
-                className={fieldClass}
-              />
-
-              <input
-                type="tel"
-                name="phone"
-                placeholder="10-digit Mobile Number"
-                autoComplete="tel-national"
-                inputMode="numeric"
-                pattern="[0-9]{10}"
-                minLength={10}
-                maxLength={10}
-                required
-                className={fieldClass}
-              />
-
-              {popup === "enquiry" && (
-                <select
-                  name="project"
-                  defaultValue=""
-                  required
-                  className={fieldClass}
-                >
-                  <option value="" disabled>
-                    Select Project
-                  </option>
-
-                  {enquiryProjects.map((project) => (
-                    <option key={project} value={project}>
-                      {project}
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              <textarea
-                name="message"
-                rows={4}
-                placeholder="Your Message"
-                maxLength={2000}
-                required
-                className={`${fieldClass} resize-y`}
-              />
-
-              {message && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className={`rounded-lg p-3 text-sm ${
-                    success
-                      ? "bg-green-50 text-green-800"
-                      : "bg-red-50 text-red-700"
-                  }`}
-                >
-                  {message}
-                </p>
-              )}
-
-              {success ? (
-                <button
-                  type="button"
-                  onClick={closePopup}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black"
-                >
-                  Close
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? "Submitting..." : "Send"}
-                </button>
-              )}
-            </form>
-          </section>
-        </div>
-      )}
+     
     </main>
   );
 }

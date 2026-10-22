@@ -301,7 +301,7 @@ export default function ServicesClient() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 Explore Our Projects <ArrowIcon />
               </Link>
@@ -332,7 +332,9 @@ export default function ServicesClient() {
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <img
-                src="/assets/img/services/Services.jpg"
+                // src="/img/projects/aarna-infra-developers-who-we-are.png"
+
+                 src="/img/aarna-infra-developers-real-estate-services.png"
                 alt="Aarna Infra Developers real estate services in Hyderabad"
                 className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
                 fetchPriority="high"
@@ -535,7 +537,7 @@ export default function ServicesClient() {
 
                 <Link
                   href="/contact"
-                  className="group hidden shrink-0 items-center gap-2 rounded-full border border-[#800000]/30 bg-white px-5 py-2.5 text-sm font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white lg:inline-flex"
+                  className="group hidden shrink-0 items-center gap-2 rounded-full border border-[#800000]/30 bg-white px-5 py-2.5 text-sm font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white lg:inline-flex"
                 >
                   Enquire <ArrowIcon />
                 </Link>
@@ -954,7 +956,7 @@ export default function ServicesClient() {
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FFFF00]  px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
               >
                 ☎ Call 9959354255
               </a>
@@ -963,7 +965,7 @@ export default function ServicesClient() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
               >
                 Chat on WhatsApp
               </a>

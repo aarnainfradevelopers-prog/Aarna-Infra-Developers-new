@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const locations = [
-  { name: "Shadnagar", href: "/open-plots-in-shadnagar" },
-  { name: "Kothur", href: "/open-plots-in-kothur" },
-  { name: "Kadthal", href: "/open-plots-in-kadthal" },
-  { name: "Sadashivpet", href: "/open-plots-in-sadashivpet" },
+  { name: "Shadnagar", href: "/projects/Golden-Terra" },
+  { name: "Balanagar", href: "projects/Green-Meadows" },
+  { name: "Kadthal", href: "/projects/Magadha" },
+  { name: "Sadashivpet", href: "/projects/Golden-City" },
 ];
 
 export default function HeroSection() {
@@ -29,7 +29,7 @@ export default function HeroSection() {
           <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.13] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             Discover Your
             <span className="mt-2 block text-[#800000]">
-              Dream Open Plot
+              Dream Open Plot & Villas
             </span>
             <span className="mt-2 block text-[#183323]">
               Near Hyderabad
@@ -72,7 +72,7 @@ export default function HeroSection() {
                 <Link
                   key={location.name}
                   href={location.href}
-                  className="rounded-full border border-[#355442]/15 bg-white/65 px-4 py-2 text-sm font-semibold text-[#183323] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                  className="rounded-full border border-[#355442]/15 bg-white/65 px-4 py-2 text-sm font-semibold text-[#183323] transition hover:border-[#800000] hover:bg-white hover:text-white"
                 >
                   {location.name}
                 </Link>

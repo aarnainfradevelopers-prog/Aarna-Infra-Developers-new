@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/channel-partner.html`;
+const pageUrl = `${siteUrl}/channel-partner`;
 
 const PROJECTS = [
   "Yuva Park",
@@ -158,270 +158,84 @@ const FAQS = [
   },
 ];
 
-type RegistrationFields = {
-  fullName: string;
-  companyName: string;
-  email: string;
-  phone: string;
-  panNumber: string;
-  aadhaarNumber: string;
-  businessType: string;
-  registeredAddress: string;
-  reraNumber: string;
-  referredBy: string;
-};
 
-const initialFields: RegistrationFields = {
-  fullName: "",
-  companyName: "",
-  email: "",
-  phone: "",
-  panNumber: "",
-  aadhaarNumber: "",
-  businessType: "",
-  registeredAddress: "",
-  reraNumber: "",
-  referredBy: "",
-};
 
-type Message = { type: "success" | "error"; text: string } | null;
 
-const inputClass =
-  "mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-black/40 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/10";
-
-const labelClass = "block text-sm font-semibold text-black";
-
-function validate(fields: RegistrationFields) {
-  if (!/^[a-zA-Z\s.'-]{3,50}$/.test(fields.fullName.trim())) {
-    return "Enter your full name using at least 3 letters.";
-  }
-  if (!fields.companyName.trim()) return "Enter your company name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
-    return "Enter a valid email address.";
-  }
-  if (!/^[6-9]\d{9}$/.test(fields.phone)) {
-    return "Enter a valid 10-digit Indian mobile number.";
-  }
-  if (!/^[A-Z]{5}\d{4}[A-Z]$/.test(fields.panNumber)) {
-    return "Enter a valid PAN number, for example ABCDE1234F.";
-  }
-  if (!/^\d{12}$/.test(fields.aadhaarNumber.replace(/\s/g, ""))) {
-    return "Enter a valid 12-digit Aadhaar number.";
-  }
-  if (!fields.businessType) return "Select your business type.";
-  if (!fields.registeredAddress.trim()) {
-    return "Enter your registered address.";
-  }
-  if (fields.reraNumber && !/^[A-Z]\d{10}$/.test(fields.reraNumber)) {
-    return "Enter a valid RERA number or leave the field empty.";
-  }
-  return "";
-}
 
 export default function ChannelPartnerClient() {
-  const [fields, setFields] = useState(initialFields);
-  const [message, setMessage] = useState<Message>(null);
+  type RegistrationFields = {
+    fullName: string;
+    companyName: string;
+    email: string;
+    phone: string;
+    panNumber: string;
+    aadhaarNumber: string;
+    businessType: string;
+    reraNumber: string;
+    registeredAddress: string;
+    referredBy: string;
+  };
+
+  type PopupFields = { name: string; email: string; phone: string; message: string };
+  const emptyRegistration: RegistrationFields = {
+    fullName: "", companyName: "", email: "", phone: "", panNumber: "",
+    aadhaarNumber: "", businessType: "", reraNumber: "", registeredAddress: "", referredBy: "",
+  };
+  const emptyPopup: PopupFields = { name: "", email: "", phone: "", message: "" };
+  const [fields, setFields] = useState<RegistrationFields>(emptyRegistration);
+  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [startedAt] = useState(() => Date.now());
+  const [honeypot, setHoneypot] = useState("");
   const [dialog, setDialog] = useState<"callback" | "enquiry" | null>(null);
-  const [dialogMessage, setDialogMessage] = useState<Message>(null);
-  const [dialogSubmitting, setDialogSubmitting] = useState(false);
+  const [dialogMessage, setDialogMessage] = useState<string | null>(null);
+  const [callbackFields, setCallbackFields] = useState<PopupFields>({ ...emptyPopup });
+  const [enquiryFields, setEnquiryFields] = useState<PopupFields>({ ...emptyPopup });
   const [project, setProject] = useState("");
-  const [callbackFields, setCallbackFields] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-  const [enquiryFields, setEnquiryFields] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-const [honeypot, setHoneypot] = useState("");
-const [startedAt, setStartedAt] = useState(0);
-const formRef = useRef<HTMLFormElement>(null);
+  const labelClass = "mb-2 block text-sm font-semibold text-black";
+  const inputClass = "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-black/40 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/10";
 
-useEffect(() => {
-  setStartedAt(Math.floor(Date.now() / 1000));
-}, []);
-
-  function updateField<K extends keyof RegistrationFields>(
-    key: K,
-    value: RegistrationFields[K]
-  ) {
-    setFields((previous) => ({ ...previous, [key]: value }));
+  function updateField<K extends keyof RegistrationFields>(key: K, value: RegistrationFields[K]) {
+    setFields((old) => ({ ...old, [key]: value }));
   }
 
-  function normalizeValue(name: string, value: string) {
-    if (name === "phone") return value.replace(/\D/g, "").slice(0, 10);
-    if (name === "panNumber" || name === "reraNumber") {
-      return value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    }
-    if (name === "aadhaarNumber") {
-      const digits = value.replace(/\D/g, "").slice(0, 12);
-      return digits.match(/.{1,4}/g)?.join(" ") ?? "";
-    }
-    return value;
+  function normalizeValue(key: "phone" | "panNumber" | "aadhaarNumber" | "reraNumber", value: string) {
+    if (key === "phone") return value.replace(/\D/g, "").slice(0, 10);
+    if (key === "aadhaarNumber") return value.replace(/\D/g, "").slice(0, 12);
+    return value.toUpperCase().replace(/\s/g, "").slice(0, key === "panNumber" ? 10 : 11);
   }
 
-  async function submitRegistration(event: React.FormEvent<HTMLFormElement>) {
+  function submitRegistration(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage(null);
-
-    if (honeypot) {
-      setMessage({
-        type: "success",
-        text: "Your registration has been received.",
-      });
+    if (honeypot.trim()) return;
+    if (!formRef.current?.reportValidity()) return;
+    if (!/^[6-9]\d{9}$/.test(fields.phone)) {
+      setMessage({ type: "error", text: "Please enter a valid 10-digit Indian mobile number." });
       return;
     }
-
-    const error = validate(fields);
-    if (error) {
-      setMessage({ type: "error", text: error });
-      return;
-    }
-
-    setSubmitting(true);
-
-    try {
-      const body = new FormData(formRef.current!);
-      body.set("form_start_time", String(startedAt));
-      body.set("website", honeypot);
-      body.set("aadhaarNumber", fields.aadhaarNumber.replace(/\s/g, ""));
-
-      const response = await fetch("/forms/channel-partner.php", {
-        method: "POST",
-        body,
-        headers: { "X-Requested-With": "XMLHttpRequest" },
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data.message ||
-            "Registration could not be submitted. Please try again."
-        );
-      }
-
-      setMessage({
-        type: "success",
-        text: "Registration submitted successfully! Our team will contact you within 24–48 hours.",
-      });
-      setFields(initialFields);
-
-      if (typeof window !== "undefined" && "gtag" in window) {
-        (
-          window as Window & {
-            gtag?: (...args: unknown[]) => void;
-          }
-        ).gtag?.("event", "conversion", {
-          send_to: "AW-457637666/abRICJT26e0BEKL-m9oB",
-          event_category: "Channel Partner",
-          event_label: "Registration",
-          value: 1,
-        });
-      }
-    } catch (error) {
-      setMessage({
-        type: "error",
-        text:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please contact us directly.",
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    const whatsappMessage = [
+      "NEW CHANNEL PARTNER REGISTRATION", "",
+      `Full Name: ${fields.fullName}`,
+      `Company Name: ${fields.companyName}`,
+      `Email: ${fields.email}`,
+      `Phone: ${fields.phone}`,
+      `Business Type: ${fields.businessType}`,
+      `RERA Number: ${fields.reraNumber || "Not provided"}`,
+      `Registered Address: ${fields.registeredAddress}`,
+      `Referred By: ${fields.referredBy || "Not provided"}`,
+      "", "PAN and Aadhaar numbers are not included in this WhatsApp message for privacy.",
+    ].join("\n");
+    const url = `https://wa.me/919959354255?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setMessage({ type: "success", text: "WhatsApp opened with your registration details. Press Send in WhatsApp to submit your registration." });
   }
 
-  async function submitPopup(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setDialogMessage(null);
+ 
+  
 
-    const current = dialog === "callback" ? callbackFields : enquiryFields;
 
-    if (!current.name.trim()) {
-      setDialogMessage({ type: "error", text: "Enter your name." });
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email)) {
-      setDialogMessage({ type: "error", text: "Enter a valid email address." });
-      return;
-    }
-    if (!/^[6-9]\d{9}$/.test(current.phone)) {
-      setDialogMessage({
-        type: "error",
-        text: "Enter a valid 10-digit mobile number.",
-      });
-      return;
-    }
-    if (!current.message.trim()) {
-      setDialogMessage({ type: "error", text: "Enter your message." });
-      return;
-    }
-    if (dialog === "enquiry" && !project) {
-      setDialogMessage({ type: "error", text: "Select a project." });
-      return;
-    }
-
-    setDialogSubmitting(true);
-
-    try {
-      const body = new FormData();
-      body.set("name", current.name);
-      body.set("email", current.email);
-      body.set("phone", current.phone);
-      body.set("message", current.message);
-
-      const endpoint =
-        dialog === "callback" ? "/forms/request.php" : "/forms/enquiry.php";
-
-      if (dialog === "enquiry") body.set("project", project);
-
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body,
-        headers: { "X-Requested-With": "XMLHttpRequest" },
-      });
-
-      const contentType = response.headers.get("content-type") || "";
-      const data = contentType.includes("application/json")
-        ? await response.json()
-        : null;
-
-      if (!response.ok || (data && data.success === false)) {
-        throw new Error(
-          data?.message || "Unable to submit your request. Please try again."
-        );
-      }
-
-      setDialogMessage({
-        type: "success",
-        text: "Your request has been submitted. Our team will contact you.",
-      });
-
-      if (dialog === "callback") {
-        setCallbackFields({ name: "", email: "", phone: "", message: "" });
-      } else {
-        setEnquiryFields({ name: "", email: "", phone: "", message: "" });
-        setProject("");
-      }
-    } catch (error) {
-      setDialogMessage({
-        type: "error",
-        text:
-          error instanceof Error
-            ? error.message
-            : "Unable to submit your request. Please try again.",
-      });
-    } finally {
-      setDialogSubmitting(false);
-    }
-  }
-
+  
   const required = <span className="text-red-600"> *</span>;
 
   const organizationSchema = {
@@ -557,7 +371,7 @@ useEffect(() => {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#registration"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 Register Now
               </a>
@@ -732,7 +546,6 @@ useEffect(() => {
               <form
                 ref={formRef}
                 onSubmit={submitRegistration}
-                noValidate
                 className="space-y-6"
               >
                 <input type="hidden" name="form_start_time" value={startedAt} />
@@ -828,27 +641,7 @@ useEffect(() => {
                     />
                   </div>
 
-                  <div>
-                    <label className={labelClass} htmlFor="panNumber">
-                      PAN Number{required}
-                    </label>
-                    <input
-                      className={inputClass}
-                      id="panNumber"
-                      name="panNumber"
-                      autoComplete="off"
-                      maxLength={10}
-                      required
-                      value={fields.panNumber}
-                      onChange={(e) =>
-                        updateField(
-                          "panNumber",
-                          normalizeValue("panNumber", e.target.value)
-                        )
-                      }
-                      placeholder="ABCDE1234F"
-                    />
-                  </div>
+                 
 
                   <div>
                     <label className={labelClass} htmlFor="aadhaarNumber">
@@ -900,26 +693,6 @@ useEffect(() => {
                     </select>
                   </div>
 
-                  <div>
-                    <label className={labelClass} htmlFor="reraNumber">
-                      RERA Number (Optional)
-                    </label>
-                    <input
-                      className={inputClass}
-                      id="reraNumber"
-                      name="reraNumber"
-                      autoComplete="off"
-                      maxLength={11}
-                      value={fields.reraNumber}
-                      onChange={(e) =>
-                        updateField(
-                          "reraNumber",
-                          normalizeValue("reraNumber", e.target.value)
-                        )
-                      }
-                      placeholder="A1234567890"
-                    />
-                  </div>
 
                   <div className="sm:col-span-2">
                     <label className={labelClass} htmlFor="registeredAddress">
@@ -1323,7 +1096,7 @@ useEffect(() => {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
               >
                 Chat on WhatsApp
               </a>
@@ -1332,35 +1105,8 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* FLOATING CONTACT SHORTCUTS */}
-      {/* <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-xs font-extrabold text-white shadow-lg hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg hover:scale-110"
-        >
-          ☎
-        </a>
-        <button
-          type="button"
-          onClick={() => {
-            setDialogMessage(null);
-            setDialog("enquiry");
-          }}
-          className="rounded-full bg-[#FFFF00] px-4 py-3 text-xs font-extrabold text-[#800000] shadow-lg hover:bg-white"
-        >
-          Enquire
-        </button>
-      </div> */}
+    
+      
 
       {/* POPUP DIALOG */}
       {dialog && (
@@ -1376,156 +1122,160 @@ useEffect(() => {
             aria-labelledby="popup-title"
             className="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
           >
-            <div className="mb-6 flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#800000]">
-                  Aarna Infra Developers
-                </p>
-                <h2
-                  id="popup-title"
-                  className="mt-2 text-2xl font-extrabold text-[#800000]"
-                >
-                  {dialog === "callback" ? "Request a Call Back" : "Enquire Now"}
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-black/60">
-                  Fill in your details and our team will get back to you.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDialog(null)}
-                aria-label="Close dialog"
-                className="rounded-full px-3 py-1 text-2xl text-black/50 hover:bg-black/5"
-              >
-                ×
-              </button>
-            </div>
+           
 
-            {dialogMessage && (
-              <p
-                role="status"
-                className={`mb-4 rounded-lg p-3 text-sm ${
-                  dialogMessage.type === "success"
-                    ? "bg-green-50 text-green-800"
-                    : "bg-red-50 text-red-800"
-                }`}
-              >
-                {dialogMessage.text}
-              </p>
-            )}
+           
 
-            <form onSubmit={submitPopup} className="space-y-4">
-              <input
-                className={inputClass}
-                name="name"
-                aria-label="Full name"
-                placeholder="Full Name"
-                required
-                value={
-                  dialog === "callback" ? callbackFields.name : enquiryFields.name
-                }
-                onChange={(e) => {
-                  const value = e.target.value;
-                  if (dialog === "callback") {
-                    setCallbackFields((old) => ({ ...old, name: value }));
-                  } else {
-                    setEnquiryFields((old) => ({ ...old, name: value }));
-                  }
-                }}
-              />
-              <input
-                className={inputClass}
-                name="email"
-                type="email"
-                aria-label="Email"
-                placeholder="Email"
-                required
-                value={
-                  dialog === "callback"
-                    ? callbackFields.email
-                    : enquiryFields.email
-                }
-                onChange={(e) => {
-                  const value = e.target.value;
-                  if (dialog === "callback") {
-                    setCallbackFields((old) => ({ ...old, email: value }));
-                  } else {
-                    setEnquiryFields((old) => ({ ...old, email: value }));
-                  }
-                }}
-              />
-              <input
-                className={inputClass}
-                name="phone"
-                type="tel"
-                inputMode="numeric"
-                aria-label="Mobile number"
-                placeholder="10-digit Mobile Number"
-                maxLength={10}
-                required
-                value={
-                  dialog === "callback"
-                    ? callbackFields.phone
-                    : enquiryFields.phone
-                }
-                onChange={(e) => {
-                  const value = e.target.value.replace(/\D/g, "").slice(0, 10);
-                  if (dialog === "callback") {
-                    setCallbackFields((old) => ({ ...old, phone: value }));
-                  } else {
-                    setEnquiryFields((old) => ({ ...old, phone: value }));
-                  }
-                }}
-              />
+            <form
+  onSubmit={(e) => {
+    e.preventDefault();
 
-              {dialog === "enquiry" && (
-                <select
-                  className={inputClass}
-                  name="project"
-                  aria-label="Project name"
-                  required
-                  value={project}
-                  onChange={(e) => setProject(e.target.value)}
-                >
-                  <option value="">Select Project</option>
-                  {PROJECTS.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              )}
+    const fields =
+      dialog === "callback" ? callbackFields : enquiryFields;
 
-              <textarea
-                className={inputClass}
-                name="message"
-                aria-label="Your message"
-                placeholder="Your Message"
-                rows={3}
-                required
-                value={
-                  dialog === "callback"
-                    ? callbackFields.message
-                    : enquiryFields.message
-                }
-                onChange={(e) => {
-                  const value = e.target.value;
-                  if (dialog === "callback") {
-                    setCallbackFields((old) => ({ ...old, message: value }));
-                  } else {
-                    setEnquiryFields((old) => ({ ...old, message: value }));
-                  }
-                }}
-              />
+    const phone = fields.phone.replace(/\D/g, "");
 
-              <button
-                type="submit"
-                disabled={dialogSubmitting}
-                className="w-full rounded-full bg-[#800000] px-6 py-3.5 font-bold text-white hover:bg-black disabled:opacity-60"
-              >
-                {dialogSubmitting ? "Sending..." : "Send Request"}
-              </button>
-            </form>
+    if (phone.length !== 10) {
+      alert("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    const message = [
+      dialog === "callback"
+        ? "CALLBACK REQUEST"
+        : "PROPERTY ENQUIRY",
+      "",
+      `Name: ${fields.name}`,
+      `Email: ${fields.email}`,
+      `Mobile: ${phone}`,
+      ...(dialog === "enquiry" ? [`Project: ${project}`] : []),
+      `Message: ${fields.message}`,
+    ].join("\n");
+
+    const whatsappURL = `https://wa.me/919959354255?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  }}
+  className="space-y-4"
+>
+  <input
+    className={inputClass}
+    name="name"
+    aria-label="Full name"
+    placeholder="Full Name"
+    required
+    value={
+      dialog === "callback" ? callbackFields.name : enquiryFields.name
+    }
+    onChange={(e) => {
+      const value = e.target.value;
+
+      if (dialog === "callback") {
+        setCallbackFields((old) => ({ ...old, name: value }));
+      } else {
+        setEnquiryFields((old) => ({ ...old, name: value }));
+      }
+    }}
+  />
+
+  <input
+    className={inputClass}
+    name="email"
+    type="email"
+    aria-label="Email"
+    placeholder="Email"
+    required
+    value={
+      dialog === "callback"
+        ? callbackFields.email
+        : enquiryFields.email
+    }
+    onChange={(e) => {
+      const value = e.target.value;
+
+      if (dialog === "callback") {
+        setCallbackFields((old) => ({ ...old, email: value }));
+      } else {
+        setEnquiryFields((old) => ({ ...old, email: value }));
+      }
+    }}
+  />
+
+  <input
+    className={inputClass}
+    name="phone"
+    type="tel"
+    inputMode="numeric"
+    aria-label="Mobile number"
+    placeholder="10-digit Mobile Number"
+    maxLength={10}
+    required
+    value={
+      dialog === "callback"
+        ? callbackFields.phone
+        : enquiryFields.phone
+    }
+    onChange={(e) => {
+      const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+
+      if (dialog === "callback") {
+        setCallbackFields((old) => ({ ...old, phone: value }));
+      } else {
+        setEnquiryFields((old) => ({ ...old, phone: value }));
+      }
+    }}
+  />
+
+  {dialog === "enquiry" && (
+    <select
+      className={inputClass}
+      name="project"
+      aria-label="Project name"
+      required
+      value={project}
+      onChange={(e) => setProject(e.target.value)}
+    >
+      <option value="">Select Project</option>
+      {PROJECTS.map((item) => (
+        <option key={item} value={item}>
+          {item}
+        </option>
+      ))}
+    </select>
+  )}
+
+  <textarea
+    className={inputClass}
+    name="message"
+    aria-label="Your message"
+    placeholder="Your Message"
+    rows={3}
+    required
+    value={
+      dialog === "callback"
+        ? callbackFields.message
+        : enquiryFields.message
+    }
+    onChange={(e) => {
+      const value = e.target.value;
+
+      if (dialog === "callback") {
+        setCallbackFields((old) => ({ ...old, message: value }));
+      } else {
+        setEnquiryFields((old) => ({ ...old, message: value }));
+      }
+    }}
+  />
+
+  <button
+    type="submit"
+    className="w-full rounded-full bg-[#800000] px-6 py-3.5 font-bold text-white transition hover:bg-black"
+  >
+    Send Request via WhatsApp
+  </button>
+</form>
           </section>
         </div>
       )}

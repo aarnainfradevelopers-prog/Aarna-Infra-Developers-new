@@ -8,7 +8,7 @@ const locations = [
     keyword: "Open Plots in Shadnagar",
     description:
       "Explore residential plot options in Shadnagar and learn about available properties, locations and project details.",
-    href: "/open-plots-in-shadnagar",
+    href: "/projects/Golden-Terra",
     icon: "⌖",
   },
   {
@@ -26,7 +26,7 @@ const locations = [
     keyword: "Open Plots in Kadthal",
     description:
       "Explore land opportunities in Kadthal and contact our team for current availability and project information.",
-    href: "/open-plots-in-kadthal",
+    href: "/projects/Magadha",
     icon: "⌂",
   },
   {
@@ -35,7 +35,7 @@ const locations = [
     keyword: "Plots for Sale in Sadashivpet",
     description:
       "Learn about plot options in Sadashivpet and request details about locations, pricing and documentation.",
-    href: "/open-plots-in-sadashivpet",
+    href: "/projects/Golden-City",
     icon: "↗",
   },
 ];
@@ -102,7 +102,7 @@ export default function PropertyLocations() {
 
               <Link
                 href={location.href}
-                className="mt-6 inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[#800000]/15 px-4 py-3 text-sm font-extrabold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                className="mt-6 inline-flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[#800000]/15 px-4 py-3 text-sm font-extrabold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
               >
                 Explore {location.name}
                 <span aria-hidden="true">→</span>

@@ -263,7 +263,7 @@ export default function ContactClient() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 <span aria-hidden="true">☎</span>
                 Call 9959354255
@@ -699,7 +699,7 @@ export default function ContactClient() {
           href="https://wa.me/919959354255?text=Hello%2C%20I%20would%20like%20to%20request%20a%20callback%20about%20your%20properties."
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 text-center font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFF00] px-7 py-3 text-center font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
         >
           Request a Call Back
         </a>
@@ -708,7 +708,7 @@ export default function ContactClient() {
           href="https://wa.me/919959354255?text=Hello%2C%20I%20am%20interested%20in%20your%20real%20estate%20projects%20in%20Hyderabad.%20Please%20share%20the%20details."
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 text-center font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 text-center font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
         >
           Enquire Now
         </a>
