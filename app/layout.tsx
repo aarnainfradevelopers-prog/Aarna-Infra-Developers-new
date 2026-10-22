@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -102,8 +102,10 @@ export default function RootLayout({
       lang="en-IN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <GoogleTagManager gtmId="GTM-W3L27KQJ" />
+
       <body className="flex min-h-full flex-col">
-        {/* Google Tag Manager - NoScript Fallback */}
+        {/* Google Tag Manager noscript fallback */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-W3L27KQJ"
@@ -114,25 +116,12 @@ export default function RootLayout({
           />
         </noscript>
 
-        {/* Google Tag Manager */}
-        <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;
-              f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-W3L27KQJ');
-            `,
-          }}
-        />
-
         <Navbar />
+
         <main className="flex-1">{children}</main>
+
         <FloatingContact />
+
         <Footer />
       </body>
     </html>
