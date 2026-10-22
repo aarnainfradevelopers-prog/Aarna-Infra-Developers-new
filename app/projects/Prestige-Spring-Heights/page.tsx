@@ -1,9 +1,11 @@
 // app/projects/Prestige-Spring-Heights/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
+export const dynamic = 'force-dynamic'; 
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Prestige-Spring-Heights`;
+
 
 /* ============================================================
    SEO METADATA
