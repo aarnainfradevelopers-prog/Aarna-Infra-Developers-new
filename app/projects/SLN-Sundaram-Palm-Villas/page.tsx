@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import SiteVisitSection from "../SiteVisitSection";
 
 /* ============================================================
    CONSTANTS
@@ -1011,71 +1012,14 @@ export default function PrestigeSpringHeightsPage() {
       </div>
 
       {/* ENQUIRE POPUP */}
-      <div
-        id="enquire-popup"
-        className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
-      >
-        <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-          <a
-            href="#top"
-            aria-label="Close"
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-black/50 transition hover:bg-black/5 hover:text-black"
-          >
-            ×
-          </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">Enquire Now</h3>
-          <p className="mt-1 text-sm text-black/70">
-            Fill the form and we&apos;ll get back to you shortly.
-          </p>
-          <form action={submitEnquiry} className="mt-5 space-y-3">
-            <input
-              required
-              type="text"
-              name="customFullNameEnquire"
-              placeholder="Full Name"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="email"
-              name="customEmailIdEnquire"
-              placeholder="Email"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="tel"
-              name="customMobileNumberEnquire"
-              placeholder="Mobile Number"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <select
-              required
-              name="customProjectNameEnquire"
-              defaultValue="Prestige Spring Heights"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            >
-              <option value="">Select Project</option>
-              {enquiryProjects.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-            <textarea
-              required
-              name="customMessageEnquire"
-              placeholder="Your Message"
-              rows={3}
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <button
-              type="submit"
-              className="w-full rounded-full bg-[#800000] py-3 font-bold text-white transition hover:bg-black"
-            >
-              Send Enquiry
-            </button>
-          </form>
-        </div>
-      </div>
+     {/* SITE VISIT */}
+          
+     
+     
+          <SiteVisitSection
+       submitSiteVisit={submitSiteVisit}
+       timeSlots={timeSlots}
+     />
 
       {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">

@@ -1,8 +1,6 @@
-// app/projects/Golden-City/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { redirect } from "next/navigation";
 
 /* ============================================================
    CONSTANTS
@@ -11,7 +9,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-City`;
 
 /* ============================================================
-   STATIC DATA — module scope, computed once
+   STATIC DATA
    ============================================================ */
 const images = [
   {
@@ -112,111 +110,9 @@ const faqs = [
   },
   {
     q: "How do I book a site visit to Golden City?",
-    a: "Call us at +91 99593 54255, message on WhatsApp, or fill the site visit form on this page. Our team will coordinate your visit at your preferred date and time.",
+    a: "Call us at +91 99593 54255 or message us on WhatsApp. Our team will coordinate your visit at your preferred date and time.",
   },
 ] as const;
-
-const timeSlots = Array.from({ length: 25 }, (_, i) => {
-  const total = 360 + i * 30;
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  const suffix = h < 12 ? "AM" : "PM";
-  const hh = ((h + 11) % 12) + 1;
-  return {
-    value: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
-    label: `${String(hh).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`,
-  };
-});
-
-const enquiryProjects = [
-  "Golden City",
-  "Magadha",
-  "Yuva Park",
-  "Karthikeya Green County",
-  "Golden Terra",
-  "Golden Valley",
-  "Green Meadows",
-  "SLN Sundaram Palm Villas",
-] as const;
-
-/* ============================================================
-   JSON-LD — built ONCE at module load
-   ============================================================ */
-const schemas = [
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Aarna Infra Developers",
-    url: siteUrl,
-    logo: `${siteUrl}/assets/img/Logo.jpg`,
-    image: `${siteUrl}/assets/img/Logo.jpg`,
-    telephone: "+91-9959354255",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: "500004",
-      addressCountry: "IN",
-    },
-    sameAs: [
-      "https://www.facebook.com/aarnainfradevelopers",
-      "https://twitter.com/Aarnainfradev",
-      "https://www.instagram.com/aarnainfradevelopers/",
-      "https://www.youtube.com/@aarnainfradevelopers",
-      "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/projects` },
-      { "@type": "ListItem", position: 3, name: "Open Plots", item: `${siteUrl}/openplots` },
-      { "@type": "ListItem", position: 4, name: "Golden City", item: pageUrl },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateListing",
-    name: "Golden City — Villa Open Plots in Sadashivpet",
-    description:
-      "DTCP, RERA & Municipality approved villa open plots in Sadashivpet near Mumbai Highway, Mini Tankbund & MRO Office. 20-acre project with 60 & 33 feet CC roads, landscaped parks, and 24/7 security.",
-    url: pageUrl,
-    image: images.map((i) => `${siteUrl}${i.src}`),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Sadashivpet Town, Mumbai Highway",
-      addressLocality: "Sadashivpet",
-      addressRegion: "Telangana",
-      postalCode: "502291",
-      addressCountry: "IN",
-    },
-    geo: { "@type": "GeoCoordinates", latitude: 17.6124143, longitude: 77.9587757 },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "INR",
-      url: pageUrl,
-      seller: { "@type": "Organization", name: "Aarna Infra Developers" },
-    },
-    amenityFeature: amenities.map((a) => ({
-      "@type": "LocationFeatureSpecification",
-      name: a.label,
-      value: true,
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
-].map((s) => JSON.stringify(s).replace(/</g, "\\u003c"));
 
 /* ============================================================
    SEO METADATA
@@ -224,49 +120,77 @@ const schemas = [
 export const metadata: Metadata = {
   title: "Open Plots in Sadashivpet | Golden City by Aarna Infra Developers",
   description:
-    "Buy DTCP, RERA & Municipality approved villa open plots in Sadashivpet at Golden City by Aarna Infra Developers. 20-acre project near Mumbai Highway, Mini Tankbund, MRO Office & Bus Stand. 60 & 33 feet CC roads, 24/7 security, bank loan available. Book a site visit today.",
+    "Buy DTCP, RERA & Municipality approved villa open plots in Sadashivpet at Golden City by Aarna Infra Developers. 20-acre project near Mumbai Highway, Mini Tankbund, MRO Office & Bus Stand. 60 & 33 feet CC roads, 24/7 security, bank loan available.",
   keywords: [
-    "open plots in Sadashivpet", "plots for sale in Sadashivpet", "land for sale Sadashivpet",
-    "villa plots Sadashivpet", "residential plots Sadashivpet", "Sadashivpet real estate",
-    "plots near Mumbai Highway", "investment plots near Hyderabad",
-    "DTCP approved plots Sadashivpet", "RERA approved plots Sadashivpet",
+    "open plots in Sadashivpet",
+    "plots for sale in Sadashivpet",
+    "land for sale Sadashivpet",
+    "villa plots Sadashivpet",
+    "residential plots Sadashivpet",
+    "Sadashivpet real estate",
+    "plots near Mumbai Highway",
+    "investment plots near Hyderabad",
+    "DTCP approved plots Sadashivpet",
+    "RERA approved plots Sadashivpet",
     "municipality approved plots Sadashivpet",
-    "Golden City plots", "Golden City Sadashivpet", "Golden City Aarna Infra",
-    "Golden City Sadashivpet price", "Golden City layout Sadashivpet",
-    "Golden City RERA P01100009959", "Golden City DTCP 0007/LO/3054/2024",
+    "Golden City plots",
+    "Golden City Sadashivpet",
+    "Golden City Aarna Infra",
+    "Golden City Sadashivpet price",
+    "Golden City layout Sadashivpet",
+    "Golden City RERA P01100009959",
+    "Golden City DTCP 0007/LO/3054/2024",
     "Golden City open plots",
-    "plots near Sadashivpet Mini Tankbund", "plots near MRO Office Sadashivpet",
-    "plots near Bus Stand Sadashivpet", "plots near IIT Kandi",
-    "plots near MRF Company Sadashivpet", "plots near RRR Sadashivpet",
-    "plots near ORR Sadashivpet", "plots near Gurukul School Sadashivpet",
-    "plots near SBI Bank Sadashivpet", "plots near Revenue Office Sadashivpet",
-    "best plots to invest in Sadashivpet", "plot buying guide Sadashivpet",
-    "buy villa plot Sadashivpet", "Sadashivpet plot price 2025",
+    "plots near Sadashivpet Mini Tankbund",
+    "plots near MRO Office Sadashivpet",
+    "plots near Bus Stand Sadashivpet",
+    "plots near IIT Kandi",
+    "plots near MRF Company Sadashivpet",
+    "plots near RRR Sadashivpet",
+    "plots near ORR Sadashivpet",
+    "plots near Gurukul School Sadashivpet",
+    "plots near SBI Bank Sadashivpet",
+    "plots near Revenue Office Sadashivpet",
+    "best plots to invest in Sadashivpet",
+    "plot buying guide Sadashivpet",
+    "buy villa plot Sadashivpet",
     "plots for investment near Hyderabad",
-    "Aarna Infra Developers", "Aarna Infra plots Sadashivpet", "Aarna Infra Golden City",
+    "Aarna Infra Developers",
+    "Aarna Infra plots Sadashivpet",
+    "Aarna Infra Golden City",
   ],
   authors: [{ name: "Aarna Infra Developers" }],
   creator: "Aarna Infra Developers",
   publisher: "Aarna Infra Developers",
   category: "Real Estate",
   robots: {
-    index: true, follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Golden City — Premium Villa Open Plots in Sadashivpet | Aarna Infra Developers",
+    title:
+      "Golden City — Premium Villa Open Plots in Sadashivpet | Aarna Infra Developers",
     description:
       "20-acre DTCP, RERA & Municipality approved villa open plots community in Sadashivpet near Mumbai Highway, Mini Tankbund & MRO Office. 60 & 33 feet CC roads, 24/7 security.",
     url: pageUrl,
     siteName: "Aarna Infra Developers",
     type: "website",
     locale: "en_IN",
-    images: [{
-      url: `${siteUrl}${images[0].src}`,
-      width: 1200, height: 630,
-      alt: "Golden City villa open plots in Sadashivpet — Aarna Infra Developers",
-    }],
+    images: [
+      {
+        url: `${siteUrl}${images[0].src}`,
+        width: 1200,
+        height: 630,
+        alt: "Golden City villa open plots in Sadashivpet — Aarna Infra Developers",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -280,78 +204,7 @@ export const metadata: Metadata = {
     icon: "/assets/img/favicon.png",
     apple: "/assets/img/apple-touch-icon.png",
   },
-  verification: { google: "iBwMBa3KwGOiLtlJxVgpLHHA4TTXxanwvcLxn1DjVf8" },
 };
-
-/* ============================================================
-   SERVER ACTIONS
-   ============================================================ */
-async function submitSiteVisit(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "site_visit",
-    project: "Golden City",
-    name: formData.get("inputName"),
-    mobile: formData.get("inputMobile"),
-    visitDate: formData.get("visitDate"),
-    visitTime: formData.get("visitTime"),
-    message: formData.get("textMessage"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Site Visit Lead:", payload);
-  redirect("/thank-you");
-}
-
-async function submitBrochure(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "brochure",
-    project: "Golden City",
-    name: formData.get("brochure-name"),
-    email: formData.get("brochure-email"),
-    phone: formData.get("brochure-phone"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Brochure Download:", payload);
-  redirect("/thank-you");
-}
-
-async function submitEnquiry(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "enquiry",
-    project: formData.get("customProjectNameEnquire"),
-    name: formData.get("customFullNameEnquire"),
-    email: formData.get("customEmailIdEnquire"),
-    phone: formData.get("customMobileNumberEnquire"),
-    message: formData.get("customMessageEnquire"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Enquiry:", payload);
-  redirect("/thank-you");
-}
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M5 12h14m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /* ============================================================
    PAGE
@@ -359,14 +212,6 @@ function ArrowIcon() {
 export default function GoldenCityPage() {
   return (
     <main id="top" className="overflow-hidden bg-[#F7F6F2] text-black">
-      {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: schema }}
-        />
-      ))}
-
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -399,16 +244,12 @@ export default function GoldenCityPage() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#site-visit"
+                href="https://wa.me/919959354255"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
               >
-                Book a Site Visit <ArrowIcon />
-              </a>
-              <a
-                href="#brochure-popup"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
-              >
-                Download Brochure
+                Contact on WhatsApp <span aria-hidden="true">↗</span>
               </a>
             </div>
 
@@ -416,11 +257,23 @@ export default function GoldenCityPage() {
               aria-label="Breadcrumb"
               className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
             >
-              <Link href="/" className="transition hover:text-[#800000]">Home</Link>
+              <Link href="/" className="transition hover:text-[#800000]">
+                Home
+              </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">Projects</Link>
+              <Link
+                href="/projects"
+                className="transition hover:text-[#800000]"
+              >
+                Projects
+              </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/openplots" className="transition hover:text-[#800000]">Open Plots</Link>
+              <Link
+                href="/openplots"
+                className="transition hover:text-[#800000]"
+              >
+                Open Plots
+              </Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#800000]">Golden City</span>
             </nav>
@@ -445,8 +298,12 @@ export default function GoldenCityPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
                   Featured Project
                 </p>
-                <p className="mt-2 text-xl font-bold sm:text-2xl">Golden City</p>
-                <p className="mt-1 text-sm text-white/80">Sadashivpet Town, Mumbai Highway</p>
+                <p className="mt-2 text-xl font-bold sm:text-2xl">
+                  Golden City
+                </p>
+                <p className="mt-1 text-sm text-white/80">
+                  Sadashivpet Town, Mumbai Highway
+                </p>
               </div>
             </div>
 
@@ -486,7 +343,7 @@ export default function GoldenCityPage() {
               className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth"
               style={{ scrollBehavior: "smooth", scrollbarWidth: "none" }}
             >
-              {images.map((img, i) => (
+              {images.map((img) => (
                 <div
                   key={img.src}
                   className="relative h-[300px] w-full shrink-0 snap-center sm:h-[420px] lg:h-[480px]"
@@ -495,7 +352,6 @@ export default function GoldenCityPage() {
                     src={img.src}
                     alt={img.alt}
                     fill
-                    priority={i === 0}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
                     className="object-cover"
                   />
@@ -509,7 +365,9 @@ export default function GoldenCityPage() {
         </div>
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Quick Summary</p>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            Quick Summary
+          </p>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
             Golden City at a Glance
           </h2>
@@ -520,21 +378,28 @@ export default function GoldenCityPage() {
                 key={item.label}
                 className="flex items-center justify-between gap-4 px-5 py-3 text-sm sm:px-6 sm:text-base"
               >
-                <strong className="font-bold text-black/70">{item.label}</strong>
+                <strong className="font-bold text-black/70">
+                  {item.label}
+                </strong>
                 <span className="text-right text-black/80">{item.value}</span>
               </li>
             ))}
           </ul>
 
           <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-xl font-extrabold text-[#800000] sm:text-2xl">Project Description</h3>
+            <h3 className="text-xl font-extrabold text-[#800000] sm:text-2xl">
+              Project Description
+            </h3>
             <div className="mt-4 space-y-4 text-sm leading-7 text-black/80 sm:text-base sm:leading-8">
-              <p className="font-bold text-black">Live in Comfort, Safety &amp; Serenity at Golden City</p>
+              <p className="font-bold text-black">
+                Live in Comfort, Safety &amp; Serenity at Golden City
+              </p>
               <p>
                 Golden City offers DTCP, RERA &amp; Municipality approved
                 ready-to-construct premium villa open plots with bank loan
                 options. Revel in the tranquility of landscaped parks and the
-                breathtaking views of the <strong>Sadashivpet Mini Tankbund</strong>.
+                breathtaking views of{" "}
+                <strong>Sadashivpet Mini Tankbund</strong>.
               </p>
               <p>
                 Enjoy 60 &amp; 33 feet CC roads, jogging tracks, water
@@ -543,10 +408,10 @@ export default function GoldenCityPage() {
                 wall, and 24/7 security.
               </p>
               <p>
-                The project is walkable to the <strong>MRO Office</strong>, Post
-                Office, Revenue Office, Agriculture Office, Bus Stand, Hospital,
-                Gurukul School and SBI Bank — and just minutes from MRF Company,
-                RRR, and IIT Kandi.
+                The project is walkable to the <strong>MRO Office</strong>,
+                Post Office, Revenue Office, Agriculture Office, Bus Stand,
+                Hospital, Gurukul School and SBI Bank — and just minutes from
+                MRF Company, RRR, and IIT Kandi.
               </p>
               <p className="font-bold text-[#800000]">
                 Golden City — urban convenience with a serene living experience.
@@ -555,18 +420,24 @@ export default function GoldenCityPage() {
           </div>
         </div>
       </section>
-
-      {/* AMENITIES + HIGHLIGHTS */}
+            {/* AMENITIES + HIGHLIGHTS */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Amenities */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Amenities</p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+              Amenities
+            </p>
+
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Project Amenities
             </h2>
+
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Every detail is designed for comfort, safety, and a secure long-term investment.
+              Every detail is designed for comfort, safety, and a secure
+              long-term investment.
             </p>
+
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {amenities.map((a) => (
                 <li
@@ -574,7 +445,7 @@ export default function GoldenCityPage() {
                   className="group flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-black/80 shadow-sm transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
                 >
                   <span
-                    aria-hidden
+                    aria-hidden="true"
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFF00]/30 text-lg"
                   >
                     {a.icon}
@@ -585,14 +456,21 @@ export default function GoldenCityPage() {
             </ul>
           </div>
 
+          {/* Location Highlights */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Location</p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+              Location
+            </p>
+
             <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
               Location Highlights
             </h2>
+
             <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
-              Everything you need within walking distance — banks, offices, schools, hospitals, transport, and more.
+              Everything you need within walking distance — banks, offices,
+              schools, hospitals, transport, and more.
             </p>
+
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {highlights.map((h) => (
                 <li
@@ -600,7 +478,7 @@ export default function GoldenCityPage() {
                   className="group flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-black/80 shadow-sm transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
                 >
                   <span
-                    aria-hidden
+                    aria-hidden="true"
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFF00]/30 text-lg"
                   >
                     {h.icon}
@@ -609,12 +487,6 @@ export default function GoldenCityPage() {
                 </li>
               ))}
             </ul>
-            <a
-              href="#brochure-popup"
-              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
-            >
-              Download Brochure <ArrowIcon />
-            </a>
           </div>
         </div>
       </section>
@@ -623,12 +495,15 @@ export default function GoldenCityPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Explore</p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+              Explore
+            </p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Project Video, Layout &amp; Location
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Watch the walkthrough, review the layout plan, and see exactly where Golden City is on the map.
+              Watch the walkthrough, review the layout plan, and see exactly
+              where Golden City is on the map.
             </p>
           </div>
 
@@ -683,127 +558,19 @@ export default function GoldenCityPage() {
         </div>
       </section>
 
-      {/* SITE VISIT FORM */}
-      <section
-        id="site-visit"
-        className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Visit Golden City</p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Book a Site Visit
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Schedule a personalised visit to experience Golden City in person. Our team will coordinate your visit at your preferred date and time.
-            </p>
-          </div>
-
-          <div className="grid gap-6 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-12">
-            <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-              <video autoPlay muted loop playsInline className="h-full w-full object-cover">
-                <source src="/assets/img/car.mp4" type="video/mp4" />
-              </video>
-            </div>
-
-            <form action={submitSiteVisit} className="space-y-4">
-              <input type="hidden" name="project_name" value="Golden City" />
-
-              <div>
-                <label htmlFor="inputName" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                  Full Name
-                </label>
-                <input
-                  required
-                  type="text"
-                  name="inputName"
-                  id="inputName"
-                  placeholder="Your name"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="inputMobile" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                  Mobile Number
-                </label>
-                <input
-                  required
-                  type="tel"
-                  name="inputMobile"
-                  id="inputMobile"
-                  placeholder="10-digit mobile number"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="visitDate" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                    Date
-                  </label>
-                  <input
-                    required
-                    type="date"
-                    name="visitDate"
-                    id="visitDate"
-                    className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="visitTime" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                    Time
-                  </label>
-                  <select
-                    required
-                    name="visitTime"
-                    id="visitTime"
-                    defaultValue=""
-                    className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                  >
-                    <option value="" disabled>Select</option>
-                    {timeSlots.map((t) => (
-                      <option key={t.value} value={t.value}>{t.label}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="textMessage" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                  Message
-                </label>
-                <textarea
-                  required
-                  name="textMessage"
-                  id="textMessage"
-                  rows={3}
-                  placeholder="Tell us about your requirements"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
-              >
-                Send Message <ArrowIcon />
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">Answers</p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+              Answers
+            </p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Common questions about Golden City plots, approvals, amenities and site visits.
+              Common questions about Golden City plots, approvals, amenities
+              and site visits.
             </p>
           </div>
 
@@ -842,7 +609,8 @@ export default function GoldenCityPage() {
                 Ready to Own a Plot at Golden City?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team to know availability, pricing, or to book a site visit. Limited plots at this prime Sadashivpet location.
+                Contact our team to know availability, pricing, or to book a
+                site visit. Limited plots at this prime Sadashivpet location.
               </p>
             </div>
 
@@ -867,7 +635,10 @@ export default function GoldenCityPage() {
       </section>
 
       {/* CATEGORY NAV */}
-      <nav aria-label="Property categories" className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
+      <nav
+        aria-label="Property categories"
+        className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
           <Link
             href="/apartments"
@@ -896,123 +667,6 @@ export default function GoldenCityPage() {
         </div>
       </nav>
 
-      {/* BROCHURE POPUP */}
-      <div
-        id="brochure-popup"
-        className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
-      >
-        <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-          <a
-            href="#top"
-            aria-label="Close"
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-black/50 transition hover:bg-black/5 hover:text-black"
-          >
-            ×
-          </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">Download Brochure</h3>
-          <p className="mt-1 text-sm text-black/70">
-            Fill in your details to receive the Golden City brochure.
-          </p>
-          <form action={submitBrochure} className="mt-5 space-y-3">
-            <input type="hidden" name="project" value="Golden City" />
-            <input
-              required
-              type="text"
-              name="brochure-name"
-              placeholder="Full Name"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="email"
-              name="brochure-email"
-              placeholder="Email"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="tel"
-              name="brochure-phone"
-              placeholder="Mobile"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <button
-              type="submit"
-              className="w-full rounded-full bg-[#800000] py-3 font-bold text-white transition hover:bg-black"
-            >
-              Download
-            </button>
-          </form>
-        </div>
-      </div>
-
-      {/* ENQUIRE POPUP */}
-      <div
-        id="enquire-popup"
-        className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
-      >
-        <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-          <a
-            href="#top"
-            aria-label="Close"
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-black/50 transition hover:bg-black/5 hover:text-black"
-          >
-            ×
-          </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">Enquire Now</h3>
-          <p className="mt-1 text-sm text-black/70">
-            Fill the form and we&apos;ll get back to you shortly.
-          </p>
-          <form action={submitEnquiry} className="mt-5 space-y-3">
-            <input
-              required
-              type="text"
-              name="customFullNameEnquire"
-              placeholder="Full Name"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="email"
-              name="customEmailIdEnquire"
-              placeholder="Email"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="tel"
-              name="customMobileNumberEnquire"
-              placeholder="Mobile Number"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <select
-              required
-              name="customProjectNameEnquire"
-              defaultValue="Golden City"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            >
-              <option value="">Select Project</option>
-              {enquiryProjects.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-            <textarea
-              required
-              name="customMessageEnquire"
-              placeholder="Your Message"
-              rows={3}
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <button
-              type="submit"
-              className="w-full rounded-full bg-[#800000] py-3 font-bold text-white transition hover:bg-black"
-            >
-              Send Enquiry
-            </button>
-          </form>
-        </div>
-      </div>
-
       {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
@@ -1030,13 +684,6 @@ export default function GoldenCityPage() {
           className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
         >
           ☎
-        </a>
-        <a
-          href="#enquire-popup"
-          aria-label="Enquire about Golden City"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFFF00] text-sm font-black text-[#800000] shadow-lg transition hover:scale-110"
-        >
-          ?
         </a>
       </div>
     </main>
