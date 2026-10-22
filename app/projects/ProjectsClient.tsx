@@ -1,9 +1,7 @@
 "use client";
 
-import { useState, useMemo, type FormEvent } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
-
-type PopupType = "callback" | "enquiry" | null;
 
 const projects = [
   {
@@ -62,24 +60,6 @@ const projects = [
     sold: false,
     href: "/projects/Green-Meadows",
   },
-];
-
-const enquiryProjects = [
-  "Yuva Park",
-  "Magadha",
-  "Karthikeya Green County",
-  "Golden City",
-  "Golden Terra",
-  "Golden Valley",
-  "Green Meadows",
-  "GNR Vasavi Nirvana",
-  "Myscape Songs Of The Sun",
-  "Prestige Spring Heights",
-  "The Prestige City",
-  "Godrej Madison Avenue",
-  "SLN Sundaram Palm Villas",
-  "Oxy Flora",
-  "Golden Farm",
 ];
 
 const highlights = [
@@ -147,7 +127,7 @@ const faqs = [
   },
   {
     q: "How can I enquire about a project?",
-    a: "Click Enquire Now, select your preferred project and submit your contact details. You can also call 9959354255 for further information.",
+    a: "Call us at 9959354255 or message us on WhatsApp. Our team will help with project details, availability, pricing and site visits.",
   },
   {
     q: "What is the difference between HMDA and DTCP approved plots?",
@@ -162,19 +142,6 @@ const faqs = [
     a: "Several banks and housing finance companies offer plot loans for approved layouts. Loan eligibility, funding percentage and approval depend on the bank, the project's approvals and the buyer's profile. Confirm loan terms directly with your preferred lender.",
   },
 ];
-
-const fieldClass =
-  "w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-black outline-none placeholder:text-black/40 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/20";
-
-declare global {
-  interface Window {
-    gtag?: (
-      command: string,
-      eventName: string,
-      parameters?: Record<string, string>
-    ) => void;
-  }
-}
 
 function ArrowIcon() {
   return (
@@ -196,10 +163,6 @@ function ArrowIcon() {
 }
 
 export default function ProjectsClient() {
-  const [popup, setPopup] = useState<PopupType>(null);
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [success, setSuccess] = useState(false);
   const [activeFilter, setActiveFilter] = useState<"all" | "available" | "sold">(
     "all"
   );
@@ -210,91 +173,6 @@ export default function ProjectsClient() {
     if (activeFilter === "sold") return projects.filter((p) => p.sold);
     return projects;
   }, [activeFilter]);
-
-  function openPopup(type: Exclude<PopupType, null>) {
-    setPopup(type);
-    setMessage("");
-    setSuccess(false);
-  }
-
-  function closePopup() {
-    if (loading) return;
-    setPopup(null);
-    setMessage("");
-    setSuccess(false);
-  }
-
-  async function submitForm(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (loading || !popup) return;
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const phone = String(formData.get("phone") || "").trim();
-
-    if (!/^[0-9]{10}$/.test(phone)) {
-      setMessage("Please enter a valid 10-digit mobile number.");
-      setSuccess(false);
-      return;
-    }
-
-    setLoading(true);
-    setMessage("");
-
-    const endpoint =
-      popup === "callback" ? "/forms/request.php" : "/forms/enquiry.php";
-
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: formData,
-      });
-
-      const contentType = response.headers.get("content-type") || "";
-      let result: { success?: boolean; message?: string } | null = null;
-
-      if (contentType.includes("application/json")) {
-        result = await response.json();
-      } else {
-        const body = await response.text();
-        if (body.trim()) {
-          try {
-            result = JSON.parse(body);
-          } catch {
-            result = null;
-          }
-        }
-      }
-
-      if (!response.ok || result?.success !== true) {
-        throw new Error(
-          result?.message ||
-            "We could not confirm your enquiry. Please try again or call us."
-        );
-      }
-
-      setSuccess(true);
-      setMessage(
-        result.message || "Thank you! Your enquiry has been submitted."
-      );
-
-      form.reset();
-
-      window.gtag?.("event", "conversion", {
-        send_to: "AW-457637666/abRICJT26e0BEKL-m9oB",
-      });
-    } catch (error) {
-      setSuccess(false);
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
 
   return (
     <main className="overflow-hidden bg-[#F7F6F2] text-black">
@@ -337,14 +215,15 @@ export default function ProjectsClient() {
                 Explore Projects <ArrowIcon />
               </a>
 
-              <button
-                type="button"
-                onClick={() => openPopup("callback")}
+              <a
+                href="https://wa.me/919959354255"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
               >
-                <span aria-hidden="true">☎</span>
-                Request Callback
-              </button>
+                <span aria-hidden="true">↗</span>
+                Contact on WhatsApp
+              </a>
             </div>
 
             <nav
@@ -374,7 +253,6 @@ export default function ProjectsClient() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
                   Featured Project
                 </p>
-               
               </div>
             </div>
 
@@ -837,33 +715,26 @@ export default function ProjectsClient() {
               </h2>
 
               <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Request a call back or send us an enquiry — our team can help
-                with project details, availability and site visits.
+                Contact our team for project details, availability, pricing,
+                and site visits. We&apos;re happy to help.
               </p>
             </div>
 
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-              <button
-                type="button"
-                onClick={() => openPopup("callback")}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
-              >
-                Request a Call Back
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openPopup("enquiry")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
-              >
-                Enquire Now
-              </button>
-
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
               >
                 ☎ Call 9959354255
+              </a>
+
+              <a
+                href="https://wa.me/919959354255"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+              >
+                Chat on WhatsApp
               </a>
             </div>
           </div>
@@ -925,139 +796,6 @@ export default function ProjectsClient() {
           ☎
         </a>
       </div>
-
-      {/* POPUP FORM */}
-      {popup && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closePopup();
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            className="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={closePopup}
-              disabled={loading}
-              aria-label="Close enquiry form"
-              className="absolute right-4 top-3 text-3xl text-black/50 hover:text-black disabled:opacity-40"
-            >
-              &times;
-            </button>
-
-            <h2
-              id="project-modal-title"
-              className="pr-8 text-2xl font-extrabold text-[#800000]"
-            >
-              {popup === "callback" ? "Request a Call Back" : "Enquire Now"}
-            </h2>
-
-            <p className="mt-2 text-sm leading-6 text-black/60">
-              Fill out the form below and we&apos;ll get back to you shortly.
-            </p>
-
-            <form onSubmit={submitForm} className="mt-6 space-y-4">
-              <input
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                autoComplete="name"
-                maxLength={100}
-                required
-                className={fieldClass}
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                autoComplete="email"
-                maxLength={254}
-                required
-                className={fieldClass}
-              />
-
-              <input
-                type="tel"
-                name="phone"
-                placeholder="10-digit Mobile Number"
-                autoComplete="tel-national"
-                inputMode="numeric"
-                pattern="[0-9]{10}"
-                minLength={10}
-                maxLength={10}
-                required
-                className={fieldClass}
-              />
-
-              {popup === "enquiry" && (
-                <select
-                  name="project"
-                  defaultValue=""
-                  required
-                  className={fieldClass}
-                >
-                  <option value="" disabled>
-                    Select Project
-                  </option>
-
-                  {enquiryProjects.map((project) => (
-                    <option key={project} value={project}>
-                      {project}
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              <textarea
-                name="message"
-                rows={4}
-                placeholder="Your Message"
-                maxLength={2000}
-                required
-                className={`${fieldClass} resize-y`}
-              />
-
-              {message && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className={`rounded-lg p-3 text-sm ${
-                    success
-                      ? "bg-green-50 text-green-800"
-                      : "bg-red-50 text-red-700"
-                  }`}
-                >
-                  {message}
-                </p>
-              )}
-
-              {success ? (
-                <button
-                  type="button"
-                  onClick={closePopup}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black"
-                >
-                  Close
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? "Submitting..." : "Send"}
-                </button>
-              )}
-            </form>
-          </section>
-        </div>
-      )}
     </main>
   );
 }
