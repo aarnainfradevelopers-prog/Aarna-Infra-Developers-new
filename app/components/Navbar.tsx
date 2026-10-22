@@ -32,6 +32,7 @@ const navItems = [
   },
   { label: "Channel Partner", href: "/channel-partner" },
   { label: "Careers", href: "/career" },
+   { label: "Blogs", href: "/blogs" },
   { label: "Contact Us", href: "/contact" },
 ];
 

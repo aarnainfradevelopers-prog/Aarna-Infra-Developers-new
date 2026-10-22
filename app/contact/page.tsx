@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
-const canonicalUrl = "https://aarnainfradevelopers.com/contact.html";
+const canonicalUrl = "https://aarnainfradevelopers.com/contact";
 
 export const metadata: Metadata = {
   title: "Contact Us | Aarna Infra Developers - Hyderabad",
@@ -141,12 +141,7 @@ const structuredData = {
 export default function ContactPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+     
       <ContactClient />
     </>
   );

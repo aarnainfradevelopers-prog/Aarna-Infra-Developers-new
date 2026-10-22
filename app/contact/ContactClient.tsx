@@ -2,11 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import ContactForm from "./ContactForm";
 
 type PopupType = "callback" | "enquiry" | null;
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/contact.html`;
+const pageUrl = `${siteUrl}/contact`;
 
 const projectOptions = [
   "Yuva Park",
@@ -89,115 +90,10 @@ declare global {
   }
 }
 
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M5 12h14m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+
 
 export default function ContactClient() {
-  const [popup, setPopup] = useState<PopupType>(null);
-  const [loading, setLoading] = useState(false);
-  const [formMessage, setFormMessage] = useState("");
-  const [formSuccess, setFormSuccess] = useState(false);
-
-  function openPopup(type: Exclude<PopupType, null>) {
-    setPopup(type);
-    setFormMessage("");
-    setFormSuccess(false);
-  }
-
-  function closePopup() {
-    setPopup(null);
-    setFormMessage("");
-    setFormSuccess(false);
-  }
-
-  async function submitForm(
-    event: FormEvent<HTMLFormElement>,
-    endpoint: string,
-  ) {
-    event.preventDefault();
-
-    if (loading) return;
-
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const phone = String(data.get("phone") || "").trim();
-
-    if (!/^[0-9]{10}$/.test(phone)) {
-      setFormMessage("Please enter a valid 10-digit mobile number.");
-      setFormSuccess(false);
-      return;
-    }
-
-    setLoading(true);
-    setFormMessage("");
-
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: data,
-      });
-
-      const contentType = response.headers.get("content-type") || "";
-      let result: { success?: boolean; message?: string } | null = null;
-
-      if (contentType.includes("application/json")) {
-        result = await response.json();
-      } else {
-        const responseText = await response.text();
-        if (responseText.trim()) {
-          try {
-            result = JSON.parse(responseText);
-          } catch {
-            result = null;
-          }
-        }
-      }
-
-      if (!response.ok || result?.success !== true) {
-        throw new Error(
-          result?.message ||
-            "We couldn't confirm your submission. Please try again or call us.",
-        );
-      }
-
-      setFormSuccess(true);
-      setFormMessage(
-        result.message || "Thank you! Your message has been sent.",
-      );
-      form.reset();
-
-      if (window.gtag) {
-        window.gtag("event", "conversion", {
-          send_to: "AW-457637666/abRICJT26e0BEKL-m9oB",
-        });
-      }
-    } catch (error) {
-      setFormSuccess(false);
-      setFormMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
+ 
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -541,109 +437,58 @@ export default function ContactClient() {
       </section>
 
       {/* MAP + FORM */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
-            <div className="border-b border-black/10 p-6">
-              <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-                Visit Us
-              </p>
-              <h2 className="mt-3 text-2xl font-extrabold text-[#800000] sm:text-3xl">
-                Find Us on the Map
-              </h2>
-              <p className="mt-2 text-sm text-black/60">
-                View our office location in Madhapur, Hyderabad.
-              </p>
-            </div>
-            <iframe
-              title="Aarna Infra Developers office map — Jaya Kesav Avenue, Madhapur"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.5819649730126!2d78.39651936954749!3d17.44401499896579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91fab879e293%3A0x75c9f309b2e44267!2sJaya%20Kesav%20Avenue!5e0!3m2!1sen!2sin!4v1770558404007!5m2!1sen!2sin"
-              className="h-[384px] w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
+     <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+  <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
+    {/* Google Maps */}
+    <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
+      <div className="border-b border-black/10 p-6">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+          Visit Us
+        </p>
 
-          <div className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Send a Message
-            </p>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#800000] sm:text-3xl">
-              Send Us a Message
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-black/60">
-              Fill out the form and our team will get back to you within 24–48
-              hours.
-            </p>
+        <h2 className="mt-3 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+          Find Us on the Map
+        </h2>
 
-            <form
-              className="mt-6 space-y-4"
-              onSubmit={(event) => submitForm(event, "/forms/contact.php")}
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Your Name"
-                  autoComplete="name"
-                  required
-                  maxLength={100}
-                  className={inputClass}
-                />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Your Email"
-                  autoComplete="email"
-                  required
-                  maxLength={254}
-                  className={inputClass}
-                />
-              </div>
+        <p className="mt-2 text-sm text-black/60">
+          View our office location in Madhapur, Hyderabad.
+        </p>
+      </div>
 
-              <input
-                type="text"
-                name="subject"
-                placeholder="Subject"
-                required
-                maxLength={150}
-                className={inputClass}
-              />
+      <iframe
+        title="Aarna Infra Developers office map — Jaya Kesav Avenue, Madhapur"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.5819649730126!2d78.39651936954749!3d17.44401499896579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91fab879e293%3A0x75c9f309b2e44267!2sJaya%20Kesav%20Avenue!5e0!3m2!1sen!2sin!4v1770558404007!5m2!1sen!2sin"
+        className="h-[384px] w-full border-0"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+    </div>
 
-              <textarea
-                name="message"
-                rows={5}
-                placeholder="Message"
-                required
-                maxLength={3000}
-                className={`${inputClass} resize-y`}
-              />
+    {/* Contact Form */}
+    <div className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10">
+      <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+        Send a Message
+      </p>
 
-              {formMessage && (
-                <p
-                  role="status"
-                  className={`rounded-lg p-3 text-sm ${
-                    formSuccess
-                      ? "bg-green-50 text-green-800"
-                      : "bg-red-50 text-red-700"
-                  }`}
-                >
-                  {formMessage}
-                </p>
-              )}
+      <h2 className="mt-3 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+        Send Us a Message
+      </h2>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full rounded-full bg-[#800000] px-6 py-3.5 font-bold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-              >
-                {loading ? "Sending..." : "Send Message"}
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
+      <p className="mt-2 text-sm leading-6 text-black/60">
+        Fill out the form and our team will get back to you within 24–48
+        hours.
+      </p>
+
+      <div className="mt-6">
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
 
       {/* SEO CONTENT */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
@@ -828,203 +673,53 @@ export default function ContactClient() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#FFFF00]/20 blur-3xl" />
+     <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
+  <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+    <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
+    <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#FFFF00]/20 blur-3xl" />
 
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
-                Let&apos;s Find Your Perfect Property
-              </p>
+    <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div className="max-w-2xl">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          Let&apos;s Find Your Perfect Property
+        </p>
 
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
-                Ready to Talk Property?
-              </h2>
+        <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+          Ready to Talk Property?
+        </h2>
 
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Speak with our team about residential plots, apartments,
-                villas and other real estate projects in Hyderabad.
-              </p>
-            </div>
-
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-              <button
-                type="button"
-                onClick={() => openPopup("callback")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
-              >
-                Request a Call Back
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openPopup("enquiry")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
-              >
-                Enquire Now
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FLOATING CONTACT SHORTCUTS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-sm font-extrabold text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
+        <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
+          Speak with our team about residential plots, apartments,
+          villas and other real estate projects in Hyderabad.
+        </p>
       </div>
 
-      {/* POPUP DIALOG */}
-      {popup && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setPopup(null);
-          }}
+      <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+        <a
+          href="https://wa.me/919959354255?text=Hello%2C%20I%20would%20like%20to%20request%20a%20callback%20about%20your%20properties."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 text-center font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
         >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contact-modal-title"
-            className="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={closePopup}
-              aria-label="Close popup"
-              className="absolute right-4 top-3 text-3xl text-black/50 hover:text-black"
-            >
-              &times;
-            </button>
+          Request a Call Back
+        </a>
 
-            <h2
-              id="contact-modal-title"
-              className="pr-8 text-2xl font-extrabold text-[#800000]"
-            >
-              {popup === "callback" ? "Request a Call Back" : "Enquire Now"}
-            </h2>
-            <p className="mt-2 text-sm text-black/60">
-              Fill out the form below and we&apos;ll get back to you shortly.
-            </p>
+        <a
+          href="https://wa.me/919959354255?text=Hello%2C%20I%20am%20interested%20in%20your%20real%20estate%20projects%20in%20Hyderabad.%20Please%20share%20the%20details."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 text-center font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+        >
+          Enquire Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+    
 
-            <form
-              className="mt-6 space-y-4"
-              onSubmit={(event) =>
-                submitForm(
-                  event,
-                  popup === "callback"
-                    ? "/forms/request.php"
-                    : "/forms/enquiry.php",
-                )
-              }
-            >
-              <input
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                autoComplete="name"
-                required
-                maxLength={100}
-                className={inputClass}
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                autoComplete="email"
-                required
-                maxLength={254}
-                className={inputClass}
-              />
-              <input
-                type="tel"
-                name="phone"
-                placeholder="10-digit Mobile Number"
-                inputMode="numeric"
-                pattern="[0-9]{10}"
-                minLength={10}
-                maxLength={10}
-                required
-                className={inputClass}
-              />
-
-              {popup === "enquiry" && (
-                <select
-                  name="project"
-                  defaultValue=""
-                  required
-                  className={inputClass}
-                >
-                  <option value="" disabled>
-                    Select Project
-                  </option>
-                  {projectOptions.map((project) => (
-                    <option key={project} value={project}>
-                      {project}
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              <textarea
-                name="message"
-                rows={4}
-                placeholder="Your Message"
-                required
-                maxLength={2000}
-                className={`${inputClass} resize-y`}
-              />
-
-              {formMessage && (
-                <p
-                  role="status"
-                  className={`rounded-lg p-3 text-sm ${
-                    formSuccess
-                      ? "bg-green-50 text-green-800"
-                      : "bg-red-50 text-red-700"
-                  }`}
-                >
-                  {formMessage}
-                </p>
-              )}
-
-              {formSuccess ? (
-                <button
-                  type="button"
-                  onClick={closePopup}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black"
-                >
-                  Close
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black disabled:opacity-60"
-                >
-                  {loading ? "Submitting..." : "Send"}
-                </button>
-              )}
-            </form>
-          </section>
-        </div>
-      )}
+      {/* POPUP DIALOG */}
+     
     </main>
   );
 }
