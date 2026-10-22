@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
-
+export const dynamic = 'force-dynamic'; 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/projects.html`;
+const pageUrl = `${siteUrl}/projects`;
 const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
+
 
 export const metadata: Metadata = {
   title:
