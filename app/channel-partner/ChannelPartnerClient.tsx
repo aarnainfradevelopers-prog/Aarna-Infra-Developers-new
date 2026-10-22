@@ -1333,7 +1333,7 @@ useEffect(() => {
       </section>
 
       {/* FLOATING CONTACT SHORTCUTS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
+      {/* <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
           href="https://wa.me/919959354255"
           target="_blank"
@@ -1360,7 +1360,7 @@ useEffect(() => {
         >
           Enquire
         </button>
-      </div>
+      </div> */}
 
       {/* POPUP DIALOG */}
       {dialog && (
