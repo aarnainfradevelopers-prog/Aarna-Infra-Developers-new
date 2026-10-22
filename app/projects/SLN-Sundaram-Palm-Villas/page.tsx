@@ -2,8 +2,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { redirect } from "next/navigation";
-import SiteVisitSection from "../SiteVisitSection";
 
 /* ============================================================
    CONSTANTS
@@ -12,7 +10,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Prestige-Spring-Heights`;
 
 /* ============================================================
-   STATIC DATA — module scope, computed once
+   STATIC DATA
    ============================================================ */
 const images = [
   {
@@ -99,133 +97,9 @@ const faqs = [
   },
   {
     q: "How do I book a site visit to Prestige Spring Heights?",
-    a: "Call us at +91 99593 54255, message on WhatsApp, or fill the site visit form on this page. Our team will coordinate your visit at your preferred date and time.",
+    a: "Call us at +91 99593 54255 or message us on WhatsApp. Our team will coordinate your visit at your preferred date and time.",
   },
 ] as const;
-
-const timeSlots = Array.from({ length: 25 }, (_, i) => {
-  const total = 360 + i * 30;
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  const suffix = h < 12 ? "AM" : "PM";
-  const hh = ((h + 11) % 12) + 1;
-  return {
-    value: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
-    label: `${String(hh).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`,
-  };
-});
-
-const enquiryProjects = [
-  "Prestige Spring Heights",
-  "The Prestige City",
-  "Magadha",
-  "Golden City",
-  "Golden Terra",
-  "Green Meadows",
-  "Yuva Park",
-  "Karthikeya Green County",
-  "SLN Sundaram Palm Villas",
-] as const;
-
-/* ============================================================
-   JSON-LD — built ONCE at module load
-   ============================================================ */
-const schemas = [
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Aarna Infra Developers",
-    url: siteUrl,
-    logo: `${siteUrl}/assets/img/Logo.jpg`,
-    image: `${siteUrl}/assets/img/Logo.jpg`,
-    telephone: "+91-9959354255",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: "500004",
-      addressCountry: "IN",
-    },
-    sameAs: [
-      "https://www.facebook.com/aarnainfradevelopers",
-      "https://twitter.com/Aarnainfradev",
-      "https://www.instagram.com/aarnainfradevelopers/",
-      "https://www.youtube.com/@aarnainfradevelopers",
-      "https://www.linkedin.com/in/aarnainfra-developers-29ab30200",
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Projects",
-        item: `${siteUrl}/projects`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Apartments",
-        item: `${siteUrl}/apartments`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: "Prestige Spring Heights",
-        item: pageUrl,
-      },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ApartmentComplex",
-    name: "Prestige Spring Heights",
-    description:
-      "10.59-acre HMDA & RERA approved luxury apartment project in Budvel, Rajendhra Nagar, Hyderabad. 4 towers (G+34), 3 BHK & 4 BHK flats. RERA No. P02400009416.",
-    url: pageUrl,
-    image: images.map((i) => `${siteUrl}${i.src}`),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Budvel, Rajendhra Nagar",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: "500030",
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 17.316405,
-      longitude: 78.386899,
-    },
-    amenityFeature: amenities.map((a) => ({
-      "@type": "LocationFeatureSpecification",
-      name: a.label,
-      value: true,
-    })),
-    containsPlace: {
-      "@type": "Apartment",
-      occupancy: {
-        "@type": "QuantitativeValue",
-        minValue: 3,
-        maxValue: 4,
-        unitText: "BHK",
-      },
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
-].map((s) => JSON.stringify(s).replace(/</g, "\\u003c"));
 
 /* ============================================================
    SEO METADATA
@@ -234,7 +108,7 @@ export const metadata: Metadata = {
   title:
     "Prestige Spring Heights — 3 & 4 BHK Apartments in Budvel, Hyderabad | Aarna Infra Developers",
   description:
-    "Buy premium 3 BHK & 4 BHK luxury apartments at Prestige Spring Heights, Budvel, Rajendhra Nagar, Hyderabad. 10.59-acre HMDA & RERA approved project (RERA P02400009416) with 4 towers G+34. Swimming pool, gym, tennis court, mini theatre & 24/7 CCTV. Bank loan available. Book a site visit.",
+    "Buy premium 3 BHK & 4 BHK luxury apartments at Prestige Spring Heights, Budvel, Rajendhra Nagar, Hyderabad. 10.59-acre HMDA & RERA approved project (RERA P02400009416) with 4 towers G+34. Swimming pool, gym, tennis court, mini theatre & 24/7 CCTV. Bank loan available. Contact us today.",
   keywords: [
     "apartments in Hyderabad",
     "flats for sale Hyderabad",
@@ -328,89 +202,11 @@ export const metadata: Metadata = {
 };
 
 /* ============================================================
-   SERVER ACTIONS
-   ============================================================ */
-async function submitSiteVisit(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "site_visit",
-    project: "Prestige Spring Heights",
-    name: formData.get("inputName"),
-    mobile: formData.get("inputMobile"),
-    visitDate: formData.get("visitDate"),
-    visitTime: formData.get("visitTime"),
-    message: formData.get("textMessage"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Site Visit Lead:", payload);
-  redirect("/thank-you?type=site_visit");
-}
-
-async function submitBrochure(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "brochure",
-    project: "Prestige Spring Heights",
-    name: formData.get("brochure-name"),
-    email: formData.get("brochure-email"),
-    phone: formData.get("brochure-phone"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Brochure Download:", payload);
-  redirect("/thank-you?type=brochure");
-}
-
-async function submitEnquiry(formData: FormData) {
-  "use server";
-  const payload = {
-    type: "enquiry",
-    project: formData.get("customProjectNameEnquire"),
-    name: formData.get("customFullNameEnquire"),
-    email: formData.get("customEmailIdEnquire"),
-    phone: formData.get("customMobileNumberEnquire"),
-    message: formData.get("customMessageEnquire"),
-    submittedAt: new Date().toISOString(),
-  };
-  console.log("Enquiry:", payload);
-  redirect("/thank-you?type=enquiry");
-}
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M5 12h14m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/* ============================================================
    PAGE
    ============================================================ */
 export default function PrestigeSpringHeightsPage() {
   return (
     <main id="top" className="overflow-hidden bg-[#F7F6F2] text-black">
-      {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: schema }}
-        />
-      ))}
-
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -443,16 +239,12 @@ export default function PrestigeSpringHeightsPage() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#site-visit"
+                href="https://wa.me/919959354255"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
               >
-                Book a Site Visit <ArrowIcon />
-              </a>
-              <a
-                href="#brochure-popup"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
-              >
-                Download Brochure
+                Contact on WhatsApp <span aria-hidden="true">↗</span>
               </a>
             </div>
 
@@ -672,12 +464,6 @@ export default function PrestigeSpringHeightsPage() {
                 </li>
               ))}
             </ul>
-            <a
-              href="#brochure-popup"
-              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
-            >
-              Download Brochure <ArrowIcon />
-            </a>
           </div>
         </div>
       </section>
@@ -742,119 +528,6 @@ export default function PrestigeSpringHeightsPage() {
                 title="Prestige Spring Heights location on map — Budvel, Hyderabad"
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SITE VISIT */}
-      <section
-        id="site-visit"
-        className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Visit Prestige Spring Heights
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Book a Site Visit
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Schedule a personalised visit to experience Prestige Spring Heights in person. Our team will coordinate your visit at your preferred date and time.
-            </p>
-          </div>
-
-          <div className="grid gap-6 rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2 lg:gap-10 lg:p-12">
-            <div className="overflow-hidden rounded-2xl bg-black shadow-xl">
-              <video autoPlay muted loop playsInline className="h-full w-full object-cover">
-                <source src="/assets/img/car.mp4" type="video/mp4" />
-              </video>
-            </div>
-
-            <form action={submitSiteVisit} className="space-y-4">
-              <input type="hidden" name="project_name" value="Prestige Spring Heights" />
-
-              <div>
-                <label htmlFor="inputName" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                  Full Name
-                </label>
-                <input
-                  required
-                  type="text"
-                  name="inputName"
-                  id="inputName"
-                  placeholder="Your name"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="inputMobile" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                  Mobile Number
-                </label>
-                <input
-                  required
-                  type="tel"
-                  name="inputMobile"
-                  id="inputMobile"
-                  placeholder="10-digit mobile number"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="visitDate" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                    Date
-                  </label>
-                  <input
-                    required
-                    type="date"
-                    name="visitDate"
-                    id="visitDate"
-                    className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="visitTime" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                    Time
-                  </label>
-                  <select
-                    required
-                    name="visitTime"
-                    id="visitTime"
-                    defaultValue=""
-                    className="w-full rounded-xl border border-black/15 bg-white px-3 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                  >
-                    <option value="" disabled>Select</option>
-                    {timeSlots.map((t) => (
-                      <option key={t.value} value={t.value}>{t.label}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="textMessage" className="mb-1 block text-xs font-bold uppercase tracking-wider text-black/60">
-                  Message
-                </label>
-                <textarea
-                  required
-                  name="textMessage"
-                  id="textMessage"
-                  rows={3}
-                  placeholder="Tell us about your requirements (BHK preference, budget, etc.)"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-black"
-              >
-                Send Message <ArrowIcon />
-              </button>
-            </form>
           </div>
         </div>
       </section>
@@ -961,66 +634,6 @@ export default function PrestigeSpringHeightsPage() {
         </div>
       </nav>
 
-      {/* BROCHURE POPUP */}
-      <div
-        id="brochure-popup"
-        className="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 target:flex"
-      >
-        <div className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-          <a
-            href="#top"
-            aria-label="Close"
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-black/50 transition hover:bg-black/5 hover:text-black"
-          >
-            ×
-          </a>
-          <h3 className="text-xl font-extrabold text-[#800000]">Download Brochure</h3>
-          <p className="mt-1 text-sm text-black/70">
-            Fill in your details to receive the Prestige Spring Heights brochure.
-          </p>
-          <form action={submitBrochure} className="mt-5 space-y-3">
-            <input type="hidden" name="project" value="Prestige Spring Heights" />
-            <input
-              required
-              type="text"
-              name="brochure-name"
-              placeholder="Full Name"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="email"
-              name="brochure-email"
-              placeholder="Email"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <input
-              required
-              type="tel"
-              name="brochure-phone"
-              placeholder="Mobile"
-              className="w-full rounded-xl border border-black/15 px-4 py-2.5 text-sm focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20"
-            />
-            <button
-              type="submit"
-              className="w-full rounded-full bg-[#800000] py-3 font-bold text-white transition hover:bg-black"
-            >
-              Download
-            </button>
-          </form>
-        </div>
-      </div>
-
-      {/* ENQUIRE POPUP */}
-     {/* SITE VISIT */}
-          
-     
-     
-          <SiteVisitSection
-       submitSiteVisit={submitSiteVisit}
-       timeSlots={timeSlots}
-     />
-
       {/* FLOATING CONTACT */}
       <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
         <a
@@ -1038,13 +651,6 @@ export default function PrestigeSpringHeightsPage() {
           className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
         >
           ☎
-        </a>
-        <a
-          href="#enquire-popup"
-          aria-label="Enquire about Prestige Spring Heights"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFFF00] text-sm font-black text-[#800000] shadow-lg transition hover:scale-110"
-        >
-          ?
         </a>
       </div>
     </main>
