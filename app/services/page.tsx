@@ -34,7 +34,7 @@ const services = [
 ];
 
 const highlights = [
-  { value: "12+ Years", label: "Industry Experience" },
+  { value: "15+ Years", label: "Industry Experience" },
   { value: "RERA", label: "Registered Projects" },
   { value: "End-to-End", label: "Customer Support" },
   { value: "Hyderabad", label: "Local Market Expertise" },

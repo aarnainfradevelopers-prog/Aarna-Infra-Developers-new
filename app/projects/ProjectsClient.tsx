@@ -434,9 +434,9 @@ export default function ProjectsClient() {
                     )}
 
                     <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                      <h3 className="text-xl font-extrabold sm:text-2xl">
-                        {project.name}
-                      </h3>
+                    <h3 className="!text-white text-xl font-extrabold sm:text-2xl">
+  {project.name}
+</h3>
                       <p className="mt-2 text-sm leading-6 text-white/90">
                         {project.location}
                       </p>

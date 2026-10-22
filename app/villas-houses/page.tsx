@@ -4,7 +4,7 @@ import VillasHousesClient from "./VillasHousesClient";
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/villas-houses.html`;
 const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
-const projectUrl = `${siteUrl}/projects/SLN-Sundaram-Palm-Villas.html`;
+const projectUrl = `${siteUrl}/projects/SLN-Sundaram-Palm-Villas`;
 
 export const metadata: Metadata = {
   title:

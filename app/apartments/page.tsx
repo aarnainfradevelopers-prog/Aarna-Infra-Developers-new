@@ -579,7 +579,7 @@ export default function ApartmentsPage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#FFFF00]">
                         {project.location}
                       </p>
-                      <h3 className="mt-2 text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                      <h3  className="!text-white text-xl font-extrabold sm:text-2xl">
                         {project.name}
                       </h3>
                     </div>

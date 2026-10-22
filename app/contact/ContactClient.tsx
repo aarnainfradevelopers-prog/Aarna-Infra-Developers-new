@@ -302,17 +302,19 @@ export default function ContactClient() {
                 fetchPriority="high"
               />
 
-              <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
-                  Madhapur Office
-                </p>
-                <p className="mt-2 text-xl font-bold sm:text-2xl">
-                  Mon–Sat · 9 AM to 7 PM
-                </p>
-                <p className="mt-1 text-sm text-white/80">
-                  Site visits by appointment
-                </p>
-              </div>
+             <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
+  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
+    Madhapur Office
+  </p>
+
+  <p className="mt-2 text-xl font-bold sm:text-2xl">
+    Every Day · 9 AM to 9 PM
+  </p>
+
+  <p className="mt-1 text-sm text-white/80">
+    Open Sundays · Site Visits Available by Appointment
+  </p>
+</div>
             </div>
 
             <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#FFFF00] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />

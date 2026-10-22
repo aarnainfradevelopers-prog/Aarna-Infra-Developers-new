@@ -552,7 +552,7 @@ export default function VillasHousesPage() {
                     </span>
 
                     <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                      <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
+                      <h3  className="!text-white text-xl font-extrabold sm:text-2xl">
                         {project.name}
                       </h3>
 
