@@ -20,7 +20,7 @@ export default function Home() {
 
       {/* Property discovery */}
       <FeaturedProperties />
-      <LatestProjects />
+      {/* <LatestProjects /> */}
       <PropertyLocations />
 
       {/* Company information */}

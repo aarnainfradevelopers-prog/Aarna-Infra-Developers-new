@@ -158,6 +158,17 @@ const projects = [
     status: "Explore Project",
     sold: false,
   },
+
+   {
+name: "fortune-sonthalia-sky-villas",
+    image: "/img/skyvillasflat3.jpg",
+     
+    alt: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad",
+    location: " Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
+    sold: false,
+    href: "projects/fortune-sonthalia-sky-villas",
+
+  }
 ];
 
 const highlights = [

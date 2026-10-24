@@ -62,6 +62,16 @@ const projects = [
     sold: false,
     href: "/projects/Green-Meadows",
   },
+
+  {
+     name: "srinivasam",
+    image: "/img//srinivasplot4.jpeg",
+     
+    alt: "Green Meadows open plots in Balanagar and Shadnagar",
+    location: "Near Future City, Srisailam Highway",
+    sold: false,
+    href: "projects/srinivasam-open-plots-kadthal",
+  }
 ];
 
 const enquiryProjects = [

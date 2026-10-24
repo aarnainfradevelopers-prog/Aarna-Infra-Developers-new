@@ -61,6 +61,27 @@ const projects = [
     sold: false,
     href: "/projects/Green-Meadows",
   },
+
+   {
+     name: "srinivasam",
+    image: "/img/srinivasplot4.jpeg",
+     
+    alt: "Near Future City, Srisailam Highway",
+    location: "Near Future City, Srisailam Highway",
+    sold: false,
+    href: "projects/srinivasam-open-plots-kadthal",
+  },
+  
+  {
+name: "fortune-sonthalia-sky-villas",
+    image: "/img/skyvillasflat3.jpg",
+     
+    alt: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad",
+    location: " Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
+    sold: false,
+    href: "projects/fortune-sonthalia-sky-villas",
+
+  }
 ];
 
 const highlights = [

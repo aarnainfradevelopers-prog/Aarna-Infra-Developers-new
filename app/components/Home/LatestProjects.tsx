@@ -31,7 +31,7 @@ const projects = [
 
 export default function LatestProjects() {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="bg-white px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-12">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CareerClient from "./CareerClient";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/career.html`;
+const pageUrl = `${siteUrl}/career`;
 const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
 
 export const metadata: Metadata = {
