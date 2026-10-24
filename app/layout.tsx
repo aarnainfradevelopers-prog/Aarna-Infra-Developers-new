@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FloatingContact from "./components/Home/FloatingContact";
+import ContactPopup from "./components/ContactPopup";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -117,7 +118,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
 
         <FloatingContact />
-
+<ContactPopup />
         <Footer />
       </body>
     </html>

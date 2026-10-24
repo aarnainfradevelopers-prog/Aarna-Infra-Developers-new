@@ -24,14 +24,14 @@ export default function FloatingContact() {
       </a>
 
       {/* Call */}
-      <a
-        href={`tel:+${phoneNumber}`}
-        aria-label="Call Aarna Infra Developers"
-        title="Call Us"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-transform duration-300 hover:scale-110"
-      >
-        <FaPhoneAlt size={23} />
-      </a>
+     <a
+  href={`tel:+${phoneNumber}`}
+  aria-label="Call Aarna Infra Developers"
+  title="Call Us"
+  className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFFF00] text-white shadow-lg transition-transform duration-300 hover:scale-110"
+>
+  <FaPhoneAlt size={23} className="text-[#800000]" />
+</a>
     </div>
   );
 }
