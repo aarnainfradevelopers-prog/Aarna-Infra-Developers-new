@@ -138,7 +138,7 @@ export default function PrestigeSpringHeightsPage() {
               HMDA &amp; RERA Listed · 4 Towers · G+34
             </p>
 
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
               Prestige Spring Heights
               <span className="mt-2 block text-[#800000]">
                 3 &amp; 4 BHK Apartments in Budvel
@@ -157,14 +157,14 @@ export default function PrestigeSpringHeightsPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
               >
                 Contact on WhatsApp ↗
               </a>
 
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
               >
                 Call for Details
               </a>

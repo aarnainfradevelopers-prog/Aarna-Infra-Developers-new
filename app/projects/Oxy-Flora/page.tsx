@@ -154,7 +154,7 @@ export default function OxyFloraPage() {
               Aarna Infra Developers
             </span>
 
-            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-[#800000] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
               Oxy Flora
               <span className="mt-2 block text-black">
                 Managed Farm Lands
@@ -175,7 +175,7 @@ export default function OxyFloraPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
               >
                 Call for Details
               </a>
@@ -184,7 +184,7 @@ export default function OxyFloraPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
               >
                 WhatsApp Us
               </a>

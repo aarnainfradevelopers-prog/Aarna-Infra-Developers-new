@@ -165,7 +165,7 @@ export default function SkyVillasPage() {
               Ultra-Luxury 4 BHK Sky Villas · Kokapet
             </p>
 
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-5xl">
               Fortune Sonthalia
               <span className="mt-2 block text-[#800000]">
                 Sky Villas
@@ -200,14 +200,14 @@ export default function SkyVillasPage() {
                 href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
               >
                 Enquire on WhatsApp ↗
               </a>
 
               <a
                 href={`tel:+${phoneNumber}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
               >
                 Call 99593 54255
               </a>
