@@ -345,7 +345,7 @@ export default function VillasHousesPage() {
               Luxury Villas &amp; Independent Homes
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-5xl lg:text-5xl">
               Villas for Sale
               <span className="mt-2 block text-[#800000]">in Hyderabad</span>
             </h1>

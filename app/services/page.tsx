@@ -293,7 +293,7 @@ export default function ServicesClient() {
               Trusted Property Services in Hyderabad
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
               Comprehensive
               <span className="mt-2 block text-[#800000]">
                 Real Estate Services

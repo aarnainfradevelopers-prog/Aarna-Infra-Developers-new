@@ -1,8 +1,14 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const projectOptions = [
   "Open Plots",
@@ -131,7 +137,7 @@ export default function ContactForm() {
     "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/10";
 
   return (
-    <div className="w-full">
+    <div className={`${montserrat.className} w-full`}>
       <div className="mb-7">
         <span className="mb-3 inline-flex rounded-full bg-amber-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
           Get in Touch

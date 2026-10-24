@@ -140,7 +140,7 @@ export default function ServicesClient() {
               Aarna Infra Developers
             </p>
 
-            <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
               Real Estate Services in Hyderabad
             </h1>
 

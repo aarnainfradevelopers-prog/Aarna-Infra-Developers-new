@@ -97,7 +97,7 @@ export default function HeroSection() {
             </span>
           </div> */}
 
-         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl lg:text-5xl">
   <span className="block">Discover Your</span>
   <span className="block whitespace-nowrap text-[#800000] text-[clamp(1.8rem,5vw,3.5rem)]">
     Dream Properties

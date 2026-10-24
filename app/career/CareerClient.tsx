@@ -3,6 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/career.html`;
@@ -492,7 +499,9 @@ export default function CareerClient() {
   ];
 
   return (
-    <main className="overflow-hidden bg-[#F7F6F2] text-black">
+    <main
+      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+    >
       {schemas.map((schema, index) => (
         <script
           key={index}
@@ -519,7 +528,7 @@ export default function CareerClient() {
               Build Your Career in Real Estate
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
               Careers at
               <span className="mt-2 block text-[#800000]">
                 Aarna Infra Developers

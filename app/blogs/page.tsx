@@ -1,7 +1,13 @@
-
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Real Estate Blogs & Property Investment Tips",
@@ -87,46 +93,87 @@ const categories = [
 
 export default function BlogsPage() {
   return (
-    <main className="min-h-screen bg-[#F7F6F2] text-slate-900">
+    <main
+      className={`${montserrat.className} min-h-screen bg-white text-slate-900`}
+    >
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#800000] text-white">
-        <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
-        <div className="absolute -bottom-36 -left-20 h-80 w-80 rounded-full bg-yellow-400/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-8 text-sm text-white/70"
-          >
-            <Link href="/" className="hover:text-yellow-300">
-              Home
-            </Link>
-            <span className="mx-3">/</span>
-            <span className="text-yellow-300">Blogs</span>
-          </nav>
 
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-yellow-300">
-            Aarna Infra Developers
-          </p>
+<section
+  className={`${montserrat.className} relative isolate overflow-hidden bg-white text-white`}
+>
+  {/* Decorative background */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -right-20 -top-28 -z-10 h-80 w-80 rounded-full border-[40px] border-white/[0.04]"
+  />
 
-          <h1 className="mt-5 max-w-4xl text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">
-            Real Estate Insights for Smarter Decisions
-          </h1>
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute -bottom-36 -left-20 -z-10 h-80 w-80 rounded-full bg-yellow-400/10 blur-3xl"
+  />
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-            Discover property buying guides, plot investment insights,
-            documentation tips, and practical information to help you make
-            informed real estate decisions.
-          </p>
+  <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+    {/* Breadcrumb */}
+    <nav
+      aria-label="Breadcrumb"
+      className="mb-8 flex items-center gap-3 text-sm font-medium text-white/65"
+    >
+      <Link
+        href="/"
+        className="transition-colors duration-200 hover:text-yellow-300"
+      >
+        Home
+      </Link>
 
-          <a
-            href="#latest-blogs"
-            className="mt-8 inline-flex rounded-full bg-yellow-300 px-7 py-3.5 font-bold text-[#3B0909] transition hover:bg-white"
-          >
-            Explore Articles ↓
-          </a>
-        </div>
-      </section>
+      <span aria-hidden="true" className="text-white/35">
+        /
+      </span>
+
+      <span aria-current="page" className="font-semibold text-yellow-300">
+        Blogs
+      </span>
+    </nav>
+
+    {/* Section label */}
+    
+    {/* Main heading */}
+   <h1 className="max-w-4xl text-3xl font-extrabold leading-[1.2] tracking-tight sm:text-5xl lg:text-5xl">
+  <span className="block text-black">Real Estate Insights</span>
+  <span className="mt-1 block text-[#800000]">
+    for Smarter Decisions
+  </span>
+</h1>
+
+    {/* Description */}
+    <p className="mt-6 max-w-2xl text-sm font-normal leading-7 text-black sm:text-base sm:leading-8 lg:text-lg">
+      Discover property buying guides, plot investment insights,
+      documentation tips, and practical information to help you make
+      informed real estate decisions.
+    </p>
+
+    {/* CTA */}
+    <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <a
+        href="#latest-blogs"
+        className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-yellow-300 px-7 py-3.5 text-sm font-extrabold text-[#350000] shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#183323] sm:text-base"
+      >
+        Explore Articles
+        <span aria-hidden="true" className="text-lg">
+          →
+        </span>
+      </a>
+
+      <span className="text-sm font-medium text-white/55">
+        Property knowledge. Better decisions.
+      </span>
+    </div>
+
+    {/* Bottom brand accent */}
+    <div className="mt-12 h-px w-full max-w-4xl bg-gradient-to-r from-yellow-300/50 via-white/15 to-transparent sm:mt-16" />
+  </div>
+</section>
+
 
       {/* Introduction */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12">

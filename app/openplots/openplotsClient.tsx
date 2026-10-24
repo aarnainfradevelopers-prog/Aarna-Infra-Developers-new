@@ -437,7 +437,7 @@ export default function OpenPlotsPage() {
               Residential Open Plots Near Hyderabad
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
               Open Plots for Sale
               <span className="mt-2 block text-[#800000]">Near Hyderabad</span>
             </h1>
@@ -540,7 +540,7 @@ export default function OpenPlotsPage() {
             Who We Serve
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-4xl">
             Open Plots for Sale Near Hyderabad
           </h2>
 

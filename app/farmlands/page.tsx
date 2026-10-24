@@ -358,7 +358,7 @@ export default function FarmLandsPage() {
               Agricultural Land &amp; Farm Plots
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-5xl lg:text-5xl">
               Farm Land for Sale
               <span className="mt-2 block text-[#800000]">
                 Near Hyderabad
@@ -375,9 +375,9 @@ export default function FarmLandsPage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#farm-projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-5 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
-                Explore Farm Land Projects <ArrowIcon />
+               Farm Land Projects <ArrowIcon />
               </a>
 
               <a
