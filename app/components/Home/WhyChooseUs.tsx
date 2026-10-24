@@ -1,5 +1,11 @@
-
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const benefits = [
   {
@@ -34,7 +40,9 @@ const benefits = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      className={`${montserrat.className} relative overflow-hidden bg-white px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-10`}
+    >
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* Left content */}
@@ -114,7 +122,7 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Bottom call to action */}
-        <div className="mt-14 overflow-hidden rounded-3xl bg-[#D9FBE0] p-6 sm:p-9 lg:mt-20 lg:p-10">
+        <div className="mt-14 overflow-hidden rounded-3xl bg-[#D9FBE0] p-6 sm:p-9 lg:mt-10 lg:p-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-extrabold tracking-[0.18em] text-black sm:text-sm">

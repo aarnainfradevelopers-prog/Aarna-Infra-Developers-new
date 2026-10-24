@@ -1,5 +1,11 @@
-
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const locations = [
   {
@@ -13,11 +19,11 @@ const locations = [
   },
   {
     number: "02",
-    name: "Kothur",
-    keyword: "Plots for Sale in Kothur",
+    name: " Srisailam Highway",
+    keyword: "Plots for Sale  Srisailam Highway",
     description:
       "Discover available plot options in Kothur and compare property details to find a suitable location.",
-    href: "/open-plots-in-kothur",
+    href: "/projects/srinivasam-open-plots-kadthal",
     icon: "◈",
   },
   {
@@ -44,7 +50,7 @@ export default function PropertyLocations() {
   return (
     <section
       aria-labelledby="property-locations-heading"
-      className="overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className={`${montserrat.className} overflow-hidden bg-white px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-8`}
     >
       <div className="mx-auto max-w-7xl">
         {/* SEO-focused section heading */}
@@ -72,7 +78,7 @@ export default function PropertyLocations() {
         </div>
 
         {/* Location cards: mobile 1 column, tablet 2, desktop 4 */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-6">
           {locations.map((location) => (
             <article
               key={location.number}

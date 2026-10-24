@@ -1,5 +1,11 @@
-
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const guides = [
   {
@@ -30,7 +36,9 @@ const guides = [
 
 export default function PropertyBuyingGuide() {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      className={`${montserrat.className} bg-white px-4 py-12 sm:px-6 sm:py-12 lg:px-8 lg:py-12`}
+    >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           {/* Intro */}

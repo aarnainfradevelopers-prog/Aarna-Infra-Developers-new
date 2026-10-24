@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   FaFacebookF,
@@ -11,10 +10,16 @@ import {
   FaMapMarkerAlt,
   FaArrowRight,
 } from "react-icons/fa";
+import { Montserrat } from "next/font/google";
 import Container from "./Container";
 import CurrentYear from "./CurrentYear";
 import Image from "next/image";
 
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const usefulLinks = [
   { label: "Home", href: "/" },
@@ -41,14 +46,17 @@ const featuredProjects = [
 ];
 
 const locations = [
-  { label: "Open Plots in Shadnagar", href: "/open-plots-in-shadnagar" },
-  { label: "Open Plots in Kothur", href: "/open-plots-in-kothur" },
-  { label: "Open Plots in Kadthal", href: "/open-plots-in-kadthal" },
+  { label: "Shadnagar – Bangalore Highway",  href: "/projects/Golden-Terra", },
+  { label: "Kadthal – Srisailam Highway", href: "/projects/Magadha", },
+  { label: "Sadashivpet – Mumbai Highway", href: "/projects/Golden-City" },
   {
-    label: "Open Plots in Sadashivpet",
-    href: "/open-plots-in-sadashivpet",
+    label: "Near Future City - Srisailam Highway",
+   href: "projects/srinivasam-open-plots-kadthal"
   },
 ];
+
+
+
 
 const socials = [
   {
@@ -113,7 +121,9 @@ function FooterLinks({
 
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-[#183323] text-white">
+    <footer
+      className={`${montserrat.className} relative isolate overflow-hidden bg-[#183323] text-white`}
+    >
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -128,34 +138,32 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Brand and contact information */}
           <div>
-       
+            <Link
+              href="/"
+              aria-label="Aarna Infra Developers homepage"
+              className="group inline-flex items-center gap-3"
+            >
+              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-lg transition-transform duration-300 group-hover:scale-105">
+                <Image
+                  src="/img/Logo.jpg"
+                  alt="Aarna Infra Developers Logo"
+                  width={48}
+                  height={48}
+                  priority
+                  className="h-full w-full object-contain"
+                />
+              </span>
 
+              <span>
+                <span className="block text-lg font-black tracking-wide text-white">
+                  Aarna Infra
+                </span>
+                <span className="mt-0.5 block text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
+                  Developers
+                </span>
+              </span>
+            </Link>
 
-<Link
-  href="/"
-  aria-label="Aarna Infra Developers homepage"
-  className="group inline-flex items-center gap-3"
->
-  <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-lg transition-transform duration-300 group-hover:scale-105">
-    <Image
-      src="/img/Logo.jpg"
-      alt="Aarna Infra Developers Logo"
-      width={48}
-      height={48}
-      priority
-      className="h-full w-full object-contain"
-    />
-  </span>
-
-  <span>
-    <span className="block text-lg font-black tracking-wide text-white">
-      Aarna Infra
-    </span>
-    <span className="mt-0.5 block text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
-      Developers
-    </span>
-  </span>
-</Link>
             <div className="mt-5 h-1 w-14 rounded-full bg-[#FFFF00]" />
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/70">
@@ -266,9 +274,7 @@ export default function Footer() {
             />
 
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-xl">
-              <span className="inline-flex items-center rounded-full border border-[#FFFF00]/25 bg-[#FFFF00]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FFFF00]">
-                Property Enquiry
-              </span>
+             
 
               <h2 className="mt-4 text-lg font-extrabold text-white">
                 Find Your Ideal Property
@@ -279,13 +285,13 @@ export default function Footer() {
                 Tell our team what you need.
               </p>
 
-           <Link
-  href="/contact"
-  className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#800000] px-4 py-3 text-sm font-extrabold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#80000]"
->
-  Send an Enquiry
-  <FaArrowRight aria-hidden="true" size={12} />
-</Link>
+              <Link
+                href="/contact"
+                className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#800000] px-4 py-3 text-sm font-extrabold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#80000]"
+              >
+                Send an Enquiry
+                <FaArrowRight aria-hidden="true" size={12} />
+              </Link>
 
               <a
                 href="https://wa.me/919959354255?text=Hi%20Aarna%20Infra%20Developers%2C%20I%20am%20interested%20in%20your%20properties."

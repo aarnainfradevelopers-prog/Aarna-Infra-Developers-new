@@ -1,10 +1,16 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const PHONE = "+919959354255";
 
@@ -129,7 +135,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-[#183323]/10 transition-all duration-300 ${
+      className={`${montserrat.className} fixed inset-x-0 top-0 z-50 border-b border-[#183323]/10 transition-all duration-300 ${
         scrolled
           ? "bg-[#D9FBE0]/95 py-2 shadow-lg backdrop-blur-xl"
           : "bg-[#D9FBE0] py-3"

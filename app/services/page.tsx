@@ -1,6 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const services = [
   {
@@ -267,7 +274,9 @@ function ArrowIcon() {
 
 export default function ServicesClient() {
   return (
-    <main className="overflow-hidden bg-[#F7F6F2] text-black">
+    <main
+      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+    >
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
@@ -284,7 +293,7 @@ export default function ServicesClient() {
               Trusted Property Services in Hyderabad
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-5xl lg:text-6xl">
               Comprehensive
               <span className="mt-2 block text-[#800000]">
                 Real Estate Services

@@ -1,8 +1,14 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const projects = [
   "Yuva Park",
@@ -108,7 +114,9 @@ export default function ServicesClient() {
   }
 
   return (
-    <main className="min-h-screen bg-white text-[#333333]">
+    <main
+      className={`${montserrat.className} min-h-screen bg-white text-[#333333]`}
+    >
       {/* Page introduction */}
       <section className="relative overflow-hidden bg-[#800000] px-5 pb-16 pt-32 text-white sm:pb-20 sm:pt-36">
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[40px] border-white/5" />

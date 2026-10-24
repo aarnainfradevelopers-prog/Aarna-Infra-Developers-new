@@ -1,5 +1,11 @@
-
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const steps = [
   {
@@ -27,7 +33,9 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      className={`${montserrat.className} overflow-hidden bg-white px-4 py-12 sm:px-6 sm:py-10 lg:px-8 lg:py-10`}
+    >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -89,7 +97,7 @@ export default function HowItWorks() {
         </div>
 
         {/* CTA */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 sm:mt-14 sm:p-9 md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 sm:mt-8 sm:p-9 md:flex-row md:items-center">
           <div>
             <h3 className="text-xl font-extrabold text-white sm:text-2xl">
               Ready to explore your options?

@@ -1,5 +1,11 @@
-
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const services = [
   {
@@ -54,7 +60,9 @@ const services = [
 
 export default function RealEstateServices() {
   return (
-    <section className="overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      className={`${montserrat.className} overflow-hidden bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-8`}
+    >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -116,7 +124,7 @@ export default function RealEstateServices() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 sm:mt-14 sm:p-9 md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 sm:mt-8 sm:p-9 md:flex-row md:items-center">
           <div>
             <p className="text-xs font-extrabold tracking-widest text-black sm:text-sm">
               NEED PROPERTY INFORMATION?

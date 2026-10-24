@@ -1,7 +1,12 @@
-
-
 import Image from "next/image";
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const properties = [
   {
@@ -48,7 +53,9 @@ const properties = [
 
 export default function FeaturedProperties() {
   return (
-    <section className="relative overflow-hidden bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-14">
+    <section
+      className={`${montserrat.className} relative overflow-hidden bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-14`}
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
@@ -148,7 +155,7 @@ export default function FeaturedProperties() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 text-center sm:mt-14 sm:p-8 md:flex-row md:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 text-center sm:mt-8 sm:p-8 md:flex-row md:text-left">
           <div>
             <h3 className="text-xl font-extrabold text-[#183323] sm:text-2xl">
               Looking for a specific property?

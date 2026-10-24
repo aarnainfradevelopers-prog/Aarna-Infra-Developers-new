@@ -1,7 +1,13 @@
-
 "use client";
 
 import { useState } from "react";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const faqs = [
   {
@@ -35,7 +41,9 @@ export default function PropertyFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      className={`${montserrat.className} bg-white px-4 py-10 sm:px-6 sm:py-8 lg:px-8 lg:py-8`}
+    >
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         {/* Heading */}
         <div>

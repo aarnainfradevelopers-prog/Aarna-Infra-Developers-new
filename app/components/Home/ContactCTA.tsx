@@ -1,9 +1,17 @@
-
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 export default function ContactCTA() {
   return (
-    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section
+      className={`${montserrat.className} bg-white px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-8`}
+    >
       <div className="mx-auto max-w-7xl">
         <div className="relative overflow-hidden rounded-[28px] bg-[#D9FBE0] px-6 py-10 shadow-xl sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           {/* Decorative circles */}

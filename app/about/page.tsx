@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Montserrat } from "next/font/google";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const siteUrl = "https://aarnainfradevelopers.com";
 
@@ -411,7 +418,9 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="overflow-hidden bg-[#F7F6F2] text-black">
+    <main
+      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -447,7 +456,7 @@ export default function AboutPage() {
               Your Property Journey Starts Here
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-6xl">
               About Aarna Infra
               <span className="mt-2 block text-[#800000]">Developers</span>
             </h1>
@@ -538,7 +547,7 @@ export default function AboutPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-28">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-12">
         <div className="relative">
           <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
             <img
