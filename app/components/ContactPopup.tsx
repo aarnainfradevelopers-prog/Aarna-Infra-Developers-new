@@ -18,7 +18,7 @@ export default function ContactPopup() {
   useEffect(() => {
     const interval = window.setInterval(() => {
       setIsOpen(true);
-    }, 300000);
+    }, 30000);
 
     return () => window.clearInterval(interval);
   }, []);
