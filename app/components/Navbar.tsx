@@ -154,7 +154,7 @@ export default function Navbar() {
           >
             <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#800000]/10 bg-white shadow-sm sm:h-16 sm:w-16">
               <Image
-                src="/img/Logo.jpg"
+                src="/img/Logo1.webp"
                 alt="Aarna Infra Developers logo"
                 fill
                 priority
