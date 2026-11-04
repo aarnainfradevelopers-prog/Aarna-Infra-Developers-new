@@ -152,13 +152,13 @@ export default function Navbar() {
             aria-label="Aarna Infra Developers home"
             className="flex shrink-0 items-center gap-2.5 sm:gap-3"
           >
-            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#800000]/10 bg-white shadow-sm sm:h-12 sm:w-12">
+            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#800000]/10 bg-white shadow-sm sm:h-16 sm:w-16">
               <Image
                 src="/img/Logo.jpg"
                 alt="Aarna Infra Developers logo"
                 fill
                 priority
-                sizes="48px"
+                sizes="64px"
                 className="object-contain p-1"
               />
             </span>
