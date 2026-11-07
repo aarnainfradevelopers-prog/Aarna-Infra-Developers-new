@@ -18,7 +18,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#D9FBE0]">
       {/* Main banner */}
       <HeroSection />
-<FestivalBanner festivalName="Happy Diwali" />
+<FestivalBanner />
       {/* Property discovery */}
       <FeaturedProperties />
       {/* <LatestProjects /> */}
