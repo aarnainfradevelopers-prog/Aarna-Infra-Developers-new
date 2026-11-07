@@ -11,7 +11,7 @@ import Testimonials from "./components/Home/Testimonials";
 import PropertyFAQ from "./components/Home/PropertyFAQ";
 import ContactCTA from "./components/Home/ContactCTA";
 import HowItWorks from "./components/Home/HowItWorks";
-import HowItWorks from "./components/Home/FestivalBanner";
+import HowItWorks from "./components/FestivalBanner";
 
 export default function Home() {
   return (
