@@ -12,6 +12,7 @@ import PropertyFAQ from "./components/Home/PropertyFAQ";
 import ContactCTA from "./components/Home/ContactCTA";
 import HowItWorks from "./components/Home/HowItWorks";
 import FestivalBanner from "./components/FestivalBanner";
+import TestimonialsSection from "./components/TestimonialsSection";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
       {/* SEO and helpful content */}
       <InvestmentBenefits />
       <PropertyBuyingGuide />
+    <TestimonialsSection />
       <PropertyFAQ />
 
       {/* Trust and conversion */}
