@@ -12,7 +12,7 @@ import PropertyFAQ from "./components/Home/PropertyFAQ";
 import ContactCTA from "./components/Home/ContactCTA";
 import HowItWorks from "./components/Home/HowItWorks";
 import FestivalBanner from "./components/FestivalBanner";
-import TestimonialsSection from "./components/TestimonialsSection";
+import TestimonialsSection from "./components/Home/TestimonialsSection";
 
 export default function Home() {
   return (
