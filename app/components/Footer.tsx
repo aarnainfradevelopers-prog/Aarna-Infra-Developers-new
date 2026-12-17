@@ -10,14 +10,14 @@ import {
   FaMapMarkerAlt,
   FaArrowRight,
 } from "react-icons/fa";
-import { Montserrat } from "next/font/google";
+import { Lora } from "next/font/google";
 import Container from "./Container";
 import CurrentYear from "./CurrentYear";
 import Image from "next/image";
 
-const montserrat = Montserrat({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -90,13 +90,13 @@ function FooterLinks({
 }) {
   return (
     <nav aria-label={title}>
-      <h2 className="text-base font-extrabold tracking-wide text-white sm:text-lg">
+      <h2 className={`${lora.className} text-base font-bold tracking-wide text-white sm:text-lg`}>
         {title}
       </h2>
 
       <div
         aria-hidden="true"
-        className="mb-5 mt-3 h-1 w-12 rounded-full bg-[#FFFF00]"
+        className="mb-5 mt-3 h-1 w-12 rounded-full bg-gold"
       />
 
       <ul className="space-y-3">
@@ -104,11 +104,11 @@ function FooterLinks({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="group inline-flex items-start gap-2 text-sm leading-6 text-white/70 transition-colors duration-200 hover:text-[#FFFF00]"
+              className="group inline-flex items-start gap-2 text-sm leading-6 text-white/70 transition-colors duration-200 hover:text-gold"
             >
               <FaArrowRight
                 aria-hidden="true"
-                className="mt-1.5 shrink-0 text-[10px] text-[#FFFF00] transition-transform duration-200 group-hover:translate-x-1"
+                className="mt-1.5 shrink-0 text-[10px] text-gold transition-transform duration-200 group-hover:translate-x-1"
               />
               <span>{link.label}</span>
             </Link>
@@ -122,16 +122,16 @@ function FooterLinks({
 export default function Footer() {
   return (
     <footer
-      className={`${montserrat.className} relative isolate overflow-hidden bg-[#183323] text-white`}
+      className="relative isolate overflow-hidden bg-gradient-to-br from-maroon-dark via-maroon to-maroon-dark text-white"
     >
       {/* Decorative background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-[#FFFF00]/5 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-80 w-80 rounded-full bg-gold/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-[#800000]/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-80 w-80 rounded-full bg-gold/5 blur-3xl"
       />
 
       <Container className="relative py-12 sm:py-16 lg:py-20">
@@ -155,16 +155,16 @@ export default function Footer() {
               </span>
 
               <span>
-                <span className="block text-lg font-black tracking-wide text-white">
+                <span className={`${lora.className} block text-lg font-bold tracking-wide text-white`}>
                   Aarna Infra
                 </span>
-                <span className="mt-0.5 block text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
+                <span className="mt-0.5 block text-xs font-bold uppercase tracking-[0.2em] text-gold">
                   Developers
                 </span>
               </span>
             </Link>
 
-            <div className="mt-5 h-1 w-14 rounded-full bg-[#FFFF00]" />
+            <div className="mt-5 h-1 w-14 rounded-full bg-gold" />
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/70">
               Aarna Infra Developers helps property buyers explore
@@ -174,7 +174,7 @@ export default function Footer() {
               options.
             </p>
 
-            <h2 className="mt-6 text-sm font-extrabold text-white">
+            <h2 className={`${lora.className} mt-6 text-sm font-bold text-white`}>
               Contact Our Team
             </h2>
 
@@ -182,10 +182,10 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+919959354255"
-                  className="group inline-flex items-center gap-3 text-white/75 transition hover:text-[#FFFF00]"
+                  className="group inline-flex items-center gap-3 text-white/75 transition hover:text-gold"
                   aria-label="Call Aarna Infra at 9959354255"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#FFFF00] transition group-hover:border-[#FFFF00]/50">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gold transition group-hover:border-gold/50">
                     <FaPhoneAlt aria-hidden="true" />
                   </span>
                   <span>
@@ -202,10 +202,10 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+917337317289"
-                  className="group inline-flex items-center gap-3 text-white/75 transition hover:text-[#FFFF00]"
+                  className="group inline-flex items-center gap-3 text-white/75 transition hover:text-gold"
                   aria-label="Call Aarna Infra at 7337317289"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#FFFF00] transition group-hover:border-[#FFFF00]/50">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gold transition group-hover:border-gold/50">
                     <FaPhoneAlt aria-hidden="true" />
                   </span>
                   <span>
@@ -222,9 +222,9 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@aarnainfradevelopers.com"
-                  className="group inline-flex items-center gap-3 break-all text-white/75 transition hover:text-[#FFFF00]"
+                  className="group inline-flex items-center gap-3 break-all text-white/75 transition hover:text-gold"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#FFFF00] transition group-hover:border-[#FFFF00]/50">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gold transition group-hover:border-gold/50">
                     <FaEnvelope aria-hidden="true" />
                   </span>
                   <span className="text-sm">
@@ -248,7 +248,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`Follow Aarna Infra Developers on ${label}`}
                     title={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-1 hover:border-[#FFFF00] hover:bg-[#FFFF00] hover:text-[#183323]"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/80 transition duration-300 hover:-translate-y-1 hover:border-gold hover:bg-gold hover:text-[#183323]"
                   >
                     <Icon aria-hidden="true" size={17} />
                   </a>
@@ -318,7 +318,7 @@ export default function Footer() {
             © <CurrentYear />{" "}
             <Link
               href="/"
-              className="font-bold text-white transition hover:text-[#FFFF00]"
+              className="font-bold text-white transition hover:text-gold"
             >
               Aarna Infra Developers
             </Link>
@@ -331,14 +331,14 @@ export default function Footer() {
           >
             <Link
               href="/privacy-policy"
-              className="text-white/60 transition hover:text-[#FFFF00]"
+              className="text-white/60 transition hover:text-gold"
             >
               Privacy Policy
             </Link>
 
             <Link
               href="/terms-of-service"
-              className="text-white/60 transition hover:text-[#FFFF00]"
+              className="text-white/60 transition hover:text-gold"
             >
               Terms of Service
             </Link>
