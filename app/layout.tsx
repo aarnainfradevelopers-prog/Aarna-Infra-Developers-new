@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Inter } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
@@ -7,11 +7,11 @@ import Footer from "./components/Footer";
 import FloatingContact from "./components/Home/FloatingContact";
 import ContactPopup from "./components/ContactPopup";
 
-const montserrat = Montserrat({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-montserrat",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -76,8 +76,8 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/apple-touch-icon.png",
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 
   other: {
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     "geo.placename": "Hyderabad",
     "geo.position": "17.3850;78.4867",
     ICBM: "17.3850, 78.4867",
-    "theme-color": "#2C4964",
+    "theme-color": "#731D30",
   },
 };
 
@@ -97,11 +97,12 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${montserrat.variable} h-full antialiased`}
+      className={`${inter.variable} h-full scroll-smooth antialiased`}
+      data-scroll-behavior="smooth"
     >
       <GoogleTagManager gtmId="GTM-W3L27KQJ" />
 
-      <body className={`${montserrat.className} flex min-h-full flex-col`}>
+      <body className={`${inter.className} flex min-h-full flex-col bg-ivory`}>
         {/* Google Tag Manager noscript fallback */}
         <noscript>
           <iframe

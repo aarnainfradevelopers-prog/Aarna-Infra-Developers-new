@@ -16,7 +16,7 @@ import TestimonialsCorporate from "./components/Home/TestimonialsCorporate";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-ivory">
       {/* Main banner */}
       <HeroSection />
 {/* <FestivalBanner /> */}
