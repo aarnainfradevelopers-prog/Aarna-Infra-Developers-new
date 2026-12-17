@@ -16,7 +16,7 @@ import TestimonialsSection from "./components/Home/TestimonialsSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#D9FBE0]">
+    <main className="min-h-screen bg-white">
       {/* Main banner */}
       <HeroSection />
 {/* <FestivalBanner /> */}

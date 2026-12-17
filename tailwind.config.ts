@@ -5,28 +5,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand:    { DEFAULT: '#800000', dark: '#5c0000' },  // maroon
-        accent:   { DEFAULT: '#ffff00', dark: '#e0e000' },  // yellow
+        // Corporate brand palette
+        maroon:   { DEFAULT: '#731D30', light: '#8B2642', dark: '#5A1726' },
+        gold:     { DEFAULT: '#B59054', light: '#C9A56B', dark: '#9B7745' },
+        ivory:    { DEFAULT: '#F9F6EF', light: '#FDFCF9', dark: '#F3EFE5' },
+        pearl:    '#FFFFFF',
+        
+        // Legacy compatibility
+        brand:    { DEFAULT: '#731D30', dark: '#5A1726' },
+        accent:   { DEFAULT: '#B59054', dark: '#9B7745' },
         ink:      '#000000',
         body:     '#333333',
-        light:    '#FCFCFD',
-        muted:    '#adadad',
+        light:    '#F9F6EF',
+        muted:    '#6B7280',
       },
       fontFamily: {
-        sans:    ['Poppins', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'system-ui', 'sans-serif'],
+        sans:    ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif:   ['Lora', 'Georgia', 'serif'],
+        display: ['Lora', 'Georgia', 'serif'],
+        body:    ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        btn: 'rgba(45,35,66,.4) 0 2px 4px, rgba(45,35,66,.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset',
-        card: '0 4px 30px rgba(0,0,0,.1)',
+        btn: '0 2px 4px rgba(115,29,48,.2), 0 7px 13px -3px rgba(115,29,48,.15)',
+        card: '0 4px 20px rgba(0,0,0,.08)',
+        elevated: '0 10px 40px rgba(115,29,48,.12)',
       },
       keyframes: {
-        slideInText: { '0%': { transform: 'translateY(0)' }, '100%': { transform: 'translateY(-5px)' } },
-        blink:       { '0%,100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.1)' } },
+        fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
+        slideUp: { from: { transform: 'translateY(20px)', opacity: '0' }, to: { transform: 'translateY(0)', opacity: '1' } },
       },
       animation: {
-        'slide-in-text': 'slideInText 1s ease infinite alternate',
-        'blink':         'blink 1.5s infinite',
+        'fade-in': 'fadeIn 0.6s ease-out',
+        'slide-up': 'slideUp 0.8s ease-out',
       },
     },
   },

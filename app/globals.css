@@ -1,31 +1,45 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* =========================================================
-   AARNA INFRA DEVELOPERS — GLOBAL STYLES
-   Brand colors preserved from the original CSS:
-   Yellow: #FFFF00 | Maroon: #800000
-   Black: #000000 | White: #FFFFFF
-   Background green: #CCFFCC
+   AARNA INFRA DEVELOPERS — CORPORATE WEBSITE
+   
+   Brand Identity:
+   - Pearl White: #FFFFFF (backgrounds)
+   - Ivory: #F9F6EF (subtle backgrounds)
+   - Maroon: #731D30 (primary brand)
+   - Gold: #B59054 (accents)
+   
+   Typography:
+   - Headings: Lora (serif, elegant)
+   - Body: Inter (sans-serif, readable)
+   
+   Tagline: "Building Dreams. Delivering Excellence."
 ========================================================= */
 
 :root {
-  --brand-yellow: #ffff00;
-  --brand-maroon: #800000;
-  --brand-black: #000000;
-  --brand-white: #ffffff;
-  --brand-green: #ccffcc;
-  --text-primary: #333333;
-  --text-muted: #666666;
-  --border-color: rgba(0, 0, 0, 0.1);
-  --surface: #ffffff;
+  --maroon: #731D30;
+  --maroon-light: #8B2642;
+  --maroon-dark: #5A1726;
+  --gold: #B59054;
+  --gold-light: #C9A56B;
+  --ivory: #F9F6EF;
+  --pearl: #FFFFFF;
+  
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --border-color: rgba(115, 29, 48, 0.1);
+  --surface: #FFFFFF;
+  
   --container-width: 1280px;
-  --section-space: clamp(3.5rem, 7vw, 6rem);
-  --transition: 300ms ease;
-  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.07);
-  --shadow-md: 0 12px 35px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.17);
+  --section-space: clamp(4rem, 8vw, 7rem);
+  --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 40px rgba(115, 29, 48, 0.12);
 }
 
 html {
@@ -46,8 +60,8 @@ body {
   min-width: 320px;
   overflow-x: clip;
   color: var(--text-primary);
-  background: linear-gradient(135deg, #ffffff 0%, #f7fff7 55%, #ccffcc 100%);
-  font-family: "Poppins", Arial, sans-serif;
+  background: var(--pearl);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -59,7 +73,11 @@ button,
 input,
 select,
 textarea {
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
 }
 
 img,
@@ -991,6 +1009,22 @@ footer a:hover {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes floatY {

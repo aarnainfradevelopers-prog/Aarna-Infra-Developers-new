@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
+import { Lora } from "next/font/google";
 
-const montserrat = Montserrat({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -69,82 +69,79 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section
-      className={`${montserrat.className} relative overflow-hidden bg-white text-[#183323]`}
-    >
-      {/* Decorative background */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-white via-ivory to-ivory/50">
+      {/* Decorative elements */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border-[45px] border-[#800000]/5"
+        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border-[50px] border-maroon/5"
       />
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-white/40 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-gold/10 blur-3xl"
       />
 
-      <div className="relative mx-auto grid min-h-[620px] max-w-7xl items-center gap-10 px-5 py-12 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-12">
+      <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
         {/* Left content */}
         <div className="relative z-10">
-          {/* <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#800000]/15 bg-white/70 px-4 py-2 shadow-sm sm:mb-6">
+          {/* Brand badge */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-white/90 px-5 py-2.5 shadow-sm backdrop-blur-sm">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-full bg-[#800000]"
+              className="h-2.5 w-2.5 rounded-full bg-maroon animate-pulse"
             />
-
-            <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#800000] sm:text-sm sm:tracking-[0.16em]">
-              Aarna Infra Developers
+            <span className="text-xs font-bold uppercase tracking-[0.15em] text-maroon sm:text-sm">
+              Building Dreams. Delivering Excellence.
             </span>
-          </div> */}
+          </div>
 
-         <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl lg:text-5xl">
-  <span className="block">Discover Your</span>
-  <span className="block whitespace-nowrap text-[#800000] text-[clamp(1.8rem,5vw,3.5rem)]">
-    Dream Properties
-  </span>
-  <span className="mt-2 block text-[#183323]">
-    In Hyderabad
-  </span>
-</h1>
+          <h1 className={`${lora.className} max-w-2xl text-4xl font-bold leading-[1.15] text-gray-900 sm:text-5xl lg:text-6xl`}>
+            Open plots and homes{" "}
+            <span className="text-maroon">in and around Hyderabad</span>
+          </h1>
 
-        <p className="mt-5 max-w-xl text-base leading-7 text-[#355442] sm:mt-6 sm:text-lg sm:leading-8">
-  Discover premium Real Estate Investment Opportunities in Hyderabad with Aarna
-  Infra Developers. Explore Residential Open Plots, Farm Lands, Luxury
-  Villas, Modern Apartments, and Commercial Properties in promising
-  locations. Find the right property to match your lifestyle, long-term
-  investment goals, and vision for the future.
-</p>
-          {/* Main buttons */}
-          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700 sm:text-xl">
+            Your trusted partner in finding the perfect property. From residential plots to luxury villas, 
+            we help you invest in your future with confidence.
+          </p>
+
+          {/* CTA buttons */}
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Link
-              href="/projects"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#FFFF00] px-6 py-4 font-bold text-[#800000] shadow-lg shadow-[#800000]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-yellow-300 hover:text-[#600000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:ring-offset-2 sm:px-7"
+              href="/contact"
+              className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-maroon px-8 py-4 font-semibold text-white shadow-lg shadow-maroon/25 transition-all duration-300 hover:-translate-y-1 hover:bg-maroon-dark hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
             >
-              Explore Properties
-              <span aria-hidden="true">→</span>
+              Schedule a Site Visit
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
 
             <Link
-              href="/contact"
-              className="inline-flex min-h-14 items-center justify-center rounded-xl border-2 border-[#800000]/20 bg-white/70 px-6 py-4 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:ring-offset-2 sm:px-7"
+              href="/projects"
+              className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg border-2 border-gold bg-white px-8 py-4 font-semibold text-maroon transition-all duration-300 hover:border-maroon hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
             >
-              Enquire Now
+              Explore Projects
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
             </Link>
           </div>
 
-          {/* Location links */}
-          <div className="mt-8 sm:mt-9">
-            <p className="mb-3 text-sm font-semibold text-[#355442]">
-              Explore locations
+          {/* Quick location links */}
+          <div className="mt-10">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-600">
+              Popular Corridors
             </p>
-
-            <div className="flex flex-wrap gap-2">
-              {locations.map((location) => (
+            <div className="flex flex-wrap gap-2.5">
+              {locations.slice(0, 4).map((location) => (
                 <Link
                   key={location.name}
                   href={location.href}
-                  className="rounded-full border border-[#355442]/15 bg-white/65 px-4 py-2 text-sm font-semibold text-[#183323] transition-colors hover:border-[#800000] hover:bg-white hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-maroon/20 bg-white px-4 py-2 text-sm font-medium text-gray-800 transition-all hover:border-maroon hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
                 >
+                  <svg className="h-3.5 w-3.5 text-maroon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                  </svg>
                   {location.name}
                 </Link>
               ))}
@@ -152,24 +149,24 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right image and enquiry card */}
+        {/* Right side - Image showcase */}
         <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
+          {/* Gold accent corner */}
           <div
             aria-hidden="true"
-            className="absolute -right-3 -top-3 h-28 w-28 rounded-tr-[40px] bg-[#FFFF00] sm:-right-5 sm:-top-5"
+            className="absolute -right-4 -top-4 h-32 w-32 rounded-tr-[48px] bg-gradient-to-br from-gold to-gold-light sm:-right-6 sm:-top-6"
           />
 
-          <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-white p-2 shadow-2xl shadow-[#183323]/10">
-            <div className="relative h-[300px] overflow-hidden rounded-[22px] sm:h-[390px]">
-              {/* Automatic image slider */}
+          {/* Main image card */}
+          <div className="relative overflow-hidden rounded-3xl border-2 border-white bg-white p-2 shadow-2xl shadow-maroon/10">
+            <div className="relative h-[320px] overflow-hidden rounded-2xl sm:h-[420px]">
+              {/* Image slider */}
               {heroImages.map((image, index) => (
                 <div
                   key={image.src}
                   aria-hidden={currentImage !== index}
-                  className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                    currentImage === index
-                      ? "z-0 opacity-100"
-                      : "z-0 opacity-0"
+                  className={`absolute inset-0 transition-opacity duration-700 ${
+                    currentImage === index ? "opacity-100" : "opacity-0"
                   }`}
                 >
                   <Image
@@ -183,40 +180,37 @@ export default function HeroSection() {
                 </div>
               ))}
 
-              {/* Image overlay */}
+              {/* Gradient overlay */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#183323]/80 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon/90 via-maroon/40 to-transparent"
               />
 
-              {/* Image text */}
-              <div className="absolute bottom-5 left-5 right-5 z-[2] text-white sm:bottom-7 sm:left-7">
-                <span className="inline-flex rounded-full bg-[#FFFF00] px-3 py-1 text-xs font-bold text-[#350000]">
-                  FIND YOUR SPACE
+              {/* Image caption */}
+              <div className="absolute bottom-6 left-6 right-6 z-10 text-white">
+                <span className="inline-flex rounded-full bg-gold px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-maroon-dark">
+                  Prime Locations
                 </span>
-
-                <h2 className="mt-3 text-2xl font-extrabold !text-white sm:text-3xl">
-                  A Better Place to Build Your Future
+                <h2 className={`${lora.className} mt-3 text-3xl font-bold !text-white sm:text-4xl`}>
+                  Your Dream Property Awaits
                 </h2>
-
-                <p className="mt-2 text-sm leading-6 !text-white/90">
-                  Explore available property options with our team.
+                <p className="mt-2 text-sm leading-relaxed !text-white/95">
+                  Explore premium real estate opportunities across Hyderabad
                 </p>
               </div>
 
-              {/* Slider indicators */}
-              <div className="absolute right-4 top-4 z-[3] flex items-center gap-2">
-                {heroImages.map((image, index) => (
+              {/* Image indicators */}
+              <div className="absolute right-5 top-5 z-10 flex gap-2">
+                {heroImages.map((_, index) => (
                   <button
-                    key={image.src}
+                    key={index}
                     type="button"
                     onClick={() => setCurrentImage(index)}
-                    aria-label={`Show image ${index + 1} of ${heroImages.length}`}
-                    aria-pressed={currentImage === index}
-                    className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#183323] ${
+                    aria-label={`View image ${index + 1}`}
+                    className={`h-2.5 rounded-full transition-all ${
                       currentImage === index
-                        ? "w-7 bg-[#FFFF00]"
-                        : "w-2.5 bg-white/80 hover:bg-white"
+                        ? "w-8 bg-gold"
+                        : "w-2.5 bg-white/70 hover:bg-white"
                     }`}
                   />
                 ))}
@@ -224,67 +218,62 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Quick enquiry card */}
-          <div className="relative mx-3 -mt-7 rounded-2xl border border-white bg-white p-4 shadow-xl sm:mx-6 sm:p-5">
-            <p className="mb-3 text-sm font-bold text-[#183323]">
-              What are you looking for?
+          {/* Property type cards */}
+          <div className="relative mx-4 -mt-9 rounded-2xl border-2 border-white bg-white p-5 shadow-xl sm:mx-8">
+            <p className={`${lora.className} mb-4 text-center text-sm font-semibold text-gray-900`}>
+              What type of property are you looking for?
             </p>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-3">
               <Link
                 href="/openplots"
-                className="rounded-xl bg-[#D9FBE0] px-2 py-4 text-center transition-colors hover:bg-[#baf0c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000]"
+                className="group flex flex-col items-center rounded-xl bg-ivory p-4 transition-all hover:bg-gold/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon"
               >
-                <span className="block text-xl" aria-hidden="true">
-                  🌳
-                </span>
-                <span className="mt-2 block text-xs font-bold text-[#183323] sm:text-sm">
+                <span className="text-2xl" aria-hidden="true">🏞️</span>
+                <span className="mt-2 text-xs font-semibold text-gray-900 sm:text-sm">
                   Open Plots
                 </span>
               </Link>
 
               <Link
-                href="/farmlands"
-                className="rounded-xl bg-[#D9FBE0] px-2 py-4 text-center transition-colors hover:bg-[#baf0c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000]"
+                href="/villas-houses"
+                className="group flex flex-col items-center rounded-xl bg-ivory p-4 transition-all hover:bg-gold/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon"
               >
-                <span className="block text-xl" aria-hidden="true">
-                  🌿
-                </span>
-                <span className="mt-2 block text-xs font-bold text-[#183323] sm:text-sm">
-                  Farm Lands
+                <span className="text-2xl" aria-hidden="true">🏡</span>
+                <span className="mt-2 text-xs font-semibold text-gray-900 sm:text-sm">
+                  Villas
                 </span>
               </Link>
 
               <Link
-                href="/villas-houses"
-                className="rounded-xl bg-[#D9FBE0] px-2 py-4 text-center transition-colors hover:bg-[#baf0c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000]"
+                href="/farmlands"
+                className="group flex flex-col items-center rounded-xl bg-ivory p-4 transition-all hover:bg-gold/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon"
               >
-                <span className="block text-xl" aria-hidden="true">
-                  🏡
-                </span>
-                <span className="mt-2 block text-xs font-bold text-[#183323] sm:text-sm">
-                  Villas
+                <span className="text-2xl" aria-hidden="true">🌾</span>
+                <span className="mt-2 text-xs font-semibold text-gray-900 sm:text-sm">
+                  Farm Lands
                 </span>
               </Link>
             </div>
 
             <Link
               href="/contact"
-              className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-[#FFFF00] px-4 py-3 text-center font-extrabold text-[#350000] transition-colors hover:bg-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:ring-offset-2"
+              className="mt-4 flex min-h-[48px] items-center justify-center rounded-xl bg-gold px-5 py-3 text-sm font-bold text-maroon-dark transition-all hover:bg-gold-light hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
             >
-              Talk to Our Property Team →
+              Speak with Property Expert →
             </Link>
           </div>
 
+          {/* Decorative accent */}
           <div
             aria-hidden="true"
-            className="absolute -bottom-5 -right-2 -z-10 h-24 w-24 rounded-full border-[18px] border-[#800000]/10"
+            className="absolute -bottom-6 -right-3 -z-10 h-28 w-28 rounded-full border-[20px] border-maroon/10"
           />
         </div>
       </div>
 
-      {/* Brand accent */}
-      <div className="h-1.5 bg-[#800000]" />
+      {/* Bottom brand accent */}
+      <div className="h-2 bg-gradient-to-r from-maroon via-gold to-maroon" />
     </section>
   );
 }
