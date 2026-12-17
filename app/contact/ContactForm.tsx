@@ -244,7 +244,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B59054] px-5 py-3 text-sm font-bold text-[#800000] shadow-lg transition hover:bg-[#ffff33] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C9DCC4] px-5 py-3 text-sm font-bold text-[#800000] shadow-lg transition hover:bg-[#ffff33] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>

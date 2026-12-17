@@ -9,7 +9,7 @@
    - Pearl White: #FFFFFF (cards, surfaces)
    - Ivory: #F9F6EF (page backgrounds)
    - Maroon: #731D30 (primary brand)
-   - Gold: #B59054 (accents)
+   - Sage Green: #C9DCC4 (accents)
    
    Typography:
    - Headings: Lora (serif, elegant)
@@ -22,8 +22,10 @@
   --maroon: #731D30;
   --maroon-light: #8B2642;
   --maroon-dark: #5A1726;
-  --gold: #B59054;
-  --gold-light: #C9A56B;
+  --sage: #C9DCC4;
+  --sage-light: #D9E8D5;
+  --gold: #C9DCC4; /* Sage green (updated from gold) */
+  --gold-light: #D9E8D5;
   --ivory: #F9F6EF;
   --pearl: #FFFFFF;
   

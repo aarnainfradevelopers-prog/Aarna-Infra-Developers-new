@@ -212,7 +212,7 @@ export default function MagadhaPage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pb-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#B59054]/20 blur-3xl" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -244,7 +244,7 @@ export default function MagadhaPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
               >
                 Contact on WhatsApp ↗
               </a>
@@ -271,7 +271,7 @@ export default function MagadhaPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl">
               <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
@@ -285,7 +285,7 @@ export default function MagadhaPage() {
                 />
               </div>
               <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/20 bg-black/60 p-5 text-white backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
                   Featured Project
                 </p>
                 <p className="mt-2 text-2xl font-extrabold">Magadha</p>
@@ -294,12 +294,12 @@ export default function MagadhaPage() {
                 </p>
               </div>
             </div>
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
       </section>
 
-      <div className="h-1 bg-gradient-to-r from-[#800000] via-[#B59054] to-[#800000]" />
+      <div className="h-1 bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
 
       {/* STATS */}
       <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
@@ -312,7 +312,7 @@ export default function MagadhaPage() {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-b border-r border-black/10 px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 md:border-b-0"
+              className="border-b border-r border-black/10 px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 md:border-b-0"
             >
               <p className="text-lg font-black text-[#800000] sm:text-2xl">
                 {value}
@@ -434,7 +434,7 @@ export default function MagadhaPage() {
                 key={amenity.label}
                 className="flex items-center gap-4 rounded-xl border border-black/10 bg-[#F7F6F2] p-4 transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B59054]/40 text-xl">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-xl">
                   {amenity.icon}
                 </span>
                 <span className="text-sm font-semibold sm:text-base">
@@ -465,7 +465,7 @@ export default function MagadhaPage() {
               key={name}
               className="flex items-start gap-4 rounded-xl border border-black/10 bg-white p-4 transition hover:border-[#800000]/30 hover:shadow-sm"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B59054]/40 text-lg text-[#800000]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-lg text-[#800000]">
                 ✓
               </span>
               <div>
@@ -564,7 +564,7 @@ export default function MagadhaPage() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
                   <span>{faq.q}</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#B59054] text-xl transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -584,7 +584,7 @@ export default function MagadhaPage() {
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B59054]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
                 Aarna Infra Developers
               </p>
               <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
@@ -599,7 +599,7 @@ export default function MagadhaPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#B59054]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#C9DCC4]"
               >
                 Call 99593 54255
               </a>

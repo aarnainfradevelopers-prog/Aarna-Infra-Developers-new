@@ -62,7 +62,7 @@ export default function PropertyBuyingGuide() {
 
             <div className="mt-7 rounded-2xl border border-[#183323]/10 bg-white/70 p-5 sm:p-6">
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#B59054] text-2xl text-[#350000]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl text-[#350000]">
                   ✓
                 </span>
                 <div>

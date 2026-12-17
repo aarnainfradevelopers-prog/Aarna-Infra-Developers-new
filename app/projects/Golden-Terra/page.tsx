@@ -142,7 +142,7 @@ export default function GoldenTerraPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
               >
                 Enquire on WhatsApp ↗
               </a>

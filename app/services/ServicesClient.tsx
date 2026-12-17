@@ -120,23 +120,23 @@ export default function ServicesClient() {
       {/* Page introduction */}
       <section className="relative overflow-hidden bg-[#800000] px-5 pb-16 pt-32 text-white sm:pb-20 sm:pt-36">
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[40px] border-white/5" />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border-[50px] border-[#B59054]/10" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border-[50px] border-[#C9DCC4]/10" />
 
         <div className="relative mx-auto max-w-7xl">
           <nav
             aria-label="Breadcrumb"
             className="mb-6 text-sm text-white/80"
           >
-            <Link href="/" className="transition hover:text-[#B59054]">
+            <Link href="/" className="transition hover:text-[#C9DCC4]">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="font-semibold text-[#B59054]">Services</span>
+            <span className="font-semibold text-[#C9DCC4]">Services</span>
           </nav>
 
           <div className="max-w-3xl">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#B59054]/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#B59054] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#B59054]" />
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#C9DCC4]/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#C9DCC4]" />
               Aarna Infra Developers
             </p>
 
@@ -154,7 +154,7 @@ export default function ServicesClient() {
             <button
               type="button"
               onClick={() => openPopup("enquiry")}
-              className="mt-8 inline-flex items-center justify-center rounded-md bg-[#B59054] px-7 py-3.5 font-bold text-[#800000] shadow-lg transition hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-2 focus:ring-white"
+              className="mt-8 inline-flex items-center justify-center rounded-md bg-[#C9DCC4] px-7 py-3.5 font-bold text-[#800000] shadow-lg transition hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-2 focus:ring-white"
             >
               Enquire Now <span className="ml-2" aria-hidden="true">→</span>
             </button>
@@ -174,7 +174,7 @@ export default function ServicesClient() {
               Our Real Estate Services
             </h2>
 
-            <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-[#B59054]" />
+            <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-[#C9DCC4]" />
 
             <p className="mt-5 text-base leading-7 text-gray-600">
               From property guidance to customer support, we help make your
@@ -192,7 +192,7 @@ export default function ServicesClient() {
                   {service.number}
                 </span>
 
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#B59054]/40 text-3xl font-bold text-[#800000] transition group-hover:bg-[#800000] group-hover:text-[#B59054]">
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#C9DCC4]/40 text-3xl font-bold text-[#800000] transition group-hover:bg-[#800000] group-hover:text-[#C9DCC4]">
                   <span aria-hidden="true">{service.icon}</span>
                 </div>
 
@@ -207,7 +207,7 @@ export default function ServicesClient() {
                 <button
                   type="button"
                   onClick={() => openPopup("enquiry")}
-                  className="mt-6 inline-flex w-fit items-center gap-2 border-b-2 border-[#B59054] pb-1 text-sm font-bold text-[#800000] transition hover:gap-3"
+                  className="mt-6 inline-flex w-fit items-center gap-2 border-b-2 border-[#C9DCC4] pb-1 text-sm font-bold text-[#800000] transition hover:gap-3"
                 >
                   Know More <span aria-hidden="true">→</span>
                 </button>
@@ -221,7 +221,7 @@ export default function ServicesClient() {
       <section className="px-5 pb-16 sm:pb-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-2xl bg-[#800000] p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-[#B59054]">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-[#C9DCC4]">
               Let’s Talk Property
             </p>
             <h2 className="text-2xl font-extrabold sm:text-3xl">
@@ -244,7 +244,7 @@ export default function ServicesClient() {
             <button
               type="button"
               onClick={() => openPopup("callback")}
-              className="inline-flex items-center justify-center rounded-lg bg-[#B59054] px-6 py-3 font-bold text-[#800000] transition hover:bg-white"
+              className="inline-flex items-center justify-center rounded-lg bg-[#C9DCC4] px-6 py-3 font-bold text-[#800000] transition hover:bg-white"
             >
               Request a Callback
             </button>

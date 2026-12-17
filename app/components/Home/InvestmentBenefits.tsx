@@ -103,7 +103,7 @@ export default function InvestmentBenefits() {
                   {benefit.description}
                 </p>
 
-                <div className="mt-5 h-1 w-12 rounded-full bg-[#B59054] transition-all group-hover:w-20" />
+                <div className="mt-5 h-1 w-12 rounded-full bg-[#C9DCC4] transition-all group-hover:w-20" />
               </article>
             ))}
           </div>

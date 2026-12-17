@@ -146,7 +146,7 @@ export default function OxyFloraPage() {
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#B59054]/20 blur-3xl" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24 lg:pt-24">
           <div>
@@ -175,7 +175,7 @@ export default function OxyFloraPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
               >
                 Call for Details
               </a>
@@ -213,7 +213,7 @@ export default function OxyFloraPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-3 rounded-[2rem] bg-[#B59054]/40 blur-xl" />
+            <div className="absolute -inset-3 rounded-[2rem] bg-[#C9DCC4]/40 blur-xl" />
 
             <div className="relative overflow-hidden rounded-[1.5rem] border border-black/10 bg-white p-2 shadow-xl">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[1.2rem]">
@@ -237,7 +237,7 @@ export default function OxyFloraPage() {
                   </p>
                 </div>
 
-                <span className="rounded-full bg-[#B59054]/50 px-4 py-2 text-xs font-bold text-[#800000]">
+                <span className="rounded-full bg-[#C9DCC4]/50 px-4 py-2 text-xs font-bold text-[#800000]">
                   Farm Lands
                 </span>
               </div>
@@ -409,7 +409,7 @@ export default function OxyFloraPage() {
                 key={amenity.label}
                 className="flex items-center gap-4 rounded-2xl border border-black/10 bg-[#F7F6F2] p-5 transition hover:border-[#800000]/30 hover:shadow-md"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#B59054]/40 text-2xl">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9DCC4]/40 text-2xl">
                   {amenity.icon}
                 </span>
 
@@ -451,7 +451,7 @@ export default function OxyFloraPage() {
                       : ""
                   }`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B59054]/40 text-lg">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-lg">
                     {item.icon}
                   </span>
 
@@ -567,7 +567,7 @@ export default function OxyFloraPage() {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
                   <span>{faq.q}</span>
 
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#B59054] text-xl transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -588,7 +588,7 @@ export default function OxyFloraPage() {
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B59054]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
                 Aarna Infra Developers
               </p>
 
@@ -605,7 +605,7 @@ export default function OxyFloraPage() {
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#B59054] px-7 py-3 font-extrabold text-[#800000] transition hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4] px-7 py-3 font-extrabold text-[#800000] transition hover:bg-white"
               >
                 ☎ Call 99593 54255
               </a>

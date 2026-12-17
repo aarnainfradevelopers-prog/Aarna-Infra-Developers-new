@@ -7,7 +7,8 @@ const config: Config = {
       colors: {
         // Corporate brand palette
         maroon:   { DEFAULT: '#731D30', light: '#8B2642', dark: '#5A1726' },
-        gold:     { DEFAULT: '#B59054', light: '#C9A56B', dark: '#9B7745' },
+        sage:     { DEFAULT: '#C9DCC4', light: '#D9E8D5', dark: '#B3C9AD' },
+        gold:     { DEFAULT: '#C9DCC4', light: '#D9E8D5', dark: '#B3C9AD' }, // Legacy alias for sage
         ivory:    { DEFAULT: '#F9F6EF', light: '#FDFCF9', dark: '#F3EFE5' },
         pearl:    '#FFFFFF',
         
