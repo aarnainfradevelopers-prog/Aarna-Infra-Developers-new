@@ -83,8 +83,8 @@ export default function HeroSection() {
       <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
         {/* Left content */}
         <div className="relative z-10">
-          {/* Brand badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-white/90 px-5 py-2.5 shadow-sm backdrop-blur-sm">
+          {/* Brand badge with tagline */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-pearl px-5 py-2.5 shadow-sm backdrop-blur-sm">
             <span
               aria-hidden="true"
               className="h-2.5 w-2.5 rounded-full bg-maroon animate-pulse"

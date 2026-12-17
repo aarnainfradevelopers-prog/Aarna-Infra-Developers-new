@@ -134,87 +134,36 @@ export default function ContactForm() {
   }
 
   const inputClasses =
-    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/10";
+    "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/20";
 
   return (
     <div className={`${montserrat.className} w-full`}>
-      <div className="mb-7">
-        <span className="mb-3 inline-flex rounded-full bg-amber-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
-          Get in Touch
-        </span>
-
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-          Let&apos;s Find Your Dream Property
-        </h2>
-
-        <p className="mt-3 text-sm leading-6 text-gray-600">
-          Share your requirements with us. Our property experts will help
-          you find the right investment.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <label
-            htmlFor="contact-name"
-            className="mb-2 block text-sm font-semibold text-gray-800"
-          >
-            Full Name <span className="text-red-500">*</span>
-          </label>
-
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder="Enter your full name"
-            value={formData.name}
-            onChange={handleChange}
-            className={inputClasses}
-            minLength={2}
-            maxLength={100}
-            required
-          />
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        {/* Row 1: Name and Email - Side by side */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label
-              htmlFor="contact-phone"
-              className="mb-2 block text-sm font-semibold text-gray-800"
-            >
-              Mobile Number <span className="text-red-500">*</span>
-            </label>
-
             <input
-              id="contact-phone"
-              name="phone"
-              type="tel"
-              inputMode="numeric"
-              autoComplete="tel"
-              placeholder="10-digit mobile number"
-              value={formData.phone}
+              id="contact-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              placeholder="Enter Full Name"
+              value={formData.name}
               onChange={handleChange}
               className={inputClasses}
-              maxLength={15}
+              minLength={2}
+              maxLength={100}
               required
             />
           </div>
 
           <div>
-            <label
-              htmlFor="contact-email"
-              className="mb-2 block text-sm font-semibold text-gray-800"
-            >
-              Email Address
-            </label>
-
             <input
               id="contact-email"
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="you@example.com"
+              placeholder="Email"
               value={formData.email}
               onChange={handleChange}
               className={inputClasses}
@@ -223,16 +172,27 @@ export default function ContactForm() {
           </div>
         </div>
 
+        {/* Row 2: Phone Number - Full Width */}
         <div>
-          <label
-            htmlFor="contact-project"
-            className="mb-2 block text-sm font-semibold text-gray-800"
-          >
-            Interested In <span className="text-red-500">*</span>
-          </label>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            placeholder="Phone Number"
+            value={formData.phone}
+            onChange={handleChange}
+            className={inputClasses}
+            maxLength={15}
+            required
+          />
+        </div>
 
+        {/* Row 3: Interested Service Dropdown - Full Width */}
+        <div>
           <select
-            id="contact-project"
+            id="contact-service"
             name="project"
             value={formData.project}
             onChange={handleChange}
@@ -242,7 +202,7 @@ export default function ContactForm() {
             required
           >
             <option value="" disabled>
-              Select property type
+              Select Interested Service *
             </option>
 
             {projectOptions.map((project) => (
@@ -253,22 +213,16 @@ export default function ContactForm() {
           </select>
         </div>
 
+        {/* Row 4: Business Requirements - Full Width */}
         <div>
-          <label
-            htmlFor="contact-message"
-            className="mb-2 block text-sm font-semibold text-gray-800"
-          >
-            Your Requirements
-          </label>
-
           <textarea
             id="contact-message"
             name="message"
-            rows={4}
-            placeholder="Tell us your preferred location, budget, or other requirements..."
+            rows={3}
+            placeholder="Business Requirements *"
             value={formData.message}
             onChange={handleChange}
-            className={`${inputClasses} resize-y`}
+            className={`${inputClasses} resize-none`}
             maxLength={2000}
           />
         </div>
@@ -277,7 +231,7 @@ export default function ContactForm() {
           <div
             role="status"
             aria-live="polite"
-            className={`rounded-xl border p-4 text-sm leading-6 ${
+            className={`rounded-lg border p-3 text-xs leading-relaxed ${
               status.type === "success"
                 ? "border-green-200 bg-green-50 text-green-800"
                 : "border-red-200 bg-red-50 text-red-700"
@@ -290,23 +244,26 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-amber-600/20 transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFFF00] px-5 py-3 text-sm font-bold text-[#800000] shadow-lg transition hover:bg-[#ffff33] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-              Submitting Enquiry...
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#800000]/30 border-t-[#800000]" />
+              Submitting...
             </>
           ) : (
             <>
-              Submit Enquiry
-              <span aria-hidden="true">→</span>
+              Send Business Enquiry
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
             </>
           )}
         </button>
 
-        <p className="text-center text-xs leading-5 text-gray-500">
-          Our team will contact you regarding your property enquiry.
+        <p className="text-center text-[10px] leading-relaxed text-gray-500">
+          By submitting this form, you agree to be contacted by Aarna Infra Developers regarding your enquiry. See our{" "}
+          <span className="font-semibold text-gray-700">Privacy Policy</span>.
         </p>
       </form>
     </div>
