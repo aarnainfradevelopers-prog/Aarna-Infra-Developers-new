@@ -150,7 +150,7 @@ export default function GoldenFarmPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition hover:bg-white"
               >
                 Enquire on WhatsApp ↗
               </a>
@@ -186,7 +186,7 @@ export default function GoldenFarmPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-3 rounded-3xl bg-[#FFFF00]/40 blur-xl" />
+            <div className="absolute -inset-3 rounded-3xl bg-[#B59054]/40 blur-xl" />
             <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-3 shadow-2xl">
               <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-green-100 via-lime-50 to-yellow-100 p-8 text-center sm:min-h-[440px]">
                 <div>

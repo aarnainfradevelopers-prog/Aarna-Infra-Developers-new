@@ -200,7 +200,7 @@ export default function SkyVillasPage() {
                 href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
               >
                 Enquire on WhatsApp ↗
               </a>

@@ -182,7 +182,7 @@ export default function TermsOfServicePage() {
       <section className="relative overflow-hidden bg-[#183323] py-16 text-white sm:py-20 lg:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#ffff00]/10 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#B59054]/10 blur-3xl"
         />
 
         <Container className="relative">
@@ -190,14 +190,14 @@ export default function TermsOfServicePage() {
             aria-label="Breadcrumb"
             className="mb-6 text-sm text-white/65"
           >
-            <Link href="/" className="hover:text-[#ffff00]">
+            <Link href="/" className="hover:text-[#B59054]">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#ffff00]">Terms of Service</span>
+            <span className="text-[#B59054]">Terms of Service</span>
           </nav>
 
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ffff00]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B59054]">
             Website Terms
           </p>
 
@@ -282,20 +282,20 @@ export default function TermsOfServicePage() {
                   Email:{" "}
                   <a
                     href="mailto:info@aarnainfradevelopers.com"
-                    className="break-all font-semibold text-[#ffff00] hover:underline"
+                    className="break-all font-semibold text-[#B59054] hover:underline"
                   >
                     info@aarnainfradevelopers.com
                   </a>
                 </p>
                 <p>
                   Phone:{" "}
-                  <a href="tel:+917337317289" className="text-[#ffff00]">
+                  <a href="tel:+917337317289" className="text-[#B59054]">
                     +91 73373 17289
                   </a>
                 </p>
                 <p>
                   Mobile:{" "}
-                  <a href="tel:+919959354255" className="text-[#ffff00]">
+                  <a href="tel:+919959354255" className="text-[#B59054]">
                     +91 99593 54255
                   </a>
                 </p>
@@ -303,7 +303,7 @@ export default function TermsOfServicePage() {
 
               <Link
                 href="/contact"
-                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#ffff00] px-5 py-3 text-sm font-extrabold text-[#183323] transition hover:bg-yellow-300"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#B59054] px-5 py-3 text-sm font-extrabold text-[#183323] transition hover:bg-yellow-300"
               >
                 Contact Our Team
               </Link>

@@ -79,7 +79,7 @@ export default function LatestProjects() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
 
-                <span className="absolute left-4 top-4 rounded-full bg-[#FFFF00] px-3 py-2 text-xs font-extrabold text-[#350000]">
+                <span className="absolute left-4 top-4 rounded-full bg-[#B59054] px-3 py-2 text-xs font-extrabold text-[#350000]">
                   {project.category}
                 </span>
 

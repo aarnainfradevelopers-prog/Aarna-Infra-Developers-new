@@ -59,7 +59,7 @@ export default function Testimonials() {
                   “
                 </span>
 
-                <span className="rounded-full bg-[#FFFF00] px-3 py-1.5 text-xs font-extrabold text-[#350000]">
+                <span className="rounded-full bg-[#B59054] px-3 py-1.5 text-xs font-extrabold text-[#350000]">
                   CUSTOMER VOICE
                 </span>
               </div>

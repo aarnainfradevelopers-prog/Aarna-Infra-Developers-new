@@ -515,7 +515,7 @@ export default function CareerClient() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#B59054]/20 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
@@ -545,7 +545,7 @@ export default function CareerClient() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#openings"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 View Open Positions <ArrowIcon />
               </a>
@@ -573,7 +573,7 @@ export default function CareerClient() {
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#FFFF00] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <img
@@ -584,7 +584,7 @@ export default function CareerClient() {
               />
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   We&apos;re Hiring
                 </p>
                 <p className="mt-2 text-xl font-bold sm:text-2xl">
@@ -596,11 +596,11 @@ export default function CareerClient() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#FFFF00] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#FFFF00] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#B59054] to-[#800000]" />
       </section>
 
       {/* WHY JOIN */}
@@ -627,7 +627,7 @@ export default function CareerClient() {
                 key={item.title}
                 className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-7"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFFF00] text-2xl font-black text-[#800000]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#B59054] text-2xl font-black text-[#800000]">
                   {item.icon}
                 </div>
                 <h3 className="mt-5 text-lg font-extrabold text-[#800000]">
@@ -689,7 +689,7 @@ export default function CareerClient() {
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#FFFF00] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#800000]">
+                      <span className="rounded-full bg-[#B59054] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#800000]">
                         {job.department}
                       </span>
                       <span className="rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 text-[11px] font-semibold text-black/70">
@@ -1000,7 +1000,7 @@ export default function CareerClient() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
                   <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFFF00] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B59054] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -1016,7 +1016,7 @@ export default function CareerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#FFFF00]/20 blur-3xl" />
+          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#B59054]/20 blur-3xl" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">

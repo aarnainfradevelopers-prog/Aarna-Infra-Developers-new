@@ -137,7 +137,7 @@ export default function GoldenCityPage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#B59054]/20 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
@@ -169,7 +169,7 @@ export default function GoldenCityPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#FFFF00]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#B59054]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
               >
                 Contact on WhatsApp ↗
               </a>
@@ -214,7 +214,7 @@ export default function GoldenCityPage() {
                 />
               </div>
               <div className="absolute bottom-5 left-5 right-5 rounded-xl bg-black/60 p-5 text-white backdrop-blur-md">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFF00]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   Featured Project
                 </p>
                 <p className="mt-2 text-2xl font-bold">Golden City</p>
@@ -225,7 +225,7 @@ export default function GoldenCityPage() {
             </div>
           </div>
         </div>
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#FFFF00] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#B59054] to-[#800000]" />
       </section>
 
       {/* STATS */}
@@ -322,7 +322,7 @@ export default function GoldenCityPage() {
                   key={item.label}
                   className="flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm shadow-sm"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFF00]/30 text-lg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B59054]/30 text-lg">
                     {item.icon}
                   </span>
                   {item.label}
@@ -344,7 +344,7 @@ export default function GoldenCityPage() {
                   key={item.label}
                   className="flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm shadow-sm"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFFF00]/30 text-lg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B59054]/30 text-lg">
                     {item.icon}
                   </span>
                   {item.label}
@@ -428,7 +428,7 @@ export default function GoldenCityPage() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
                   <span>{faq.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFFF00] text-lg font-black">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B59054] text-lg font-black">
                     +
                   </span>
                 </summary>

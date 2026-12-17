@@ -127,18 +127,18 @@ export default async function ThankYouPage({ searchParams }: Props) {
       {/* ============ DECORATIVE BACKDROP ============ */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-24 top-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-10 h-56 w-56 rounded-full bg-[#FFFF00]/20 blur-3xl" />
+        <div className="absolute -left-20 bottom-10 h-56 w-56 rounded-full bg-[#B59054]/20 blur-3xl" />
       </div>
 
       {/* ============ HERO / CONFIRMATION ============ */}
       <section className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20">
         {/* Success badge */}
         <div className="relative mb-8">
-          <div className="absolute inset-0 -z-10 scale-125 rounded-full bg-[#FFFF00]/40 blur-2xl" />
+          <div className="absolute inset-0 -z-10 scale-125 rounded-full bg-[#B59054]/40 blur-2xl" />
           <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#800000] text-5xl text-white shadow-2xl shadow-[#800000]/30 sm:h-28 sm:w-28">
             <span aria-hidden>{msg.icon}</span>
           </div>
-          <span className="absolute -right-2 -top-2 flex h-9 w-9 items-center justify-center rounded-full border-4 border-[#F7F6F2] bg-[#FFFF00] text-lg font-black text-[#800000]">
+          <span className="absolute -right-2 -top-2 flex h-9 w-9 items-center justify-center rounded-full border-4 border-[#F7F6F2] bg-[#B59054] text-lg font-black text-[#800000]">
             ✓
           </span>
         </div>
@@ -242,7 +242,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
                 href={p.href}
                 className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl"
               >
-                <span className="inline-block rounded-full bg-[#FFFF00] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#800000]">
+                <span className="inline-block rounded-full bg-[#B59054] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#800000]">
                   {p.tag}
                 </span>
                 <h3 className="mt-4 text-xl font-extrabold text-[#800000]">
@@ -316,7 +316,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
         <a
           href="#top"
           aria-label="Back to top"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFFF00] text-lg font-black text-[#800000] shadow-lg transition hover:scale-110"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#B59054] text-lg font-black text-[#800000] shadow-lg transition hover:scale-110"
         >
           ↑
         </a>

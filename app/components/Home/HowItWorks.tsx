@@ -82,7 +82,7 @@ export default function HowItWorks() {
                 {step.description}
               </p>
 
-              <div className="mt-6 h-1 w-12 rounded-full bg-[#FFFF00] transition-all duration-300 group-hover:w-20" />
+              <div className="mt-6 h-1 w-12 rounded-full bg-[#B59054] transition-all duration-300 group-hover:w-20" />
 
               {index < steps.length - 1 && (
                 <span
@@ -109,7 +109,7 @@ export default function HowItWorks() {
 
           <Link
             href="/contact"
-            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#FFFF00] px-6 py-3 font-extrabold text-[#350000] transition hover:bg-yellow-300 sm:w-auto"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#B59054] px-6 py-3 font-extrabold text-[#350000] transition hover:bg-yellow-300 sm:w-auto"
           >
             Start Your Enquiry
             <span aria-hidden="true">→</span>
