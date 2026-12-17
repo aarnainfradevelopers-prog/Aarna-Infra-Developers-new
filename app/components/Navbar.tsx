@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Montserrat } from "next/font/google";
+import { Lora } from "next/font/google";
 
-const montserrat = Montserrat({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -135,10 +135,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`${montserrat.className} fixed inset-x-0 top-0 z-50 border-b border-[#183323]/10 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b border-maroon/10 transition-all duration-300 ${
         scrolled
-          ? "bg-[#D9FBE0]/95 py-2 shadow-lg backdrop-blur-xl"
-          : "bg-[#D9FBE0] py-3"
+          ? "bg-white/95 py-2 shadow-lg backdrop-blur-xl"
+          : "bg-white py-3"
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -152,22 +152,22 @@ export default function Navbar() {
             aria-label="Aarna Infra Developers home"
             className="flex shrink-0 items-center gap-2.5 sm:gap-3"
           >
-            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#800000]/10 bg-white shadow-sm sm:h-16 sm:w-16">
+            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-white shadow-sm sm:h-14 sm:w-14">
               <Image
                 src="/img/Logo.jpg"
                 alt="Aarna Infra Developers logo"
                 fill
                 priority
                 sizes="74px"
-                className="object-contain p-1"
+                className="object-cover scale-110"
               />
             </span>
 
             <span className="leading-tight">
-              <span className="block text-sm font-black tracking-tight text-[#183323] sm:text-base">
+              <span className={`${lora.className} block text-sm font-bold tracking-tight text-gray-900 sm:text-base`}>
                 AARNA INFRA
               </span>
-              <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[0.24em] text-[#800000] sm:text-[10px]">
+              <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.24em] text-maroon sm:text-[10px]">
                 DEVELOPERS
               </span>
             </span>
@@ -197,10 +197,10 @@ export default function Navbar() {
                       aria-current={
                         isActive(item.href) ? "page" : undefined
                       }
-                      className={`relative flex min-h-11 items-center gap-1.5 rounded-xl px-2.5 text-[12px] font-bold transition-colors 2xl:px-3 2xl:text-[13px] ${
+                      className={`relative flex min-h-11 items-center gap-1.5 rounded-xl px-2.5 text-[12px] font-semibold transition-colors 2xl:px-3 2xl:text-[13px] ${
                         active
-                          ? "bg-white text-[#800000] shadow-sm"
-                          : "text-[#183323] hover:bg-white/75 hover:text-[#800000]"
+                          ? "bg-ivory text-maroon shadow-sm"
+                          : "text-gray-900 hover:bg-ivory hover:text-maroon"
                       }`}
                     >
                       {item.label}
@@ -215,7 +215,7 @@ export default function Navbar() {
                           setOpenDesktop(open ? null : item.label)
                         }
                         onFocus={() => setOpenDesktop(item.label)}
-                        className="mr-1 flex h-9 w-7 items-center justify-center rounded-lg text-[#800000] hover:bg-white"
+                        className="mr-1 flex h-9 w-7 items-center justify-center rounded-lg text-maroon hover:bg-ivory"
                       >
                         <Chevron open={open} />
                       </button>
@@ -225,8 +225,8 @@ export default function Navbar() {
                   {/* Desktop dropdown */}
                   {hasChildren && open && (
                     <div className="absolute left-0 top-full z-50 w-64 pt-2">
-                      <div className="overflow-hidden rounded-2xl border border-[#183323]/10 bg-white p-2 shadow-2xl">
-                        <p className="px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#800000]">
+                      <div className="overflow-hidden rounded-2xl border border-maroon/10 bg-white p-2 shadow-2xl">
+                        <p className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-maroon">
                           Explore {item.label}
                         </p>
 
@@ -236,8 +236,8 @@ export default function Navbar() {
                             href={child.href}
                             className={`flex min-h-11 items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors ${
                               isActive(child.href)
-                                ? "bg-[#D9FBE0] font-bold text-[#800000]"
-                                : "text-[#183323] hover:bg-[#D9FBE0] hover:text-[#800000]"
+                                ? "bg-ivory font-semibold text-maroon"
+                                : "text-gray-900 hover:bg-ivory hover:text-maroon"
                             }`}
                           >
                             {child.label}
@@ -255,7 +255,7 @@ export default function Navbar() {
           {/* Desktop call button */}
           <a
             href={`tel:${PHONE}`}
-            className="hidden shrink-0 items-center gap-2 rounded-full bg-[#FFFF00] px-4 py-3 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-white 2xl:inline-flex"
+            className="hidden shrink-0 items-center gap-2 rounded-full bg-maroon px-5 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-maroon-dark 2xl:inline-flex"
           >
             <PhoneIcon />
             Call Now
@@ -271,7 +271,7 @@ export default function Navbar() {
               setMobileOpen((previous) => !previous);
               setOpenMobile(null);
             }}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#800000]/15 bg-white text-[#800000] transition hover:bg-[#FFFF00] xl:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-maroon/15 bg-white text-maroon transition hover:bg-ivory xl:hidden"
           >
             <span className="relative h-5 w-6">
               <span
@@ -300,25 +300,25 @@ export default function Navbar() {
           type="button"
           aria-label="Close mobile navigation"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 top-[72px] z-[-1] bg-[#183323]/40 xl:hidden"
+          className="fixed inset-0 top-[72px] z-[-1] bg-maroon/40 xl:hidden"
         />
       )}
 
       {/* Mobile navigation drawer */}
       <div
         id="mobile-navigation"
-        className={`absolute inset-x-0 top-full overflow-y-auto border-t border-[#183323]/10 bg-[#D9FBE0] shadow-2xl transition-all duration-300 xl:hidden ${
+        className={`absolute inset-x-0 top-full overflow-y-auto border-t border-maroon/10 bg-white shadow-2xl transition-all duration-300 xl:hidden ${
           mobileOpen
             ? "visible max-h-[calc(100dvh-72px)] opacity-100"
             : "invisible max-h-0 opacity-0"
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 pb-6 pt-4 sm:px-6">
-          <div className="mb-4 rounded-2xl border border-[#800000]/10 bg-white/80 p-4">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#800000]">
+          <div className="mb-4 rounded-2xl border border-maroon/10 bg-gradient-to-br from-ivory to-white p-4">
+            <p className={`${lora.className} text-sm font-bold text-gray-900`}>
               Aarna Infra Developers
             </p>
-            <p className="mt-1 text-sm text-[#355442]">
+            <p className="mt-1 text-xs text-gray-600">
               Explore property options around Hyderabad.
             </p>
           </div>
@@ -337,14 +337,14 @@ export default function Navbar() {
                       aria-current={
                         isActive(item.href) ? "page" : undefined
                       }
-                      className={`flex min-h-12 flex-1 items-center rounded-xl px-4 py-3 text-sm font-bold transition ${
+                      className={`flex min-h-12 flex-1 items-center rounded-xl px-4 py-3 text-sm font-semibold transition ${
                         active
-                          ? "bg-white text-[#800000] shadow-sm"
-                          : "text-[#183323] hover:bg-white/70"
+                          ? "bg-ivory text-maroon shadow-sm"
+                          : "text-gray-900 hover:bg-ivory hover:text-maroon"
                       }`}
                     >
                       {active && (
-                        <span className="mr-2 h-2 w-2 rounded-full bg-[#800000]" />
+                        <span className="mr-2 h-2 w-2 rounded-full bg-maroon" />
                       )}
                       {item.label}
                     </Link>
@@ -357,7 +357,7 @@ export default function Navbar() {
                         onClick={() =>
                           setOpenMobile(open ? null : item.label)
                         }
-                        className="flex h-11 w-11 items-center justify-center rounded-xl text-[#800000] hover:bg-white"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl text-maroon hover:bg-ivory"
                       >
                         <Chevron open={open} />
                       </button>
@@ -365,15 +365,15 @@ export default function Navbar() {
                   </div>
 
                   {hasChildren && open && (
-                    <ul className="ml-4 mt-1 space-y-1 border-l-2 border-[#800000]/20 py-1 pl-3">
+                    <ul className="ml-4 mt-1 space-y-1 border-l-2 border-maroon/20 py-1 pl-3">
                       {item.children?.map((child) => (
                         <li key={child.href}>
                           <Link
                             href={child.href}
                             className={`flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-sm ${
                               isActive(child.href)
-                                ? "bg-white font-bold text-[#800000]"
-                                : "text-[#355442] hover:bg-white"
+                                ? "bg-ivory font-semibold text-maroon"
+                                : "text-gray-700 hover:bg-ivory hover:text-maroon"
                             }`}
                           >
                             {child.label}
@@ -390,7 +390,7 @@ export default function Navbar() {
 
           <a
             href={`tel:${PHONE}`}
-            className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#800000] px-4 py-3 font-extrabold text-white transition hover:bg-[#600000]"
+            className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-3 font-bold text-white transition hover:bg-maroon-dark"
           >
             <PhoneIcon />
             Call +91 99593 54255
@@ -398,7 +398,7 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-[#FFFF00] px-4 py-3 font-extrabold text-[#350000] transition hover:bg-yellow-300"
+            className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-gold px-4 py-3 font-bold text-maroon-dark transition hover:bg-gold-light"
           >
             Enquire About Properties
           </Link>
