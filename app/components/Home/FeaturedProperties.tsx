@@ -1,153 +1,149 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
+import { Lora } from "next/font/google";
+import { Home, MapPin, ArrowRight } from "lucide-react";
 
-const montserrat = Montserrat({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const properties = [
   {
     title: "Open Plots",
-    location: "Hyderabad & surrounding locations",
+    location: "DTCP & RERA Approved",
     description:
-      "Explore residential plot options for your future home or property investment.",
+      "Build your dream home on DTCP and RERA approved residential plots. Clear titles, complete documentation, and strategic locations.",
     image: "/img/open-plots.webp",
     href: "/openplots",
-    tag: "RESIDENTIAL LAND",
-    icon: "⌂",
+    tag: "MOST POPULAR",
+    icon: "🏞️",
+    featured: true,
   },
   {
     title: "Farm Lands",
-    location: "Explore available locations",
+    location: "Agricultural Investment",
     description:
-      "Discover farm land options for buyers looking for space and a greener lifestyle.",
+      "Premium agricultural land with verified classification. Perfect for farming, investment, or creating your countryside retreat.",
     image: "/img/farm-lands.webp",
     href: "/farmlands",
-    tag: "LAND & NATURE",
-    icon: "♧",
+    tag: "INVESTMENT",
+    icon: "🌾",
+    featured: false,
   },
   {
     title: "Villas & Houses",
-    location: "Explore residential properties",
+    location: "Gated Communities",
     description:
-      "Find residential property options that match your lifestyle and requirements.",
+      "Luxury villas and independent houses in premium gated communities. Modern amenities with excellent connectivity.",
     image: "/img/villas.jpg",
     href: "/villas-houses",
-    tag: "YOUR NEXT HOME",
-    icon: "⌂",
+    tag: "PREMIUM",
+    icon: "🏡",
+    featured: true,
   },
   {
     title: "Apartments",
-    location: "Hyderabad & surrounding locations",
+    location: "Ready to Move",
     description:
-      "Explore apartments with modern amenities and residential options to suit your lifestyle, budget, and family needs.",
+      "Modern apartments with world-class amenities. RERA registered projects with transparent pricing and timely delivery.",
     image: "/img/apartments.jpg",
     href: "/apartments",
-    tag: "MODERN LIVING",
-    icon: "▥",
+    tag: "READY TO MOVE",
+    icon: "🏢",
+    featured: false,
   },
 ];
 
 export default function FeaturedProperties() {
   return (
-    <section
-      className={`${montserrat.className} relative overflow-hidden bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-14`}
-    >
+    <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
-        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#800000]/15 bg-white/70 px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-[#800000] sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-[#800000]" />
-            EXPLORE OUR PROPERTY OPTIONS
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-maroon shadow-sm">
+            <Home className="h-4 w-4" />
+            Property Categories
           </span>
 
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#183323] sm:text-4xl md:text-5xl">
-            Find the Right Property
-            <span className="mt-1 block text-[#800000]">
-              For Your Future
-            </span>
+          <h2 className={`${lora.className} mt-6 text-4xl font-bold leading-tight text-gray-900 sm:text-5xl`}>
+            Discover Your Ideal{" "}
+            <span className="text-maroon">Property Type</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#355442] sm:text-base sm:leading-8">
-            Explore Open Plots, Farm lands, Villas, Apartments, and other
-            property opportunities with Aarna Infra Developers. Find options
-            that fit your home-building plans and investment goals.
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-700">
+            From residential plots to luxury villas, explore diverse property options 
+            across Hyderabad's prime locations. All projects are RERA approved with 
+            complete documentation support.
           </p>
         </div>
 
-        {/* Responsive property cards: 1 mobile, 2 tablet, 4 desktop */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        {/* Property cards grid */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {properties.map((property) => (
             <article
               key={property.title}
-              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#183323]/10 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#183323]/10"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-maroon/30 hover:shadow-2xl"
             >
+              {/* Featured/Tag badge */}
+              <div className="absolute left-4 top-4 z-10">
+                <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${
+                  property.featured 
+                    ? 'bg-gold text-maroon-dark' 
+                    : 'bg-white/90 text-maroon backdrop-blur-sm'
+                }`}>
+                  {property.tag}
+                </span>
+              </div>
+
               {/* Property image */}
               <Link
                 href={property.href}
-                aria-label={`Explore ${property.title}`}
-                className="relative block h-56 shrink-0 overflow-hidden sm:h-60 lg:h-48 xl:h-56"
+                className="relative block h-56 shrink-0 overflow-hidden sm:h-64"
               >
                 <Image
                   src={property.image}
-                  alt={`${property.title} property options from Aarna Infra Developers`}
+                  alt={`${property.title} - ${property.location}`}
                   fill
-                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 32px), (max-width: 1279px) 23vw, 300px"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 40px), 300px"
+                  className="object-cover transition duration-700 group-hover:scale-110"
                 />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-
-                <span className="absolute left-3 top-3 rounded-full bg-[#FFFF00] px-3 py-2 text-[10px] font-extrabold tracking-wider text-[#350000] sm:text-xs">
-                  {property.tag}
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl text-[#800000] shadow-lg transition duration-300 group-hover:rotate-[-35deg]"
-                >
-                  ↗
-                </span>
+                
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-maroon/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </Link>
 
-              {/* Property details */}
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D9FBE0] text-xl font-bold text-[#800000]"
-                  >
-                    {property.icon}
-                  </span>
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-extrabold leading-tight text-[#183323] xl:text-xl">
-                      {property.title}
-                    </h3>
-
-                    <p className="mt-1 text-xs font-medium leading-5 text-[#55715E]">
-                      {property.location}
-                    </p>
-                  </div>
+              {/* Content */}
+              <div className="flex flex-1 flex-col p-6">
+                {/* Icon */}
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-ivory to-gold/20 text-3xl transition-transform group-hover:scale-110">
+                  {property.icon}
                 </div>
 
-                <p className="mt-4 flex-1 text-sm leading-6 text-gray-600">
+                {/* Title */}
+                <h3 className={`${lora.className} text-2xl font-bold text-gray-900`}>
+                  {property.title}
+                </h3>
+
+                {/* Location */}
+                <div className="mt-2 flex items-center gap-1.5 text-sm text-maroon">
+                  <MapPin className="h-4 w-4" />
+                  {property.location}
+                </div>
+
+                {/* Description */}
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-gray-600">
                   {property.description}
                 </p>
 
-                <div className="my-4 h-px bg-[#183323]/10" />
-
+                {/* CTA Link */}
                 <Link
                   href={property.href}
-                  className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[#800000]/15 px-3 py-3 text-sm font-extrabold text-[#800000] transition hover:border-[#800000] hover:bg-[#D9FBE0] hover:text-[#183323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:ring-offset-2"
+                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border-2 border-maroon/20 bg-white px-5 py-3 text-sm font-semibold text-maroon transition-all hover:border-maroon hover:bg-maroon hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
                 >
-                  <span>Explore Properties</span>
-                  <span aria-hidden="true" className="text-lg">
-                    →
-                  </span>
+                  Explore Properties
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </article>
@@ -155,23 +151,16 @@ export default function FeaturedProperties() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#D9FBE0] p-6 text-center sm:mt-8 sm:p-8 md:flex-row md:text-left">
-          <div>
-            <h3 className="text-xl font-extrabold text-[#183323] sm:text-2xl">
-              Looking for a specific property?
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-[#800000]">
-              Contact our team to discuss your requirements.
-            </p>
-          </div>
-
+        <div className="mt-16 text-center">
+          <p className="text-lg text-gray-700">
+            Not sure which property type is right for you?
+          </p>
           <Link
             href="/contact"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#FFFF00] px-6 py-3 font-extrabold text-[#350000] transition hover:bg-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800000] focus-visible:ring-offset-2 sm:w-auto"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-maroon px-8 py-4 font-semibold text-white shadow-lg shadow-maroon/25 transition-all hover:-translate-y-1 hover:bg-maroon-dark hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
           >
-            Contact Our Team
-            <span aria-hidden="true">→</span>
+            Get Expert Guidance
+            <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
       </div>
