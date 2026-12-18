@@ -94,12 +94,12 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <h1 className={`${lora.className} max-w-2xl text-4xl font-bold leading-[1.15] text-gray-900 sm:text-5xl lg:text-6xl`}>
+          <h1 className={`${lora.className} max-w-2xl text-4xl font-bold leading-[1.15] text-white drop-shadow-2xl sm:text-5xl lg:text-6xl`}>
             Open plots and homes{" "}
-            <span className="text-white drop-shadow-lg">in and around Hyderabad</span>
+            <span className="inline-block bg-white text-sage-dark px-3 py-1 rounded-lg">in and around Hyderabad</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700 sm:text-xl">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl backdrop-blur-sm bg-white/10 p-4 rounded-xl border border-white/20">
             Your trusted partner in finding the perfect property. From residential plots to luxury villas, 
             we help you invest in your future with confidence.
           </p>

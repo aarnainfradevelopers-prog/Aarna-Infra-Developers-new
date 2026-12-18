@@ -83,13 +83,14 @@ export default function FeaturedProperties() {
 
         {/* Property cards grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {properties.map((property) => (
+          {properties.map((property, index) => (
             <article
               key={property.title}
-              className="card-fresh hover-fresh group relative flex h-full flex-col overflow-hidden"
+              className="card-fresh hover-fresh group relative flex h-full flex-col overflow-hidden animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* Featured/Tag badge */}
-              <div className="absolute left-4 top-4 z-10">
+              <div className="absolute left-4 top-4 z-10 animate-gentle-float">
                 <span className={property.featured ? 'badge-nature' : 'badge-nature opacity-90'}>
                   {property.tag}
                 </span>

@@ -41,29 +41,47 @@ const benefits = [
 export default function WhyChooseUs() {
   return (
     <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      {/* Decorative background */}
-      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-ivory/50 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-32 bottom-20 h-80 w-80 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+      {/* Decorative background - Sage accents */}
+      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-sage-soft blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-32 bottom-20 h-80 w-80 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left content */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-maroon shadow-sm">
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-maroon" />
+            <span className="badge-nature inline-flex items-center gap-2 animate-gentle-float">
+              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-white" />
               Why Choose Aarna
             </span>
 
             <h2 className={`${lora.className} mt-6 text-4xl font-bold leading-tight text-gray-900 sm:text-5xl`}>
               Your Trusted Partner in{" "}
-              <span className="text-maroon">Hyderabad Real Estate</span>
+              <span className="text-sage-dark">Hyderabad Real Estate</span>
             </h2>
+            
+            <div className="sage-accent-line mt-4"></div>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700">
               With years of experience in Hyderabad's real estate market, we specialize in 
               connecting buyers with premium properties. Our commitment to transparency, 
               quality, and customer satisfaction sets us apart.
             </p>
+            
+            {/* Quick Stats */}
+            <div className="mt-8 grid grid-cols-3 gap-4">
+              <div className="stat-card">
+                <div className="stat-number text-sage-dark">15+</div>
+                <div className="stat-label">Years Experience</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-number text-sage-dark">5000+</div>
+                <div className="stat-label">Happy Families</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-number text-sage-dark">100%</div>
+                <div className="stat-label">RERA Approved</div>
+              </div>
+            </div>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link
