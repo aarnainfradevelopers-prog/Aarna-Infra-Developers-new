@@ -3,45 +3,71 @@
 @import "tailwindcss";
 
 /* =========================================================
-   AARNA INFRA DEVELOPERS — CORPORATE WEBSITE
+   AARNA INFRA DEVELOPERS — FRESH REAL ESTATE DESIGN
    
-   Brand Identity:
-   - Pearl White: #FFFFFF (cards, surfaces)
-   - Ivory: #F9F6EF (page backgrounds)
-   - Maroon: #731D30 (primary brand)
-   - Sage Green: #C9DCC4 (accents)
+   NEW Brand Identity (Less Maroon, More Nature):
+   - Sage Green: #C9DCC4 (PRIMARY - trust, growth, nature)
+   - Ivory: #F9F6EF (backgrounds, warmth)
+   - Pearl White: #FFFFFF (cards, clean surfaces)
+   - Maroon: #731D30 (MINIMAL - only for important CTAs)
+   - Earth Tones: Natural, professional, unique
    
    Typography:
    - Headings: Lora (serif, elegant)
    - Body: Inter (sans-serif, readable)
    
+   Design Philosophy: Fresh, Natural, Professional
    Tagline: "Building Dreams. Delivering Excellence."
 ========================================================= */
 
 :root {
+  /* Primary Colors - Sage Green Dominant (Nature & Growth) */
+  --sage-primary: #C9DCC4;
+  --sage-light: #D9E8D5;
+  --sage-dark: #B3C9AD;
+  --sage-soft: #E8F3E5;
+  
+  /* Neutral Base - Clean & Professional */
+  --ivory: #F9F6EF;
+  --ivory-light: #FDFCF9;
+  --pearl: #FFFFFF;
+  --cloud: #F3F4F6;
+  
+  /* Earth Tones - Warm & Trustworthy */
+  --earth-brown: #8B7355;
+  --earth-beige: #D4C5B9;
+  --stone: #9CA3AF;
+  
+  /* Maroon Accent - MINIMAL USE (Important CTAs only) */
   --maroon: #731D30;
   --maroon-light: #8B2642;
   --maroon-dark: #5A1726;
-  --sage: #C9DCC4;
-  --sage-light: #D9E8D5;
-  --gold: #C9DCC4; /* Sage green (updated from gold) */
-  --gold-light: #D9E8D5;
-  --ivory: #F9F6EF;
-  --pearl: #FFFFFF;
   
+  /* Legacy compatibility */
+  --gold: #C9DCC4;
+  --gold-light: #D9E8D5;
+  
+  /* Text Colors */
   --text-primary: #1F2937;
   --text-secondary: #4B5563;
   --text-muted: #6B7280;
-  --border-color: rgba(115, 29, 48, 0.1);
+  --text-sage: #5F7C5A;
+  
+  /* Borders & Surfaces */
+  --border-light: rgba(201, 220, 196, 0.3);
+  --border-sage: rgba(201, 220, 196, 0.5);
   --surface: #FFFFFF;
   
+  /* Layout */
   --container-width: 1280px;
   --section-space: clamp(4rem, 8vw, 7rem);
   --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
   
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 10px 40px rgba(115, 29, 48, 0.12);
+  /* Shadows - Softer, Natural */
+  --shadow-sm: 0 2px 8px rgba(201, 220, 196, 0.15);
+  --shadow-md: 0 4px 20px rgba(201, 220, 196, 0.2);
+  --shadow-lg: 0 10px 40px rgba(201, 220, 196, 0.25);
+  --shadow-sage: 0 4px 16px rgba(201, 220, 196, 0.3);
 }
 
 html {
@@ -1224,3 +1250,290 @@ footer a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   FRESH REAL ESTATE DESIGN - UNIQUE CONCEPT
+   Sage Green Dominant | Minimal Maroon | Natural & Professional
+========================================================= */
+
+/* Primary Buttons - Sage Green (Main CTAs) */
+.btn-sage-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #C9DCC4 0%, #B3C9AD 100%);
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(201, 220, 196, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-sage-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(201, 220, 196, 0.4);
+  background: linear-gradient(135deg, #B3C9AD 0%, #9FB99A 100%);
+}
+
+/* Secondary Buttons - Outline Sage */
+.btn-sage-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #5F7C5A;
+  background: white;
+  border: 2px solid #C9DCC4;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-sage-outline:hover {
+  background: #E8F3E5;
+  border-color: #B3C9AD;
+  transform: translateY(-1px);
+}
+
+/* Maroon Accent - ONLY for critical CTAs */
+.btn-maroon-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: white;
+  background: #731D30;
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(115, 29, 48, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-maroon-accent:hover {
+  background: #5A1726;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(115, 29, 48, 0.25);
+}
+
+/* Fresh Card - Sage Border, Clean Shadow */
+.card-fresh {
+  background: white;
+  border: 1px solid rgba(201, 220, 196, 0.3);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(201, 220, 196, 0.15);
+  transition: all 0.3s ease;
+}
+
+.card-fresh:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(201, 220, 196, 0.25);
+  border-color: rgba(201, 220, 196, 0.5);
+}
+
+/* Nature Badge - Sage Background */
+.badge-nature {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5F7C5A;
+  background: #E8F3E5;
+  border: 1px solid rgba(201, 220, 196, 0.5);
+  border-radius: 2rem;
+}
+
+/* Gradient Text - Sage to Earth */
+.text-sage-gradient {
+  background: linear-gradient(135deg, #5F7C5A 0%, #8B7355 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Sage Accent Line - Decorative */
+.sage-accent-line {
+  height: 3px;
+  width: 60px;
+  background: linear-gradient(90deg, #C9DCC4 0%, #B3C9AD 100%);
+  border-radius: 2px;
+  margin: 1rem 0;
+}
+
+/* Fresh Section Background */
+.section-fresh {
+  background: linear-gradient(180deg, #FDFCF9 0%, #E8F3E5 100%);
+}
+
+/* Natural Shadow - Soft Sage */
+.shadow-natural {
+  box-shadow: 0 4px 20px rgba(201, 220, 196, 0.2);
+}
+
+/* Sage Glow Effect - Subtle */
+.sage-glow {
+  box-shadow: 0 0 20px rgba(201, 220, 196, 0.4);
+}
+
+/* Icon Container - Sage Background */
+.icon-sage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: linear-gradient(135deg, #E8F3E5 0%, #C9DCC4 100%);
+  border-radius: 0.75rem;
+  color: #5F7C5A;
+  transition: all 0.3s ease;
+}
+
+.icon-sage:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(201, 220, 196, 0.3);
+}
+
+/* Fresh Divider */
+.divider-fresh {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #C9DCC4 50%, transparent 100%);
+  margin: 2rem 0;
+}
+
+/* Stat Card - Clean & Professional */
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid rgba(201, 220, 196, 0.3);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: #C9DCC4;
+  box-shadow: 0 4px 16px rgba(201, 220, 196, 0.2);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #5F7C5A 0%, #8B7355 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin-top: 0.5rem;
+}
+
+/* Nature Animation - Subtle Float */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3s ease-in-out infinite;
+}
+
+/* Sage Pulse - Subtle Attention */
+@keyframes sage-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-sage-pulse {
+  animation: sage-pulse 2s ease-in-out infinite;
+}
+
+/* Fresh Hover State - Clean Interaction */
+.hover-fresh {
+  transition: all 0.3s ease;
+}
+
+.hover-fresh:hover {
+  transform: translateY(-2px);
+}
+
+/* Sage Border Top Accent */
+.border-sage-top {
+  border-top: 3px solid #C9DCC4;
+}
+
+/* Nature Inspired Pattern Background */
+.bg-nature-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(201, 220, 196, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(201, 220, 196, 0.08) 0%, transparent 50%);
+}
+
+/* Clean Input - Sage Focus */
+.input-fresh {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  color: #1F2937;
+  background: white;
+  border: 2px solid rgba(201, 220, 196, 0.3);
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.input-fresh:focus {
+  outline: none;
+  border-color: #C9DCC4;
+  box-shadow: 0 0 0 3px rgba(201, 220, 196, 0.1);
+}
+
+/* Trust Badge - Professional */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: white;
+  border: 1px solid #C9DCC4;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(201, 220, 196, 0.15);
+}
+
+/* Minimal Maroon Usage - Only for Important Elements */
+.text-maroon-minimal {
+  color: #731D30;
+}
+
+.bg-maroon-minimal {
+  background-color: #731D30;
+}
+
+/* END: Fresh Real Estate Design */
