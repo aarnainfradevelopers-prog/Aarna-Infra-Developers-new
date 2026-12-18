@@ -62,15 +62,17 @@ export default function FeaturedProperties() {
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-maroon shadow-sm">
+          <span className="badge-nature inline-flex items-center gap-2">
             <Home className="h-4 w-4" />
             Property Categories
           </span>
 
           <h2 className={`${lora.className} mt-6 text-4xl font-bold leading-tight text-gray-900 sm:text-5xl`}>
             Discover Your Ideal{" "}
-            <span className="text-maroon">Property Type</span>
+            <span className="text-sage-gradient">Property Type</span>
           </h2>
+          
+          <div className="sage-accent-line mx-auto"></div>
 
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-700">
             From residential plots to luxury villas, explore diverse property options 
@@ -84,15 +86,11 @@ export default function FeaturedProperties() {
           {properties.map((property) => (
             <article
               key={property.title}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-maroon/30 hover:shadow-2xl"
+              className="card-fresh hover-fresh group relative flex h-full flex-col overflow-hidden"
             >
               {/* Featured/Tag badge */}
               <div className="absolute left-4 top-4 z-10">
-                <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${
-                  property.featured 
-                    ? 'bg-gold text-maroon-dark' 
-                    : 'bg-white/90 text-maroon backdrop-blur-sm'
-                }`}>
+                <span className={property.featured ? 'badge-nature' : 'badge-nature opacity-90'}>
                   {property.tag}
                 </span>
               </div>
@@ -110,14 +108,14 @@ export default function FeaturedProperties() {
                   className="object-cover transition duration-700 group-hover:scale-110"
                 />
                 
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-maroon/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                {/* Gradient overlay - Sage themed */}
+                <div className="absolute inset-0 bg-gradient-to-t from-sage-dark/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </Link>
 
               {/* Content */}
               <div className="flex flex-1 flex-col p-6">
                 {/* Icon */}
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-ivory to-gold/20 text-3xl transition-transform group-hover:scale-110">
+                <div className="icon-sage mb-4 text-3xl">
                   {property.icon}
                 </div>
 
@@ -127,7 +125,7 @@ export default function FeaturedProperties() {
                 </h3>
 
                 {/* Location */}
-                <div className="mt-2 flex items-center gap-1.5 text-sm text-maroon">
+                <div className="mt-2 flex items-center gap-1.5 text-sm text-sage-text">
                   <MapPin className="h-4 w-4" />
                   {property.location}
                 </div>
@@ -140,7 +138,7 @@ export default function FeaturedProperties() {
                 {/* CTA Link */}
                 <Link
                   href={property.href}
-                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg border-2 border-maroon/20 bg-white px-5 py-3 text-sm font-semibold text-maroon transition-all hover:border-maroon hover:bg-maroon hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+                  className="btn-sage-primary mt-6 text-sm"
                 >
                   Explore Properties
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -157,7 +155,7 @@ export default function FeaturedProperties() {
           </p>
           <Link
             href="/contact"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-maroon px-8 py-4 font-semibold text-white shadow-lg shadow-maroon/25 transition-all hover:-translate-y-1 hover:bg-maroon-dark hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+            className="btn-maroon-accent mt-6"
           >
             Get Expert Guidance
             <ArrowRight className="h-5 w-5" />

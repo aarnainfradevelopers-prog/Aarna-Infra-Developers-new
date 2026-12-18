@@ -16,28 +16,60 @@ import TestimonialsCorporate from "./components/Home/TestimonialsCorporate";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-ivory">
-      {/* Main banner */}
+    <main className="min-h-screen">
+      {/* Main banner - Sage gradient */}
       <HeroSection />
 {/* <FestivalBanner /> */}
-      {/* Property discovery */}
-      <FeaturedProperties />
-      {/* <LatestProjects /> */}
-      <PropertyLocations />
+      {/* Property discovery - White */}
+      <div className="bg-white">
+        <FeaturedProperties />
+      </div>
+      
+      {/* Locations - Sage background */}
+      <div className="section-fresh">
+        <PropertyLocations />
+      </div>
 
-      {/* Company information */}
-      <WhyChooseUs />
-      <RealEstateServices />
-<HowItWorks />
-      {/* SEO and helpful content */}
-      <InvestmentBenefits />
-      <PropertyBuyingGuide />
-    <TestimonialsCorporate />
-      <PropertyFAQ />
+      {/* Company information - White */}
+      <div className="bg-white">
+        <WhyChooseUs />
+      </div>
+      
+      {/* Services - Sage soft */}
+      <div className="bg-sage-soft">
+        <RealEstateServices />
+      </div>
+      
+      {/* How it works - White */}
+      <div className="bg-white">
+        <HowItWorks />
+      </div>
+      
+      {/* SEO and helpful content - Alternating */}
+      <div className="bg-ivory">
+        <InvestmentBenefits />
+      </div>
+      
+      <div className="bg-white">
+        <PropertyBuyingGuide />
+      </div>
+      
+      <div className="section-fresh">
+        <TestimonialsCorporate />
+      </div>
+      
+      <div className="bg-white">
+        <PropertyFAQ />
+      </div>
 
-      {/* Trust and conversion */}
-      <Testimonials />
-      <ContactCTA />
+      {/* Trust and conversion - Sage */}
+      <div className="bg-sage-soft">
+        <Testimonials />
+      </div>
+      
+      <div className="bg-white">
+        <ContactCTA />
+      </div>
     </main>
   );
 }

@@ -69,34 +69,34 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-white via-ivory to-ivory/50">
-      {/* Decorative elements */}
+    <section className="relative overflow-hidden bg-gradient-to-br from-sage-soft via-ivory to-white">
+      {/* Decorative elements - Sage themed */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border-[50px] border-maroon/5"
+        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border-[50px] border-sage/20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-gold/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-sage/20 blur-3xl"
       />
 
       <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
         {/* Left content */}
         <div className="relative z-10">
           {/* Brand badge with tagline */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-maroon/15 bg-pearl px-5 py-2.5 shadow-sm backdrop-blur-sm">
+          <div className="badge-nature mb-6 inline-flex items-center gap-2 animate-sage-pulse">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-full bg-maroon animate-pulse"
+              className="h-2.5 w-2.5 rounded-full bg-sage-dark animate-pulse"
             />
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-maroon sm:text-sm">
+            <span className="text-xs font-bold uppercase tracking-[0.15em] sm:text-sm">
               Building Dreams. Delivering Excellence.
             </span>
           </div>
 
           <h1 className={`${lora.className} max-w-2xl text-4xl font-bold leading-[1.15] text-gray-900 sm:text-5xl lg:text-6xl`}>
             Open plots and homes{" "}
-            <span className="text-maroon">in and around Hyderabad</span>
+            <span className="text-sage-gradient">in and around Hyderabad</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700 sm:text-xl">
@@ -108,7 +108,7 @@ export default function HeroSection() {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-maroon px-8 py-4 font-semibold text-white shadow-lg shadow-maroon/25 transition-all duration-300 hover:-translate-y-1 hover:bg-maroon-dark hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+              className="btn-maroon-accent min-h-[56px]"
             >
               Schedule a Site Visit
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -118,7 +118,7 @@ export default function HeroSection() {
 
             <Link
               href="/projects"
-              className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg border-2 border-gold bg-white px-8 py-4 font-semibold text-maroon transition-all duration-300 hover:border-maroon hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+              className="btn-sage-outline min-h-[56px]"
             >
               Explore Projects
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -129,7 +129,7 @@ export default function HeroSection() {
 
           {/* Quick location links */}
           <div className="mt-10">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-600">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sage-text">
               Popular Corridors
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -137,9 +137,9 @@ export default function HeroSection() {
                 <Link
                   key={location.name}
                   href={location.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-maroon/20 bg-white px-4 py-2 text-sm font-medium text-gray-800 transition-all hover:border-maroon hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-sage bg-sage-soft px-4 py-2 text-sm font-medium text-sage-text transition-all hover:border-sage-dark hover:bg-sage-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2"
                 >
-                  <svg className="h-3.5 w-3.5 text-maroon" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="h-3.5 w-3.5 text-sage-dark" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                   </svg>
                   {location.name}
