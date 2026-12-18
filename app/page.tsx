@@ -16,26 +16,28 @@ import TestimonialsCorporate from "./components/Home/TestimonialsCorporate";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      {/* Main banner - Sage gradient */}
-      <HeroSection />
-{/* <FestivalBanner /> */}
-      {/* Property discovery - White */}
+    <main className="min-h-screen bg-white">
+      {/* Hero - Sage Green Background */}
+      <div className="bg-gradient-to-br from-sage to-sage-light">
+        <HeroSection />
+      </div>
+
+      {/* Featured Properties - White */}
       <div className="bg-white">
         <FeaturedProperties />
       </div>
       
-      {/* Locations - Sage background */}
-      <div className="section-fresh">
+      {/* Locations - BOLD Sage */}
+      <div className="bg-sage-light">
         <PropertyLocations />
       </div>
 
-      {/* Company information - White */}
+      {/* Why Choose - White */}
       <div className="bg-white">
         <WhyChooseUs />
       </div>
       
-      {/* Services - Sage soft */}
+      {/* Services - Sage */}
       <div className="bg-sage-soft">
         <RealEstateServices />
       </div>
@@ -45,29 +47,33 @@ export default function Home() {
         <HowItWorks />
       </div>
       
-      {/* SEO and helpful content - Alternating */}
-      <div className="bg-ivory">
+      {/* Investment - Sage */}
+      <div className="bg-gradient-to-r from-sage-soft to-sage-light">
         <InvestmentBenefits />
       </div>
       
+      {/* Guide - White */}
       <div className="bg-white">
         <PropertyBuyingGuide />
       </div>
       
-      <div className="section-fresh">
+      {/* Testimonials Corporate - Sage */}
+      <div className="bg-sage">
         <TestimonialsCorporate />
       </div>
       
+      {/* FAQ - White */}
       <div className="bg-white">
         <PropertyFAQ />
       </div>
 
-      {/* Trust and conversion - Sage */}
-      <div className="bg-sage-soft">
+      {/* Testimonials - Sage Light */}
+      <div className="bg-sage-light">
         <Testimonials />
       </div>
       
-      <div className="bg-white">
+      {/* Contact - Sage Gradient */}
+      <div className="bg-gradient-to-br from-sage-soft to-sage">
         <ContactCTA />
       </div>
     </main>

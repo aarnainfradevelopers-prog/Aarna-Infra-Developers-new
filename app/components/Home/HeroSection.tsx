@@ -69,25 +69,25 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-sage-soft via-ivory to-white">
+    <section className="relative overflow-hidden bg-transparent">
       {/* Decorative elements - Sage themed */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border-[50px] border-sage/20"
+        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-white/20 backdrop-blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-sage/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-white/20 backdrop-blur-3xl"
       />
 
       <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
         {/* Left content */}
         <div className="relative z-10">
           {/* Brand badge with tagline */}
-          <div className="badge-nature mb-6 inline-flex items-center gap-2 animate-sage-pulse">
+          <div className="badge-nature mb-6 inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-full bg-sage-dark animate-pulse"
+              className="h-2.5 w-2.5 rounded-full bg-white animate-pulse"
             />
             <span className="text-xs font-bold uppercase tracking-[0.15em] sm:text-sm">
               Building Dreams. Delivering Excellence.
@@ -96,7 +96,7 @@ export default function HeroSection() {
 
           <h1 className={`${lora.className} max-w-2xl text-4xl font-bold leading-[1.15] text-gray-900 sm:text-5xl lg:text-6xl`}>
             Open plots and homes{" "}
-            <span className="text-sage-gradient">in and around Hyderabad</span>
+            <span className="text-white drop-shadow-lg">in and around Hyderabad</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700 sm:text-xl">
@@ -129,7 +129,7 @@ export default function HeroSection() {
 
           {/* Quick location links */}
           <div className="mt-10">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sage-text">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
               Popular Corridors
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -137,7 +137,7 @@ export default function HeroSection() {
                 <Link
                   key={location.name}
                   href={location.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-sage bg-sage-soft px-4 py-2 text-sm font-medium text-sage-text transition-all hover:border-sage-dark hover:bg-sage-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 text-sm font-medium text-sage-dark border-2 border-white transition-all hover:bg-white hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
                 >
                   <svg className="h-3.5 w-3.5 text-sage-dark" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />

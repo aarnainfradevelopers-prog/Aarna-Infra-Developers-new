@@ -1256,7 +1256,7 @@ footer a:hover {
    Sage Green Dominant | Minimal Maroon | Natural & Professional
 ========================================================= */
 
-/* Primary Buttons - Sage Green (Main CTAs) */
+/* Primary Buttons - Sage Green (Main CTAs) - BOLD & VISIBLE */
 .btn-sage-primary {
   display: inline-flex;
   align-items: center;
@@ -1266,21 +1266,21 @@ footer a:hover {
   font-size: 0.9375rem;
   font-weight: 600;
   color: white;
-  background: linear-gradient(135deg, #C9DCC4 0%, #B3C9AD 100%);
+  background: #5F7C5A; /* Darker sage for visibility */
   border: none;
   border-radius: 0.5rem;
-  box-shadow: 0 4px 16px rgba(201, 220, 196, 0.3);
+  box-shadow: 0 4px 16px rgba(95, 124, 90, 0.4);
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .btn-sage-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(201, 220, 196, 0.4);
-  background: linear-gradient(135deg, #B3C9AD 0%, #9FB99A 100%);
+  box-shadow: 0 6px 24px rgba(95, 124, 90, 0.5);
+  background: #4A6347;
 }
 
-/* Secondary Buttons - Outline Sage */
+/* Secondary Buttons - Outline Sage - BOLD BORDER */
 .btn-sage-outline {
   display: inline-flex;
   align-items: center;
@@ -1289,17 +1289,18 @@ footer a:hover {
   padding: 0.875rem 2rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #5F7C5A;
+  color: #4A6347;
   background: white;
-  border: 2px solid #C9DCC4;
+  border: 3px solid #5F7C5A; /* Thicker, darker border */
   border-radius: 0.5rem;
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .btn-sage-outline:hover {
-  background: #E8F3E5;
-  border-color: #B3C9AD;
+  background: #5F7C5A;
+  color: white;
+  border-color: #4A6347;
   transform: translateY(-1px);
 }
 
@@ -1327,23 +1328,23 @@ footer a:hover {
   box-shadow: 0 6px 20px rgba(115, 29, 48, 0.25);
 }
 
-/* Fresh Card - Sage Border, Clean Shadow */
+/* Fresh Card - Sage Border, Clean Shadow - BOLD BORDER */
 .card-fresh {
   background: white;
-  border: 1px solid rgba(201, 220, 196, 0.3);
+  border: 2px solid #5F7C5A; /* Darker, thicker sage border */
   border-radius: 1rem;
   padding: 1.5rem;
-  box-shadow: 0 4px 20px rgba(201, 220, 196, 0.15);
+  box-shadow: 0 4px 20px rgba(95, 124, 90, 0.2);
   transition: all 0.3s ease;
 }
 
 .card-fresh:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(201, 220, 196, 0.25);
-  border-color: rgba(201, 220, 196, 0.5);
+  box-shadow: 0 8px 32px rgba(95, 124, 90, 0.3);
+  border-color: #4A6347;
 }
 
-/* Nature Badge - Sage Background */
+/* Nature Badge - Sage Background - BOLD & VISIBLE */
 .badge-nature {
   display: inline-flex;
   align-items: center;
@@ -1353,9 +1354,9 @@ footer a:hover {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #5F7C5A;
-  background: #E8F3E5;
-  border: 1px solid rgba(201, 220, 196, 0.5);
+  color: white;
+  background: #5F7C5A; /* Dark sage for contrast */
+  border: none;
   border-radius: 2rem;
 }
 
@@ -1391,22 +1392,23 @@ footer a:hover {
   box-shadow: 0 0 20px rgba(201, 220, 196, 0.4);
 }
 
-/* Icon Container - Sage Background */
+/* Icon Container - Sage Background - BOLD */
 .icon-sage {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 3rem;
   height: 3rem;
-  background: linear-gradient(135deg, #E8F3E5 0%, #C9DCC4 100%);
+  background: #5F7C5A; /* Solid dark sage */
   border-radius: 0.75rem;
-  color: #5F7C5A;
+  color: white;
   transition: all 0.3s ease;
 }
 
 .icon-sage:hover {
   transform: scale(1.1);
-  box-shadow: 0 4px 16px rgba(201, 220, 196, 0.3);
+  box-shadow: 0 4px 16px rgba(95, 124, 90, 0.4);
+  background: #4A6347;
 }
 
 /* Fresh Divider */
