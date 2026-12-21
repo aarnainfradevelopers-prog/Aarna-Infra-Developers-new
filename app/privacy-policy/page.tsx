@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy-policy",
   },
+  openGraph: {
+    title: "Privacy Policy | Aarna Infra Developers",
+    description:
+      "Learn how Aarna Infra Developers handles personal information submitted through property enquiries and website forms.",
+    url: "https://aarnainfradevelopers.com/privacy-policy",
+    siteName: "Aarna Infra Developers",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy | Aarna Infra Developers",
+    description:
+      "Read the privacy policy for Aarna Infra Developers' website and property enquiries.",
+  },
   robots: {
     index: true,
     follow: true,
@@ -152,10 +167,10 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-[#f7f8f4] text-slate-800">
-      <section className="relative overflow-hidden bg-[#183323] py-16 text-white sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-[#1A1617] py-16 text-white sm:py-20 lg:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C9DCC4]/10 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#B59054]/10 blur-3xl"
         />
 
         <Container className="relative">
@@ -163,14 +178,14 @@ export default function PrivacyPolicyPage() {
             aria-label="Breadcrumb"
             className="mb-6 text-sm text-white/65"
           >
-            <Link href="/" className="hover:text-[#C9DCC4]">
+            <Link href="/" className="hover:text-[#B59054]">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#C9DCC4]">Privacy Policy</span>
+            <span className="text-[#B59054]">Privacy Policy</span>
           </nav>
 
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C9DCC4]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B59054]">
             Your Privacy Matters
           </p>
 
@@ -192,22 +207,22 @@ export default function PrivacyPolicyPage() {
       <Container className="py-10 sm:py-14 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
           <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-            <h2 className="font-extrabold text-[#183323]">
+            <h2 className="font-extrabold text-[#292321]">
               On this page
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+            <ul className="mt-4 space-y-3 text-sm text-[#857A70]">
               {sections.map((section, index) => (
                 <li key={section.title}>
                   <a
                     href={`#privacy-${index + 1}`}
-                    className="transition hover:text-[#183323]"
+                    className="transition hover:text-[#292321]"
                   >
                     {section.title.replace(/^\d+\.\s*/, "")}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#privacy-contact" className="hover:text-[#183323]">
+                <a href="#privacy-contact" className="hover:text-[#292321]">
                   Contact Us
                 </a>
               </li>
@@ -215,7 +230,7 @@ export default function PrivacyPolicyPage() {
           </aside>
 
           <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
-            <p className="text-sm leading-8 text-slate-600">
+            <p className="text-sm leading-8 text-[#857A70]">
               This policy explains how we handle information in connection
               with our website and property enquiry services. Information
               is collected and used according to our actual business
@@ -230,10 +245,10 @@ export default function PrivacyPolicyPage() {
                   id={`privacy-${index + 1}`}
                   className="scroll-mt-24 border-b border-slate-100 pb-8 last:border-0"
                 >
-                  <h2 className="text-lg font-extrabold leading-snug text-[#183323] sm:text-xl">
+                  <h2 className="text-lg font-extrabold leading-snug text-[#292321] sm:text-xl">
                     {section.title}
                   </h2>
-                  <div className="mt-4 space-y-3 text-sm leading-8 text-slate-600 sm:text-base">
+                  <div className="mt-4 space-y-3 text-sm leading-8 text-[#857A70] sm:text-base">
                     {section.content}
                   </div>
                 </section>
@@ -242,7 +257,7 @@ export default function PrivacyPolicyPage() {
 
             <section
               id="privacy-contact"
-              className="mt-4 scroll-mt-24 rounded-2xl bg-[#183323] p-6 text-white sm:p-8"
+              className="mt-4 scroll-mt-24 rounded-2xl bg-[#1A1617] p-6 text-white sm:p-8"
             >
               <h2 className="text-xl font-extrabold">
                 Contact Us About Privacy
@@ -256,22 +271,16 @@ export default function PrivacyPolicyPage() {
                   Email:{" "}
                   <a
                     href="mailto:info@aarnainfradevelopers.com"
-                    className="break-all font-semibold text-[#C9DCC4] hover:underline"
+                    className="break-all font-semibold text-[#B59054] hover:underline"
                   >
                     info@aarnainfradevelopers.com
                   </a>
                 </p>
                 <p>
-                  Phone:{" "}
-                  <a href="tel:+917337317289" className="text-[#C9DCC4]">
-                    +91 73373 17289
-                  </a>
-                </p>
-                <p>
-                  Mobile:{" "}
-                  <a href="tel:+919959354255" className="text-[#C9DCC4]">
-                    +91 99593 54255
-                  </a>
+                  Support:{" "}
+                  <Link href="/contact" className="text-[#B59054]">
+                    Contact Us Page
+                  </Link>
                 </p>
               </div>
             </section>

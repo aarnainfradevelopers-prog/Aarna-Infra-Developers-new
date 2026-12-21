@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Openplots from "./openplotsClient";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const canonicalUrl = `${siteUrl}/projects.html`;
+const canonicalUrl = `${siteUrl}/openplots`;
 
 export const metadata: Metadata = {
   title: "Real Estate Projects in Hyderabad | Aarna Infra Developers",
@@ -117,7 +117,6 @@ const structuredData = {
       logo: `${siteUrl}/assets/img/Logo.jpg`,
       image: `${siteUrl}/assets/img/Logo.jpg`,
       telephone: "+91-9959354255",
-      priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Premnagar, Khairtabad",

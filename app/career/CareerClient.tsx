@@ -3,13 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/career.html`;
@@ -21,7 +14,7 @@ const JOBS = [
     department: "Sales",
     type: "Full-Time",
     location: "Madhapur, Hyderabad",
-    experience: "1–4 Years",
+    experience: "Min. 2 Years",
     description:
       "Drive plot sales across Shadnagar, Kadthal, Kothur and nearby corridors. Handle client enquiries, coordinate site visits and close sales with support from our documentation team.",
     skills: ["Lead Handling", "Site Visits", "Client Relations", "Telugu/English"],
@@ -32,7 +25,7 @@ const JOBS = [
     department: "Sales",
     type: "Full-Time",
     location: "Madhapur, Hyderabad",
-    experience: "1–5 Years",
+    experience: "Min. 2 Years",
     description:
       "Sell villa and apartment projects across Hyderabad. Meet buyers, understand requirements and present the right projects from our portfolio with clear documentation and pricing.",
     skills: ["Villa Sales", "Apartment Sales", "Negotiation", "CRM"],
@@ -43,7 +36,7 @@ const JOBS = [
     department: "Marketing",
     type: "Full-Time",
     location: "Madhapur, Hyderabad",
-    experience: "1–4 Years",
+    experience: "Min. 2 Years",
     description:
       "Plan and execute digital and offline campaigns for plot, villa and apartment projects. Coordinate with the sales team to track leads and measure campaign performance.",
     skills: ["Digital Marketing", "Meta Ads", "Google Ads", "Content"],
@@ -54,7 +47,7 @@ const JOBS = [
     department: "Operations",
     type: "Full-Time",
     location: "Shadnagar / Field",
-    experience: "Fresher–2 Years",
+    experience: "Min. 2 Years",
     description:
       "Coordinate site visits for prospective buyers, ensure layout and boundary markings are ready and support the sales team during on-site meetings at our project locations.",
     skills: ["Field Coordination", "Site Visits", "Local Knowledge", "Telugu"],
@@ -65,7 +58,7 @@ const JOBS = [
     department: "Sales",
     type: "Full-Time",
     location: "Hyderabad",
-    experience: "3–6 Years",
+    experience: "Min. 2 Years",
     description:
       "Build and manage a network of real estate channel partners. Onboard new partners, share project details and coordinate partner-led sales with our team.",
     skills: ["Partner Management", "B2B Sales", "Networking", "Real Estate"],
@@ -76,7 +69,7 @@ const JOBS = [
     department: "Support",
     type: "Full-Time",
     location: "Madhapur, Hyderabad",
-    experience: "Fresher–2 Years",
+    experience: "Min. 2 Years",
     description:
       "Handle incoming enquiries via phone, WhatsApp and website. Share project information, book site visits and follow up with prospects through the sales cycle.",
     skills: ["Customer Service", "Communication", "CRM", "Follow-up"],
@@ -87,7 +80,7 @@ const JOBS = [
     department: "Sales",
     type: "Full-Time",
     location: "Hyderabad",
-    experience: "4–8 Years",
+    experience: "Min. 2 Years",
     description:
       "Identify new plot and villa projects, build relationships with landowners and developers, and help expand Aarna's project portfolio in Hyderabad and Telangana.",
     skills: ["Business Development", "Land Acquisition", "Negotiation", "Strategy"],
@@ -102,6 +95,17 @@ const JOBS = [
     description:
       "Support our digital team with social media content, lead tracking and campaign reports. Learn digital marketing in the real estate sector with hands-on exposure.",
     skills: ["Social Media", "Content Creation", "Analytics", "Canva"],
+  },
+  {
+    id: "hr-operations-manager",
+    title: "HR & Operational Manager",
+    department: "Operations",
+    type: "Full-Time",
+    location: "Madhapur, Hyderabad",
+    experience: "Min. 2 Years",
+    description:
+      "Lead human resources and day-to-day company operations across recruitment, onboarding, attendance, office administration, cross-team workflow coordination and operational execution for our real estate projects. Minimum 2 years of experience required.",
+    skills: ["HR Management", "Operations", "Recruitment", "Team Coordination"],
   },
 ];
 
@@ -179,8 +183,8 @@ const FAQS = [
     a: "Browse the open positions on this page, click Apply against the role you're interested in, and submit the application form with your name, email, phone number, résumé and a brief message. Our HR team reviews applications and contacts shortlisted candidates for an interview.",
   },
   {
-    q: "Do you hire freshers?",
-    a: "Yes. Several roles — including Site Coordinator, Customer Support Executive and Digital Marketing Intern — are open to freshers. We provide on-the-job training and mentorship so you can build a strong career in real estate.",
+    q: "What is the minimum experience required?",
+    a: "All full-time open positions listed on our careers page require a minimum of 2 years of relevant industry experience. Freshers may apply for our Digital Marketing Intern role.",
   },
   {
     q: "What is the work location?",
@@ -219,9 +223,9 @@ const FAQS = [
 type PopupType = "apply" | "callback" | null;
 
 const inputClass =
-  "mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-black/40 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/10";
+  "mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-[#292321] outline-none transition placeholder:text-[#292321]/40 focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10";
 
-const labelClass = "block text-sm font-semibold text-black";
+const labelClass = "block text-sm font-semibold text-[#292321]";
 
 function ArrowIcon() {
   return (
@@ -250,7 +254,7 @@ export default function CareerClient() {
   const [activeDept, setActiveDept] = useState("All");
   const [selectedRole, setSelectedRole] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const [startedAt, setStartedAt] = useState<number>(0);
+  const startedAtRef = useRef<number>(0);
   const formRef = useRef<HTMLFormElement>(null);
 
   // State to hold dates after mount, avoiding new Date() during prerender.
@@ -258,20 +262,24 @@ export default function CareerClient() {
   const [validThrough, setValidThrough] = useState<string>("");
 
   useEffect(() => {
-    setStartedAt(Math.floor(Date.now() / 1000));
+    startedAtRef.current = Math.floor(Date.now() / 1000);
 
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
+    const timerId = window.setTimeout(() => {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
 
-    setPostedDate(`${year}-${month}-${day}`);
+      setPostedDate(`${year}-${month}-${day}`);
 
-    const expiry = new Date(year + 1, today.getMonth(), today.getDate());
-    const expYear = expiry.getFullYear();
-    const expMonth = String(expiry.getMonth() + 1).padStart(2, "0");
-    const expDay = String(expiry.getDate()).padStart(2, "0");
-    setValidThrough(`${expYear}-${expMonth}-${expDay}`);
+      const expiry = new Date(year + 1, today.getMonth(), today.getDate());
+      const expYear = expiry.getFullYear();
+      const expMonth = String(expiry.getMonth() + 1).padStart(2, "0");
+      const expDay = String(expiry.getDate()).padStart(2, "0");
+      setValidThrough(`${expYear}-${expMonth}-${expDay}`);
+    }, 0);
+
+    return () => window.clearTimeout(timerId);
   }, []);
 
   const filteredJobs = useMemo(() => {
@@ -327,7 +335,7 @@ export default function CareerClient() {
       popup === "apply" ? "/forms/career.php" : "/forms/request.php";
 
     try {
-      data.set("form_start_time", String(startedAt));
+      data.set("form_start_time", String(startedAtRef.current));
       data.set("website", honeypot);
 
       const response = await fetch(endpoint, {
@@ -480,9 +488,7 @@ export default function CareerClient() {
               },
               experienceRequirements: {
                 "@type": "OccupationalExperienceRequirements",
-                monthsOfExperience: job.experience.includes("Fresher")
-                  ? 0
-                  : 12,
+                monthsOfExperience: job.type === "Internship" ? 0 : 24,
               },
               skills: job.skills.join(", "),
               industry: "Real Estate",
@@ -500,7 +506,7 @@ export default function CareerClient() {
 
   return (
     <main
-      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+      className={`overflow-hidden bg-[#F9F6EF] text-[#292321]`}
     >
       {schemas.map((schema, index) => (
         <script
@@ -514,28 +520,28 @@ export default function CareerClient() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Join Our Team
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#857A70]">
               Build Your Career in Real Estate
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#292321] sm:text-4xl md:text-5xl lg:text-5xl">
               Careers at
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 Aarna Infra Developers
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Explore real estate career opportunities in Hyderabad — sales,
               marketing, site coordination, channel partnerships and support.
               Grow with a fast-moving team working on open plots, villas,
@@ -545,7 +551,7 @@ export default function CareerClient() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#openings"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#780202]"
               >
                 View Open Positions <ArrowIcon />
               </a>
@@ -553,7 +559,7 @@ export default function CareerClient() {
               <button
                 type="button"
                 onClick={openCallback}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-[#292321] transition hover:border-[#780202] hover:text-[#780202]"
               >
                 <span aria-hidden="true">☎</span>
                 Talk to HR
@@ -562,33 +568,33 @@ export default function CareerClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
+              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
+              <Link href="/" className="transition hover:text-[#780202]">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#800000]">Careers</span>
+              <span className="text-[#780202]">Careers</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <img
-                src="/img/aarna-infra-developers-careers.png"
-                alt="Careers at Aarna Infra Developers, Hyderabad"
+                src="/img/team-advisory.jpg"
+                alt="Real estate advisory and planning team at Aarna Infra Developers, Hyderabad"
                 className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
                 fetchPriority="high"
               />
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   We&apos;re Hiring
                 </p>
                 <p className="mt-2 text-xl font-bold sm:text-2xl">
-                  8 Open Roles
+                  {JOBS.length} Open Roles
                 </p>
                 <p className="mt-1 text-sm text-white/80">
                   Madhapur · Hyderabad · Field
@@ -596,26 +602,26 @@ export default function CareerClient() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
       </section>
 
       {/* WHY JOIN */}
       <section className="px-5 pb-20 pt-16 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Why Work With Us
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Why Build Your Career at Aarna
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               A culture that rewards ownership, learning and clear
               communication — with real projects from day one.
             </p>
@@ -625,15 +631,15 @@ export default function CareerClient() {
             {BENEFITS.map((item) => (
               <article
                 key={item.title}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-7"
+                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl sm:p-7"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl font-black text-[#780202]">
                   {item.icon}
                 </div>
-                <h3 className="mt-5 text-lg font-extrabold text-[#800000]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#292321]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-black/70">
+                <p className="mt-3 text-sm leading-7 text-[#5D554F]">
                   {item.description}
                 </p>
               </article>
@@ -649,15 +655,15 @@ export default function CareerClient() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Open Positions
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Current Job Openings
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               {JOBS.length} open roles across sales, marketing, operations and
               support. Click Apply to submit your application.
             </p>
@@ -671,8 +677,8 @@ export default function CareerClient() {
                 onClick={() => setActiveDept(dept)}
                 className={`rounded-full border px-5 py-2.5 text-sm font-bold transition ${
                   activeDept === dept
-                    ? "border-[#800000] bg-[#800000] text-white"
-                    : "border-black/15 bg-white text-black hover:border-[#800000] hover:text-[#800000]"
+                    ? "border-[#780202] bg-[#780202] text-white"
+                    : "border-black/15 bg-white text-[#292321] hover:border-[#780202] hover:text-[#780202]"
                 }`}
               >
                 {dept} {dept === "All" ? `(${JOBS.length})` : ""}
@@ -684,32 +690,32 @@ export default function CareerClient() {
             {filteredJobs.map((job) => (
               <article
                 key={job.id}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-8"
+                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl sm:p-8"
               >
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#C9DCC4] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#800000]">
+                      <span className="rounded-full bg-[#F4ECDD] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#780202]">
                         {job.department}
                       </span>
-                      <span className="rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 text-[11px] font-semibold text-black/70">
+                      <span className="rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 text-[11px] font-semibold text-[#5D554F]">
                         {job.type}
                       </span>
-                      <span className="rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 text-[11px] font-semibold text-black/70">
+                      <span className="rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 text-[11px] font-semibold text-[#5D554F]">
                         {job.experience}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-xl font-extrabold text-[#800000] sm:text-2xl">
+                    <h3 className="mt-3 text-xl font-extrabold text-[#292321] sm:text-2xl">
                       {job.title}
                     </h3>
 
-                    <p className="mt-1 flex items-center gap-2 text-sm text-black/60">
+                    <p className="mt-1 flex items-center gap-2 text-sm text-[#857A70]">
                       <span aria-hidden="true">⌖</span>
                       {job.location}
                     </p>
 
-                    <p className="mt-4 text-sm leading-7 text-black/80">
+                    <p className="mt-4 text-sm leading-7 text-[#5D554F]">
                       {job.description}
                     </p>
 
@@ -717,7 +723,7 @@ export default function CareerClient() {
                       {job.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-black/70"
+                          className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-[#5D554F]"
                         >
                           {skill}
                         </li>
@@ -729,14 +735,14 @@ export default function CareerClient() {
                     <button
                       type="button"
                       onClick={() => openApply(job.title)}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#800000] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-black"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#780202] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#780202]"
                     >
                       Apply Now
                     </button>
                     <button
                       type="button"
                       onClick={openCallback}
-                      className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-6 py-2.5 text-sm font-bold text-[#800000] transition hover:border-[#800000] hover:bg-[#800000] hover:text-white"
+                      className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#780202]/30 bg-white px-6 py-2.5 text-sm font-bold text-[#780202] transition hover:border-[#780202] hover:bg-[#780202] hover:text-white"
                     >
                       Ask a Question
                     </button>
@@ -748,17 +754,17 @@ export default function CareerClient() {
 
           {filteredJobs.length === 0 && (
             <div className="rounded-2xl border border-dashed border-black/20 bg-white px-5 py-12 text-center">
-              <h3 className="text-lg font-extrabold text-[#800000]">
+              <h3 className="text-lg font-extrabold text-[#292321]">
                 No openings in this department
               </h3>
-              <p className="mt-2 text-sm text-black/60">
+              <p className="mt-2 text-sm text-[#857A70]">
                 Send us your résumé anyway — we&apos;re always happy to hear
                 from strong candidates.
               </p>
               <button
                 type="button"
                 onClick={() => openApply("General Application")}
-                className="mt-4 rounded-full bg-[#800000] px-5 py-2.5 font-semibold text-white transition hover:bg-black"
+                className="mt-4 rounded-full bg-[#780202] px-5 py-2.5 font-semibold text-white transition hover:bg-[#780202]"
               >
                 Send General Application
               </button>
@@ -771,15 +777,15 @@ export default function CareerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               How It Works
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Our Hiring Process
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               A straightforward process from application to onboarding — with
               clear communication at each stage.
             </p>
@@ -791,13 +797,13 @@ export default function CareerClient() {
                 key={step.number}
                 className="relative rounded-2xl border border-black/10 bg-white p-6 sm:p-7"
               >
-                <span className="text-4xl font-black text-[#800000]/20">
+                <span className="text-4xl font-black text-[#780202]/20">
                   {step.number}
                 </span>
-                <h3 className="mt-3 text-lg font-extrabold text-[#800000]">
+                <h3 className="mt-3 text-lg font-extrabold text-[#292321]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-black/70">
+                <p className="mt-2 text-sm leading-7 text-[#5D554F]">
                   {step.description}
                 </p>
               </li>
@@ -810,15 +816,15 @@ export default function CareerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Career Guide
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Real Estate Jobs in Hyderabad at Aarna Infra Developers
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-black/80">
+            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 Aarna Infra Developers is a Hyderabad-based real estate
                 company working on open plots, villas, apartments and farmland
@@ -838,7 +844,7 @@ export default function CareerClient() {
                 exposure to how real estate projects actually operate.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Roles We Hire For
               </h3>
 
@@ -885,9 +891,15 @@ export default function CareerClient() {
                   <strong>Digital Marketing Intern:</strong> Support social
                   media, content and campaign reporting for our projects.
                 </li>
+                <li>
+                  <strong>HR &amp; Operational Manager:</strong> Oversee
+                  recruitment, onboarding, team coordination, office
+                  administration and day-to-day real estate operations
+                  (minimum 2 years experience required).
+                </li>
               </ul>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Who We&apos;re Looking For
               </h3>
 
@@ -902,7 +914,7 @@ export default function CareerClient() {
                 quickly.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 What to Expect When You Join
               </h3>
 
@@ -917,7 +929,7 @@ export default function CareerClient() {
                 visits and client handoff.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 How to Apply
               </h3>
 
@@ -931,7 +943,7 @@ export default function CareerClient() {
                 résumé directly to{" "}
                 <a
                   href="mailto:info@aarnainfradevelopers.com"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   info@aarnainfradevelopers.com
                 </a>{" "}
@@ -939,29 +951,22 @@ export default function CareerClient() {
                 subject line.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Contact Our HR Team
               </h3>
 
               <p>
-                Have a question about a role or the application process? Call{" "}
-                <a
-                  href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                Have a question about a role or the application process? Visit our{" "}
+                <Link
+                  href="/contact"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
-                  +91 99593 54255
-                </a>{" "}
-                or{" "}
-                <a
-                  href="tel:+917337317289"
-                  className="font-bold text-[#800000] underline underline-offset-4"
-                >
-                  +91 73373 17289
-                </a>
-                , or email{" "}
+                  Contact Us
+                </Link>{" "}
+                page, or email{" "}
                 <a
                   href="mailto:info@aarnainfradevelopers.com"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   info@aarnainfradevelopers.com
                 </a>
@@ -977,15 +982,15 @@ export default function CareerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Career FAQs
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Quick answers to common questions about applying and working at
               Aarna Infra Developers.
             </p>
@@ -998,14 +1003,14 @@ export default function CareerClient() {
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
                 open={i === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#292321] marker:hidden">
                   <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-lg font-bold text-[#285641] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-4 text-sm leading-7 text-black/80">{f.a}</p>
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">{f.a}</p>
               </details>
             ))}
           </div>
@@ -1015,20 +1020,20 @@ export default function CareerClient() {
       {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
                 Ready to Join?
               </p>
 
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
                 Send Us Your Application
               </h2>
 
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
+              <p className="mt-5 max-w-xl leading-7 text-[#5D554F] sm:text-lg">
                 Don&apos;t see the perfect role? Send us your résumé anyway —
                 we&apos;re always interested in meeting strong candidates.
               </p>
@@ -1038,14 +1043,14 @@ export default function CareerClient() {
               <button
                 type="button"
                 onClick={() => openApply("General Application")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
               >
                 Submit Application
               </button>
 
               <a
                 href="mailto:info@aarnainfradevelopers.com?subject=Career%20Application%20%E2%80%94%20Aarna%20Infra"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:border-[#780202] hover:bg-[#780202] hover:text-white"
               >
                 Email Résumé
               </a>
@@ -1076,19 +1081,19 @@ export default function CareerClient() {
               onClick={closePopup}
               disabled={loading}
               aria-label="Close"
-              className="absolute right-4 top-3 text-3xl text-black/50 hover:text-black disabled:opacity-40"
+              className="absolute right-4 top-3 text-3xl text-[#857A70] hover:text-[#292321] disabled:opacity-40"
             >
               &times;
             </button>
 
             <h2
               id="career-modal-title"
-              className="pr-8 text-2xl font-extrabold text-[#800000]"
+              className="pr-8 text-2xl font-extrabold text-[#292321]"
             >
               {popup === "apply" ? "Apply for a Role" : "Talk to Our HR Team"}
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-black/60">
+            <p className="mt-2 text-sm leading-6 text-[#857A70]">
               {popup === "apply"
                 ? "Submit your application and our HR team will review it."
                 : "Share your details and we'll call you back."}
@@ -1208,7 +1213,7 @@ export default function CareerClient() {
                       maxLength={500}
                       className={inputClass}
                     />
-                    <p className="mt-1 text-xs text-black/60">
+                    <p className="mt-1 text-xs text-[#857A70]">
                       Share a viewable link to your résumé (PDF preferred).
                     </p>
                   </div>
@@ -1261,7 +1266,7 @@ export default function CareerClient() {
                 <button
                   type="button"
                   onClick={closePopup}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black"
+                  className="w-full rounded-full bg-[#780202] px-5 py-3 font-bold text-white transition hover:bg-[#780202]"
                 >
                   Close
                 </button>
@@ -1269,7 +1274,7 @@ export default function CareerClient() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-full bg-[#800000] px-5 py-3 font-bold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-full bg-[#780202] px-5 py-3 font-bold text-white transition hover:bg-[#780202] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? "Submitting..." : "Submit Application"}
                 </button>

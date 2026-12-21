@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/channel-partner`;
@@ -161,7 +154,7 @@ const FAQS = [
   },
   {
     q: "Who do I contact for channel partner support?",
-    a: "Call +91 99593 54255 or +91 73373 17289, or email info@aarnainfradevelopers.com. You can also message us on WhatsApp using the floating button on this page.",
+    a: "Visit our Contact Us page, email info@aarnainfradevelopers.com, or message us on WhatsApp using the floating button on this page.",
   },
 ];
 
@@ -191,7 +184,6 @@ export default function ChannelPartnerClient() {
   const emptyPopup: PopupFields = { name: "", email: "", phone: "", message: "" };
   const [fields, setFields] = useState<RegistrationFields>(emptyRegistration);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const [startedAt] = useState(() => Date.now());
   const [honeypot, setHoneypot] = useState("");
@@ -200,8 +192,8 @@ export default function ChannelPartnerClient() {
   const [callbackFields, setCallbackFields] = useState<PopupFields>({ ...emptyPopup });
   const [enquiryFields, setEnquiryFields] = useState<PopupFields>({ ...emptyPopup });
   const [project, setProject] = useState("");
-  const labelClass = "mb-2 block text-sm font-semibold text-black";
-  const inputClass = "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-black outline-none transition placeholder:text-black/40 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/10";
+  const labelClass = "mb-2 block text-sm font-semibold text-[#292321]";
+  const inputClass = "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#292321] outline-none transition placeholder:text-[#292321]/40 focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10";
 
   function updateField<K extends keyof RegistrationFields>(key: K, value: RegistrationFields[K]) {
     setFields((old) => ({ ...old, [key]: value }));
@@ -337,7 +329,7 @@ export default function ChannelPartnerClient() {
 
   return (
     <main
-      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+      className={`overflow-hidden bg-[#F9F6EF] text-[#292321]`}
     >
       {schemas.map((schema, index) => (
         <script
@@ -351,26 +343,26 @@ export default function ChannelPartnerClient() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Partner with Aarna
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#857A70]">
               Real Estate Channel Partner Program
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#292321] sm:text-4xl md:text-5xl lg:text-5xl">
               Channel Partner
-              <span className="mt-2 block text-[#800000]">Registration</span>
+              <span className="mt-2 block text-[#780202]">Registration</span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Join Aarna Infra Developers as a channel partner and explore
               opportunities to promote premium real estate projects in
               Hyderabad — including open plots, villas, apartments and
@@ -380,45 +372,45 @@ export default function ChannelPartnerClient() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#registration"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#780202]"
               >
                 Register Now
               </a>
 
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-[#292321] transition hover:border-[#780202] hover:text-[#780202]"
               >
                 <span aria-hidden="true">☎</span>
-                Call 9959354255
+                Call Our Team
               </a>
             </div>
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
+              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
+              <Link href="/" className="transition hover:text-[#780202]">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#800000]">Channel Partner</span>
+              <span className="text-[#780202]">Channel Partner</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <img
-                src="/img/aarna-infra-developers-channel-partner-program.png"
-                alt="Channel partner program by Aarna Infra Developers, Hyderabad"
+                src="/img/partner-handshake.jpg"
+                alt="Channel partner collaboration with Aarna Infra Developers, Hyderabad"
                 className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
                 fetchPriority="high"
               />
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   Grow With Us
                 </p>
                 <p className="mt-2 text-xl font-bold sm:text-2xl">
@@ -430,11 +422,11 @@ export default function ChannelPartnerClient() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
       </section>
 
       {/* HIGHLIGHTS */}
@@ -443,14 +435,14 @@ export default function ChannelPartnerClient() {
           {HIGHLIGHTS.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
-              <p className="text-xl font-black tracking-tight text-[#800000] sm:text-2xl">
+              <p className="text-xl font-black tracking-tight text-[#780202] sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-black/70 sm:text-sm">
+              <p className="mt-2 text-xs font-medium leading-5 text-[#5D554F] sm:text-sm">
                 {item.label}
               </p>
             </div>
@@ -465,15 +457,15 @@ export default function ChannelPartnerClient() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Register Now
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Channel Partner Registration
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Submit your business details so our team can review your channel
               partnership request and contact you within 24–48 hours.
             </p>
@@ -482,46 +474,46 @@ export default function ChannelPartnerClient() {
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.5fr] lg:gap-12">
             {/* Sidebar */}
             <aside className="h-fit rounded-2xl border border-black/10 bg-white p-7 sm:p-9">
-              <p className="text-sm font-bold uppercase tracking-widest text-[#800000]">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#780202]">
                 Aarna Infra Developers
               </p>
-              <h3 className="mt-4 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+              <h3 className="mt-4 text-2xl font-extrabold text-[#292321] sm:text-3xl">
                 Grow With Us
               </h3>
-              <p className="mt-4 leading-7 text-black/70">
+              <p className="mt-4 leading-7 text-[#5D554F]">
                 Register your business details so our team can review your
                 channel partnership request and contact you.
               </p>
 
               <div className="mt-8 space-y-5 border-t border-black/10 pt-6">
                 <div>
-                  <p className="text-sm text-black/60">Mobile</p>
+                  <p className="text-sm text-[#857A70]">Phone Support</p>
                   <a
-                    className="mt-1 inline-block font-bold text-[#800000] hover:text-black"
+                    className="mt-1 inline-block font-bold text-[#780202] hover:text-[#292321]"
                     href="tel:+919959354255"
                   >
-                    9959354255
+                    Call Advisory Desk
                   </a>
-                  <span className="px-2 text-black/40">/</span>
-                  <a
-                    className="font-bold text-[#800000] hover:text-black"
-                    href="tel:+917337317289"
+                  <span className="px-2 text-[#292321]/40">·</span>
+                  <Link
+                    className="font-bold text-[#780202] hover:text-[#292321]"
+                    href="/contact"
                   >
-                    7337317289
-                  </a>
+                    Contact Page
+                  </Link>
                 </div>
                 <div>
-                  <p className="text-sm text-black/60">Email</p>
+                  <p className="text-sm text-[#857A70]">Email</p>
                   <a
-                    className="mt-1 inline-block break-all font-bold text-[#800000] hover:text-black"
+                    className="mt-1 inline-block break-all font-bold text-[#780202] hover:text-[#292321]"
                     href="mailto:info@aarnainfradevelopers.com"
                   >
                     info@aarnainfradevelopers.com
                   </a>
                 </div>
                 <div>
-                  <p className="text-sm text-black/60">Office</p>
-                  <p className="mt-1 font-semibold text-black">
+                  <p className="text-sm text-[#857A70]">Office</p>
+                  <p className="mt-1 font-semibold text-[#292321]">
                     Premnagar, Khairtabad, Hyderabad, Telangana 500004
                   </p>
                 </div>
@@ -531,10 +523,10 @@ export default function ChannelPartnerClient() {
             {/* Form */}
             <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
               <div className="mb-8">
-                <h3 className="text-2xl font-extrabold text-[#800000] sm:text-3xl">
+                <h3 className="text-2xl font-extrabold text-[#292321] sm:text-3xl">
                   Registration Details
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-black/60">
+                <p className="mt-2 text-sm leading-6 text-[#857A70]">
                   Fields marked with * are required.
                 </p>
               </div>
@@ -674,7 +666,7 @@ export default function ChannelPartnerClient() {
                       }
                       placeholder="XXXX XXXX XXXX"
                     />
-                    <p className="mt-1 text-xs text-black/60">
+                    <p className="mt-1 text-xs text-[#857A70]">
                       Used only for verification purposes.
                     </p>
                   </div>
@@ -741,18 +733,12 @@ export default function ChannelPartnerClient() {
 
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#800000] px-6 py-4 font-bold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#780202] px-6 py-4 font-bold text-white transition hover:bg-[#5f0202] sm:w-auto"
                 >
-                  {submitting
-                    ? "Submitting Registration..."
-                    : "Submit Registration"}
-                  {submitting && (
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                  )}
+                  Submit Registration
                 </button>
 
-                <p className="text-xs leading-5 text-black/60">
+                <p className="text-xs leading-5 text-[#857A70]">
                   Your information is handled securely and used only for
                   legitimate registration and verification purposes.
                 </p>
@@ -766,15 +752,15 @@ export default function ChannelPartnerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Why Partner With Us
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Benefits of the Channel Partner Program
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               A partnership designed to support your business with clear terms,
               strong project options and a responsive team.
             </p>
@@ -784,17 +770,17 @@ export default function ChannelPartnerClient() {
             {BENEFITS.map((item) => (
               <article
                 key={item.title}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-7"
+                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl sm:p-7"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl font-black text-[#780202]">
                   {item.icon}
                 </div>
 
-                <h3 className="mt-5 text-lg font-extrabold text-[#800000]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#292321]">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-black/70">
+                <p className="mt-3 text-sm leading-7 text-[#5D554F]">
                   {item.description}
                 </p>
               </article>
@@ -807,11 +793,11 @@ export default function ChannelPartnerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Who Can Apply
             </p>
 
-            <h2 className="mt-4 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+            <h2 className="mt-4 text-2xl font-extrabold text-[#292321] sm:text-3xl">
               Channel Partner Eligibility
             </h2>
 
@@ -819,9 +805,9 @@ export default function ChannelPartnerClient() {
               {ELIGIBILITY.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm leading-7 text-black/80 sm:text-base"
+                  className="flex items-start gap-3 text-sm leading-7 text-[#5D554F] sm:text-base"
                 >
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-[10px] font-black text-[#800000]">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-[10px] font-black text-[#780202]">
                     ✓
                   </span>
                   {item}
@@ -831,25 +817,25 @@ export default function ChannelPartnerClient() {
           </div>
 
           <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               How It Works
             </p>
 
-            <h2 className="mt-4 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+            <h2 className="mt-4 text-2xl font-extrabold text-[#292321] sm:text-3xl">
               Four Steps to Onboarding
             </h2>
 
             <ol className="mt-6 space-y-5">
               {STEPS.map((step) => (
                 <li key={step.number} className="flex gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#800000] text-sm font-black text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CBD8CE] bg-[#EFF3EF] text-sm font-bold text-[#285641]">
                     {step.number}
                   </span>
                   <div>
-                    <h3 className="text-base font-extrabold text-[#800000]">
+                    <h3 className="text-base font-extrabold text-[#292321]">
                       {step.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-6 text-black/70">
+                    <p className="mt-1 text-sm leading-6 text-[#5D554F]">
                       {step.description}
                     </p>
                   </div>
@@ -864,15 +850,15 @@ export default function ChannelPartnerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Channel Partner Guide
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Become a Real Estate Channel Partner in Hyderabad
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-black/80">
+            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 A real estate channel partner is an individual or business that
                 promotes a developer&apos;s projects and refers interested
@@ -896,7 +882,7 @@ export default function ChannelPartnerClient() {
                 documentation coordination.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Why Partner With Aarna Infra Developers
               </h3>
 
@@ -936,7 +922,7 @@ export default function ChannelPartnerClient() {
                 </li>
               </ul>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Who Should Register as a Channel Partner?
               </h3>
 
@@ -950,7 +936,7 @@ export default function ChannelPartnerClient() {
                 registered business address helps us coordinate efficiently.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Documents and Details Required
               </h3>
 
@@ -964,7 +950,7 @@ export default function ChannelPartnerClient() {
                 onboarding.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 How the Onboarding Process Works
               </h3>
 
@@ -979,7 +965,7 @@ export default function ChannelPartnerClient() {
                 occur.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Projects Available for Channel Partners
               </h3>
 
@@ -994,29 +980,22 @@ export default function ChannelPartnerClient() {
                 before any booking decision.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Contact Aarna Infra Developers
               </h3>
 
               <p>
-                Have questions about the channel partner program? Call{" "}
-                <a
-                  href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                Have questions about the channel partner program? Visit our{" "}
+                <Link
+                  href="/contact"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
-                  +91 99593 54255
-                </a>{" "}
-                or{" "}
-                <a
-                  href="tel:+917337317289"
-                  className="font-bold text-[#800000] underline underline-offset-4"
-                >
-                  +91 73373 17289
-                </a>
-                , or email{" "}
+                  Contact Us
+                </Link>{" "}
+                page, or email{" "}
                 <a
                   href="mailto:info@aarnainfradevelopers.com"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   info@aarnainfradevelopers.com
                 </a>
@@ -1032,15 +1011,15 @@ export default function ChannelPartnerClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Channel Partner FAQs
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Quick answers to common questions about registering and working
               with us as a channel partner.
             </p>
@@ -1053,14 +1032,14 @@ export default function ChannelPartnerClient() {
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
                 open={i === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#292321] marker:hidden">
                   <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-lg font-bold text-[#285641] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-4 text-sm leading-7 text-black/80">{f.a}</p>
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">{f.a}</p>
               </details>
             ))}
           </div>
@@ -1070,20 +1049,20 @@ export default function ChannelPartnerClient() {
       {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
                 Have a Question?
               </p>
 
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
                 Request a Call Back
               </h2>
 
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
+              <p className="mt-5 max-w-xl leading-7 text-[#5D554F] sm:text-lg">
                 Contact our team for assistance with your channel partner
                 registration, partner terms or project availability.
               </p>
@@ -1096,7 +1075,7 @@ export default function ChannelPartnerClient() {
                   setDialogMessage(null);
                   setDialog("callback");
                 }}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
               >
                 Request a Call Back
               </button>
@@ -1105,7 +1084,7 @@ export default function ChannelPartnerClient() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:border-[#780202] hover:bg-[#780202] hover:text-white"
               >
                 Chat on WhatsApp
               </a>
@@ -1131,9 +1110,38 @@ export default function ChannelPartnerClient() {
             aria-labelledby="popup-title"
             className="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
           >
-           
+            <div className="mb-5 flex items-start justify-between gap-4 border-b border-black/10 pb-4">
+              <div>
+                <h2
+                  id="popup-title"
+                  className="text-xl font-extrabold text-[#292321]"
+                >
+                  {dialog === "callback"
+                    ? "Request a Call Back"
+                    : "Project Enquiry"}
+                </h2>
+                <p className="mt-1 text-xs text-[#857A70]">
+                  Send your request directly to our team via WhatsApp.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDialog(null)}
+                aria-label="Close dialog"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 text-lg font-bold text-[#292321] transition hover:bg-black/5"
+              >
+                ×
+              </button>
+            </div>
 
-           
+            {dialogMessage && (
+              <p
+                role="alert"
+                className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700"
+              >
+                {dialogMessage}
+              </p>
+            )}
 
             <form
   onSubmit={(e) => {
@@ -1145,9 +1153,11 @@ export default function ChannelPartnerClient() {
     const phone = fields.phone.replace(/\D/g, "");
 
     if (phone.length !== 10) {
-      alert("Please enter a valid 10-digit mobile number.");
+      setDialogMessage("Please enter a valid 10-digit mobile number.");
       return;
     }
+
+    setDialogMessage(null);
 
     const message = [
       dialog === "callback"
@@ -1280,7 +1290,7 @@ export default function ChannelPartnerClient() {
 
   <button
     type="submit"
-    className="w-full rounded-full bg-[#800000] px-6 py-3.5 font-bold text-white transition hover:bg-black"
+    className="w-full rounded-full bg-[#780202] px-6 py-3.5 font-bold text-white transition hover:bg-[#780202]"
   >
     Send Request via WhatsApp
   </button>

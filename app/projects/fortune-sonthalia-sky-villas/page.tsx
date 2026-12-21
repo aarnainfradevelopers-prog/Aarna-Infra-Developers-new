@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/projects/SkyVillas`;
+const pageUrl = `${siteUrl}/projects/fortune-sonthalia-sky-villas`;
 
 export const metadata: Metadata = {
   title: "Fortune Sonthalia Sky Villas | Ultra-Luxury 4 BHK in Kokapet",
@@ -20,10 +20,18 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: `${siteUrl}/img/projects/skyvillas-brochure.png`,
-        alt: "Fortune Sonthalia Sky Villas brochure and location map",
+        url: `${siteUrl}/img/skyvillasflat1.jpg`,
+        alt: "Fortune Sonthalia Sky Villas project",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Fortune Sonthalia Sky Villas | Ultra-Luxury Living",
+    description:
+      "Discover 4 BHK Sky Villas near Financial District, Kokapet.",
+    images: ["/img/skyvillasflat1.jpg"],
+    site: "@Aarnainfradev",
   },
   robots: { index: true, follow: true },
 };
@@ -131,7 +139,7 @@ const faqs = [
   {
     question: "How can I enquire or schedule a site visit?",
     answer:
-      "Contact Aarna Infra Developers by phone or WhatsApp to confirm availability, pricing, and arrange a site visit.",
+      "Contact Aarna Infra Developers by phone or WhatsApp to confirm availability and arrange a site visit.",
   },
 ];
 
@@ -142,55 +150,55 @@ export default function SkyVillasPage() {
   );
 
   return (
-    <main className="overflow-hidden bg-[#F7F6F2] text-black">
+    <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
       {/* HERO */}
       <section className="relative isolate overflow-hidden px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div
           aria-hidden="true"
-          className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96"
+          className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96"
         />
         <div
           aria-hidden="true"
-          className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-yellow-200/40 blur-3xl"
+          className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl"
         />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </span>
 
-            <p className="mb-3 mt-7 text-sm font-semibold uppercase tracking-[0.15em] text-black/60">
+            <p className="mb-3 mt-7 text-sm font-semibold uppercase tracking-[0.15em] text-[#857A70]">
               Ultra-Luxury 4 BHK Sky Villas · Kokapet
             </p>
 
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-5xl">
               Fortune Sonthalia
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 Sky Villas
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Experience ultra-luxury living at Fortune Sonthalia Sky Villas in
               Kokapet, Hyderabad. Spread across 5.2 acres with only 232 flats,
               these 4 BHK triplex villas (6,333–7,333 sq.ft.) offer 2 apartments
               per floor, 60 ft block distance, and a 45,000 sq.ft. clubhouse
-              with a terrace pool. Enquire for pricing and availability.
+              with a terrace pool. Enquire for availability.
             </p>
 
-            <div className="mt-7 rounded-2xl border border-[#800000]/10 bg-white p-5 shadow-sm">
-              <p className="text-sm font-semibold text-black/60">
+            <div className="mt-7 rounded-2xl border border-[#780202]/10 bg-white p-5 shadow-sm">
+              <p className="text-sm font-semibold text-[#857A70]">
                 Unit sizes
               </p>
-              <p className="mt-1 text-3xl font-extrabold text-[#800000]">
+              <p className="mt-1 text-3xl font-extrabold text-[#780202]">
                 6,333 – 7,333
-                <span className="ml-2 text-base font-semibold text-black/70">
+                <span className="ml-2 text-base font-semibold text-[#5D554F]">
                   sq.ft.
                 </span>
               </p>
-              <p className="mt-1 text-sm text-black/60">
+              <p className="mt-1 text-sm text-[#857A70]">
                 4 BHK Sky Villas · Triplex on one floor
               </p>
             </div>
@@ -200,43 +208,43 @@ export default function SkyVillasPage() {
                 href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#780202]"
               >
                 Enquire on WhatsApp ↗
               </a>
 
               <a
                 href={`tel:+${phoneNumber}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
             </div>
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-black/50"
+              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
-              <Link href="/" className="hover:text-[#800000]">
+              <Link href="/" className="hover:text-[#780202]">
                 Home
               </Link>
               <span>/</span>
-              <Link href="/projects" className="hover:text-[#800000]">
+              <Link href="/projects" className="hover:text-[#780202]">
                 Projects
               </Link>
               <span>/</span>
-              <span className="text-[#800000]">Sky Villas</span>
+              <span className="text-[#780202]">Sky Villas</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-yellow-400 sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white p-2 shadow-2xl">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl">
                 <Image
                   src="/img/skyvillasflat1.jpg"
-                  alt="Fortune Sonthalia Sky Villas project brochure showing highlights and location"
+                  alt="Fortune Sonthalia Sky Villas project"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -245,12 +253,12 @@ export default function SkyVillasPage() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-yellow-300 sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
       </section>
 
-      <div className="h-1 bg-gradient-to-r from-[#800000] via-yellow-300 to-[#800000]" />
+      <div className="h-1 bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
 
       {/* PROJECT STATS */}
       <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
@@ -263,16 +271,16 @@ export default function SkyVillasPage() {
           ].map(([value, label], index) => (
             <div
               key={label}
-              className={`px-3 py-6 text-center transition hover:bg-yellow-50 sm:px-6 sm:py-8 ${
+              className={`px-3 py-6 text-center transition hover:bg-[#F9F6EF] sm:px-6 sm:py-8 ${
                 index % 2 === 1 ? "border-l border-black/10" : ""
               } ${index > 1 ? "border-t border-black/10 md:border-t-0" : ""} ${
                 index === 2 ? "md:border-l" : ""
               }`}
             >
-              <p className="break-words text-lg font-black text-[#800000] sm:text-2xl">
+              <p className="break-words text-lg font-black text-[#780202] sm:text-2xl">
                 {value}
               </p>
-              <p className="mt-2 text-xs leading-5 text-black/65 sm:text-sm">
+              <p className="mt-2 text-xs leading-5 text-[#857A70] sm:text-sm">
                 {label}
               </p>
             </div>
@@ -283,14 +291,14 @@ export default function SkyVillasPage() {
       {/* OVERVIEW AND DETAILS */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-24">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
           </p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
             Fortune Sonthalia Sky Villas at a Glance
           </h2>
 
-          <div className="mt-6 space-y-4 text-sm leading-8 text-black/70 sm:text-base">
+          <div className="mt-6 space-y-4 text-sm leading-8 text-[#5D554F] sm:text-base">
             <p>
               Fortune Sonthalia Sky Villas is an ultra-luxury residential
               development in Kokapet, Hyderabad, brought to you by Sri
@@ -327,7 +335,7 @@ export default function SkyVillasPage() {
                   : ""
               }`}
             >
-              <strong className="text-sm text-black/60">{label}</strong>
+              <strong className="text-sm text-[#857A70]">{label}</strong>
               <span className="break-words text-sm font-semibold sm:text-base">
                 {value}
               </span>
@@ -344,7 +352,7 @@ export default function SkyVillasPage() {
   className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
 >
   <div className="mx-auto max-w-7xl">
-    <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+    <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
       Explore Sky Villas
     </p>
 
@@ -352,7 +360,7 @@ export default function SkyVillasPage() {
       Fortune Sonthalia Sky Villas Gallery
     </h2>
 
-    <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65 sm:text-base">
+    <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
       Explore the Fortune Sonthalia Sky Villas project layout,
       entrance, architectural design, interiors, and location
       in Kokapet, Hyderabad.
@@ -392,10 +400,10 @@ export default function SkyVillasPage() {
       ].map((image) => (
         <article
           key={image.src}
-          className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#F7F6F2] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+          className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#F9F6EF] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
         >
           {/* Responsive image container */}
-          <div className="flex h-[280px] w-full items-center justify-center overflow-hidden bg-[#F7F6F2] p-3 sm:h-[320px] lg:h-[350px]">
+          <div className="flex h-[280px] w-full items-center justify-center overflow-hidden bg-[#F9F6EF] p-3 sm:h-[320px] lg:h-[350px]">
             <Image
               src={image.src}
               alt={image.alt}
@@ -408,11 +416,11 @@ export default function SkyVillasPage() {
 
           {/* Image information */}
           <div className="flex flex-1 flex-col p-4 sm:p-5">
-            <h3 className="text-base font-bold text-[#800000] sm:text-lg">
+            <h3 className="text-base font-bold text-[#292321] sm:text-lg">
               {image.title}
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-black/65">
+            <p className="mt-2 text-sm leading-6 text-[#857A70]">
               Fortune Sonthalia Sky Villas, Kokapet, Hyderabad.
             </p>
           </div>
@@ -426,13 +434,13 @@ export default function SkyVillasPage() {
       {/* PROJECT HIGHLIGHTS */}
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Development Features
           </p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
             Project Highlights & Amenities
           </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-black/65 sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
             Features listed in the Fortune Sonthalia Sky Villas brochure.
             Confirm availability and delivery status with the project team.
           </p>
@@ -441,11 +449,11 @@ export default function SkyVillasPage() {
             {highlights.map((highlight) => (
               <div
                 key={highlight}
-                className="flex items-start gap-3 rounded-xl border border-black/10 bg-[#F7F6F2] p-4 transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
+                className="flex items-start gap-3 rounded-xl border border-black/10 bg-[#F9F6EF] p-4 transition hover:-translate-y-0.5 hover:border-[#780202]/30 hover:shadow-md"
               >
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-yellow-100 font-bold text-[#800000]"
+                  className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] font-bold text-[#285641]"
                 >
                   ✓
                 </span>
@@ -460,13 +468,13 @@ export default function SkyVillasPage() {
 
       {/* LOCATION HIGHLIGHTS */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Location & Connectivity
         </p>
         <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
           Kokapet, Hyderabad
         </h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-black/65 sm:text-base">
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
           The supplied brochure highlights the following infrastructure
           and developments. Proximity, travel times, proposed facilities
           and completion status should be independently verified.
@@ -478,15 +486,15 @@ export default function SkyVillasPage() {
               key={item.title}
               className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <h3 className="font-bold text-[#800000]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-black/65">
+              <h3 className="font-bold text-[#292321]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#857A70]">
                 {item.description}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 rounded-xl border border-yellow-300 bg-yellow-50 p-5 text-sm leading-7 text-black/70">
+        <div className="mt-6 rounded-xl border border-[#B59054]/50 bg-[#F9F6EF] p-5 text-sm leading-7 text-[#5D554F]">
           <strong>Location note:</strong> Infrastructure names and proposed
           developments above are reproduced from the supplied brochure.
           They are not a guarantee of completion, distance or travel time.
@@ -499,7 +507,7 @@ export default function SkyVillasPage() {
           <h2 className="text-center text-3xl font-extrabold sm:text-4xl">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-center text-sm text-black/60 sm:text-base">
+          <p className="mt-4 text-center text-sm text-[#857A70] sm:text-base">
             Common questions about Fortune Sonthalia Sky Villas.
           </p>
 
@@ -510,13 +518,13 @@ export default function SkyVillasPage() {
                 open={index === 0}
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#780202]">
                   <span>{faq.question}</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-yellow-300 text-xl transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-sm leading-7 text-black/70">
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">
                   {faq.answer}
                 </p>
               </details>
@@ -527,7 +535,7 @@ export default function SkyVillasPage() {
 
       {/* CONTACT CTA */}
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#800000] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96"
@@ -535,7 +543,7 @@ export default function SkyVillasPage() {
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-300">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4B57E]">
                 Aarna Infra Developers
               </p>
               <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
@@ -543,22 +551,22 @@ export default function SkyVillasPage() {
               </h2>
               <p className="mt-4 leading-7 text-white/80">
                 Contact our team to enquire about current availability,
-                pricing, documentation and site visits.
+                documentation and site visits.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={`tel:+${phoneNumber}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-yellow-300"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#D4B57E]"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
               <a
                 href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#780202]"
               >
                 WhatsApp Enquiry
               </a>
@@ -566,26 +574,6 @@ export default function SkyVillasPage() {
           </div>
         </div>
       </section>
-
-      {/* FLOATING CONTACT BUTTONS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-sm font-extrabold text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href={`tel:+${phoneNumber}`}
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
     </main>
   );
 }

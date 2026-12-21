@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/apartments`;
@@ -173,7 +166,7 @@ name: "fortune-sonthalia-sky-villas",
     alt: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad",
     location: " Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
     sold: false,
-    href: "projects/fortune-sonthalia-sky-villas",
+    href: "/projects/fortune-sonthalia-sky-villas",
 
   }
 ];
@@ -220,11 +213,7 @@ const faqs = [
   },
   {
     q: "Which areas in Hyderabad are best for apartment buyers?",
-    a: "Popular apartment corridors include the Financial District, Kokapet, Attapur, Budvel, Rajendra Nagar, Gachibowli, Narsingi and Kondapur. The right area depends on your workplace, budget, connectivity needs and lifestyle preferences.",
-  },
-  {
-    q: "What is the price range for apartments in Hyderabad?",
-    a: "Apartment prices vary widely by location, project quality, configuration and amenities. Premium areas like Kokapet and the Financial District typically have higher per-square-foot rates than emerging corridors. Always confirm current pricing directly with the project or developer.",
+    a: "Popular apartment corridors include the Financial District, Kokapet, Attapur, Budvel, Rajendra Nagar, Gachibowli, Narsingi and Kondapur. The right area depends on your workplace, requirements, connectivity needs and lifestyle preferences.",
   },
   {
     q: "Should I choose a 2 BHK or 3 BHK apartment?",
@@ -244,7 +233,7 @@ const faqs = [
   },
   {
     q: "How do I schedule a site visit for an apartment project?",
-    a: "Contact Aarna Infra Developers at +91 99593 54255 or message us on WhatsApp. Share your preferred project and dates, and our team can help coordinate a site visit.",
+    a: "Contact Aarna Infra Developers via our Contact page or message us on WhatsApp. Share your preferred project and dates, and our team can help coordinate a site visit.",
   },
 ];
 
@@ -370,7 +359,7 @@ export default function ApartmentsPage() {
 
   return (
     <main
-      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+      className={`overflow-hidden bg-[#F9F6EF] text-[#292321]`}
     >
       {schemas.map((schema, index) => (
         <script
@@ -384,26 +373,26 @@ export default function ApartmentsPage() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#857A70]">
               Premium Flats &amp; Gated Communities
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#292321] sm:text-4xl md:text-5xl lg:text-5xl">
               Apartments in
-              <span className="mt-2 block text-[#800000]">Hyderabad</span>
+              <span className="mt-2 block text-[#780202]">Hyderabad</span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Discover premium apartments in Hyderabad with Aarna Infra
               Developers. Explore luxury gated communities, affordable
               housing and investment properties in prime locations like the
@@ -414,38 +403,38 @@ export default function ApartmentsPage() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#apartment-projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#780202]"
               >
                 Explore Apartments <ArrowIcon />
               </a>
 
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-[#292321] transition hover:border-[#780202] hover:text-[#780202]"
               >
                 <span aria-hidden="true">☎</span>
-                Call 9959354255
+                Call Our Team
               </a>
             </div>
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
+              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
+              <Link href="/" className="transition hover:text-[#780202]">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">
+              <Link href="/projects" className="transition hover:text-[#780202]">
                 Projects
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#800000]">Apartments</span>
+              <span className="text-[#780202]">Apartments</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <img
@@ -456,18 +445,18 @@ export default function ApartmentsPage() {
               />
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   Featured Project
                 </p>
                
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
       </section>
 
       {/* HIGHLIGHTS */}
@@ -476,14 +465,14 @@ export default function ApartmentsPage() {
           {highlights.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
-              <p className="text-xl font-black tracking-tight text-[#800000] sm:text-2xl">
+              <p className="text-xl font-black tracking-tight text-[#780202] sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-black/70 sm:text-sm">
+              <p className="mt-2 text-xs font-medium leading-5 text-[#5D554F] sm:text-sm">
                 {item.label}
               </p>
             </div>
@@ -494,15 +483,15 @@ export default function ApartmentsPage() {
       {/* INTRO */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-28">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
             Find Your Next Home
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
             Explore Apartments in Hyderabad
           </h2>
 
-          <div className="mt-6 space-y-5 text-base leading-8 text-black/80">
+          <div className="mt-6 space-y-5 text-base leading-8 text-[#5D554F]">
             <p>
               Explore apartment options in Hyderabad, from premium gated
               communities to residential properties in established and
@@ -520,14 +509,14 @@ export default function ApartmentsPage() {
           </div>
 
           <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-7 sm:flex-row sm:items-center">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl font-black text-[#780202]">
               ⌂
             </div>
             <div>
-              <h3 className="font-bold text-[#800000]">
+              <h3 className="font-bold text-[#292321]">
                 2 BHK, 3 BHK &amp; Gated Communities
               </h3>
-              <p className="mt-1 text-sm leading-6 text-black/70">
+              <p className="mt-1 text-sm leading-6 text-[#5D554F]">
                 Residential property options across prime Hyderabad
                 corridors.
               </p>
@@ -553,15 +542,15 @@ export default function ApartmentsPage() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Our Property Portfolio
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Featured Apartment Projects
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Browse the apartment projects featured in our portfolio across
               Hyderabad&apos;s prime residential corridors.
             </p>
@@ -590,13 +579,13 @@ export default function ApartmentsPage() {
                     </span>
 
                     {project.sold && (
-                      <span className="absolute right-4 top-4 rounded-full bg-[#800000] px-4 py-2 text-xs font-extrabold tracking-widest text-white shadow-lg">
+                      <span className="absolute right-4 top-4 rounded-full bg-[#780202] px-4 py-2 text-xs font-extrabold tracking-widest text-white shadow-lg">
                         SOLD
                       </span>
                     )}
 
                     <div className="absolute bottom-5 left-5 right-5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#C9DCC4]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#B59054]">
                         {project.location}
                       </p>
                       <h3  className="!text-white text-xl font-extrabold sm:text-2xl">
@@ -608,13 +597,13 @@ export default function ApartmentsPage() {
                   <div className="flex items-center justify-between gap-3 border-t border-black/10 p-5 sm:p-6">
                     <span
                       className={`text-sm font-bold ${
-                        project.sold ? "text-black/50" : "text-[#800000]"
+                        project.sold ? "text-[#857A70]" : "text-[#780202]"
                       }`}
                     >
                       {project.status}
                     </span>
                     {!project.sold && (
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C9DCC4] text-[#800000] transition group-hover:bg-[#800000] group-hover:text-white">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-[#285641] transition group-hover:bg-maroon group-hover:text-white">
                         <ArrowIcon />
                       </span>
                     )}
@@ -625,7 +614,7 @@ export default function ApartmentsPage() {
               return (
                 <article
                   key={project.name}
-                  className="group overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#800000]/30 hover:shadow-xl"
+                  className="group overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl"
                 >
                   {project.sold ? (
                     <div
@@ -654,15 +643,15 @@ export default function ApartmentsPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Explore Hyderabad
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Apartment Locations to Explore
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Aarna Infra Developers features apartment projects in locations
               including the Financial District, Kokapet, Attapur, Budvel and
               Rajendra Nagar.
@@ -673,17 +662,17 @@ export default function ApartmentsPage() {
             {locations.map((loc) => (
               <article
                 key={loc.name}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl"
+                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl font-black text-[#780202]">
                   ⌖
                 </div>
 
-                <h3 className="mt-4 text-xl font-extrabold text-[#800000]">
+                <h3 className="mt-4 text-xl font-extrabold text-[#292321]">
                   {loc.name}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-black/70">
+                <p className="mt-3 text-sm leading-7 text-[#5D554F]">
                   {loc.description}
                 </p>
               </article>
@@ -696,15 +685,15 @@ export default function ApartmentsPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Hyderabad Residential Property Guide
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-4xl">
               Find Apartments and Flats in Hyderabad
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-black/80">
+            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 Looking for apartments in Hyderabad? Aarna Infra Developers
                 showcases residential apartment projects to help homebuyers
@@ -714,7 +703,7 @@ export default function ApartmentsPage() {
                 plan, amenities and the project&apos;s current availability.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Premium Flats and Gated Community Apartments
               </h3>
 
@@ -735,7 +724,7 @@ export default function ApartmentsPage() {
                 choice depends on your priorities, budget and lifestyle.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Apartments in Kokapet and the Financial District
               </h3>
 
@@ -755,7 +744,7 @@ export default function ApartmentsPage() {
                 and high-end apartment projects.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Flats in Attapur, Budvel and Rajendra Nagar
               </h3>
 
@@ -773,7 +762,7 @@ export default function ApartmentsPage() {
                 more established residential neighbourhoods.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Choosing a 2 BHK or 3 BHK Apartment
               </h3>
 
@@ -792,7 +781,7 @@ export default function ApartmentsPage() {
                 affects the usable space you actually get.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Check Project Details Before Buying
               </h3>
 
@@ -812,7 +801,7 @@ export default function ApartmentsPage() {
                 clauses in the agreement.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Ready-to-Move vs. Under-Construction Apartments
               </h3>
 
@@ -829,7 +818,7 @@ export default function ApartmentsPage() {
                 Explore our{" "}
                 <Link
                   href="/projects"
-                  className="font-bold text-[#800000] underline underline-offset-4 hover:text-black"
+                  className="font-bold text-[#780202] underline underline-offset-4 hover:text-[#292321]"
                 >
                   featured property projects
                 </Link>{" "}
@@ -837,7 +826,7 @@ export default function ApartmentsPage() {
                 Developers.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Enquire About Apartments in Hyderabad
               </h3>
 
@@ -847,16 +836,16 @@ export default function ApartmentsPage() {
                 Call{" "}
                 <a
                   href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
-                  +91 99593 54255
+                  Call Our Team
                 </a>{" "}
                 or{" "}
                 <a
                   href="https://wa.me/919959354255"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   message our team on WhatsApp
                 </a>
@@ -871,16 +860,16 @@ export default function ApartmentsPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Apartment Buying FAQs
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Quick answers to common questions about apartments, pricing and
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
+              Quick answers to common questions about apartments, approvals and
               buying in Hyderabad.
             </p>
           </div>
@@ -892,14 +881,14 @@ export default function ApartmentsPage() {
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
                 open={i === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#292321] marker:hidden">
                   <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-lg font-bold text-[#285641] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-4 text-sm leading-7 text-black/80">{f.a}</p>
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">{f.a}</p>
               </details>
             ))}
           </div>
@@ -909,20 +898,20 @@ export default function ApartmentsPage() {
       {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
                 Aarna Infra Developers
               </p>
 
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
                 Looking for an Apartment in Hyderabad?
               </h2>
 
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
+              <p className="mt-5 max-w-xl leading-7 text-[#5D554F] sm:text-lg">
                 Contact our team to discuss apartment options, request
                 project information or arrange a site visit.
               </p>
@@ -931,16 +920,16 @@ export default function ApartmentsPage() {
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C9DCC4]  px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#780202] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
               >
-                ☎ Call 9959354255
+                ☎ Call Our Team
               </a>
 
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:border-[#780202] hover:bg-[#780202] hover:text-white"
               >
                 Chat on WhatsApp
               </a>

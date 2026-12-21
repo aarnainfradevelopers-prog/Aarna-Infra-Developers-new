@@ -91,7 +91,7 @@ const faqs = [
   },
   {
     q: "How can I arrange a site visit?",
-    a: "Call +91 99593 54255 or contact the team through WhatsApp to coordinate a site visit.",
+    a: "Contact our team via our Contact page or contact the team through WhatsApp to coordinate a site visit.",
   },
 ];
 
@@ -131,6 +131,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Oxy Flora Farm Lands | Aarna Infra Developers",
+    description:
+      "Explore managed farm lands at Nednur near Pharma City, Kandukur.",
+    images: ["/assets/img/projects/farmlands/Oxy-Flora-1.jpg"],
+    site: "@Aarnainfradev",
+  },
   robots: {
     index: true,
     follow: true,
@@ -141,32 +149,32 @@ export default function OxyFloraPage() {
   return (
     <main
       id="top"
-      className="overflow-hidden bg-[#F7F6F2] text-black"
+      className="overflow-hidden bg-[#F9F6EF] text-[#292321]"
     >
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24 lg:pt-24">
           <div>
-            <span className="inline-flex rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <span className="inline-flex rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202]">
               Aarna Infra Developers
             </span>
 
-            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-[#780202] sm:text-4xl lg:text-5xl">
               Oxy Flora
-              <span className="mt-2 block text-black">
+              <span className="mt-2 block text-[#292321]">
                 Managed Farm Lands
               </span>
             </h1>
 
-            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-black/70 sm:text-base">
+            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-[#5D554F] sm:text-base">
               <span aria-hidden="true">📍</span>
               Nednur, Srisailam Highway, near Pharma City
             </p>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-black/70 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Discover a nature-focused farm land community with planned
               plantation, drip irrigation, open spaces, and farmhouse
               possibilities near Kandukur.
@@ -175,7 +183,7 @@ export default function OxyFloraPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
               >
                 Call for Details
               </a>
@@ -184,7 +192,7 @@ export default function OxyFloraPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
                 WhatsApp Us
               </a>
@@ -201,10 +209,10 @@ export default function OxyFloraPage() {
                   key={item.label}
                   className="rounded-2xl border border-black/10 bg-white p-4"
                 >
-                  <p className="text-xl font-black text-[#800000] sm:text-2xl">
+                  <p className="text-xl font-black text-[#780202] sm:text-2xl">
                     {item.value}
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-black/60">
+                  <p className="mt-1 text-xs leading-5 text-[#857A70]">
                     {item.label}
                   </p>
                 </div>
@@ -213,7 +221,7 @@ export default function OxyFloraPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-3 rounded-[2rem] bg-[#C9DCC4]/40 blur-xl" />
+            <div className="absolute -inset-3 rounded-[2rem] bg-[#F4ECDD] blur-xl" />
 
             <div className="relative overflow-hidden rounded-[1.5rem] border border-black/10 bg-white p-2 shadow-xl">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[1.2rem]">
@@ -229,15 +237,15 @@ export default function OxyFloraPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
                 <div>
-                  <p className="text-lg font-extrabold text-[#800000]">
+                  <p className="text-lg font-extrabold text-[#780202]">
                     Oxy Flora
                   </p>
-                  <p className="mt-1 text-sm text-black/60">
+                  <p className="mt-1 text-sm text-[#857A70]">
                     Nednur, Kandukur
                   </p>
                 </div>
 
-                <span className="rounded-full bg-[#C9DCC4]/50 px-4 py-2 text-xs font-bold text-[#800000]">
+                <span className="rounded-full border border-[#B59054]/40 bg-[#F4ECDD]/50 px-4 py-2 text-xs font-bold text-[#780202]">
                   Farm Lands
                 </span>
               </div>
@@ -250,15 +258,15 @@ export default function OxyFloraPage() {
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Project Overview
             </p>
 
-            <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
               Oxy Flora Project Details
             </h2>
 
-            <p className="mt-4 leading-7 text-black/70">
+            <p className="mt-4 leading-7 text-[#5D554F]">
               Explore the project information, plot sizes, land features,
               plantation, and utilities listed for Oxy Flora.
             </p>
@@ -268,12 +276,12 @@ export default function OxyFloraPage() {
             {summary.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-lg sm:p-6"
+                className="rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-lg sm:p-6"
               >
-                <p className="text-sm font-semibold text-black/50">
+                <p className="text-sm font-semibold text-[#857A70]">
                   {item.label}
                 </p>
-                <p className="mt-2 text-lg font-extrabold leading-7 text-[#800000]">
+                <p className="mt-2 text-lg font-extrabold leading-7 text-[#780202]">
                   {item.value}
                 </p>
               </div>
@@ -296,31 +304,31 @@ export default function OxyFloraPage() {
           </div>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               About the Project
             </p>
 
-            <h2 className="mt-3 text-3xl font-black leading-tight text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black leading-tight text-[#292321] sm:text-4xl">
               A Green Space for Your Farmhouse Plans
             </h2>
 
-            <p className="mt-5 leading-8 text-black/70">
+            <p className="mt-5 leading-8 text-[#5D554F]">
               Oxy Flora is described as a managed farm land project at
               Nednur on Srisailam Highway, near Pharma City, Kandukur.
               Phase 1 is listed as 8.22 acres, with a proposed total
               development area of 30 acres.
             </p>
 
-            <p className="mt-4 leading-8 text-black/70">
+            <p className="mt-4 leading-8 text-[#5D554F]">
               The project information lists plots measuring 2–5 Guntas,
               red sandy soil, drip irrigation, electricity provision,
               and plantation of 20 fruit shrubs and five green trees
               per plot.
             </p>
 
-            <p className="mt-4 leading-8 text-black/70">
+            <p className="mt-4 leading-8 text-[#5D554F]">
               Additional features listed include security, CCTV,
-              natural parks, a children's play area, and engineering
+              natural parks, a children&apos;s play area, and engineering
               support for farmhouse construction. Please confirm the
               final inclusions, applicable permissions, and charges
               directly with the developer.
@@ -330,7 +338,7 @@ export default function OxyFloraPage() {
               href="https://wa.me/919959354255"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex rounded-full bg-[#800000] px-7 py-3 font-bold text-white transition hover:bg-black"
+              className="mt-7 inline-flex rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:bg-[#780202]"
             >
               Enquire About Oxy Flora
             </a>
@@ -342,15 +350,15 @@ export default function OxyFloraPage() {
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Project Gallery
             </p>
 
-            <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
               Explore Oxy Flora
             </h2>
 
-            <p className="mt-4 leading-7 text-black/70">
+            <p className="mt-4 leading-7 text-[#5D554F]">
               View the project images and farm land layout.
             </p>
           </div>
@@ -390,15 +398,15 @@ export default function OxyFloraPage() {
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Project Features
             </p>
 
-            <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
               Amenities at Oxy Flora
             </h2>
 
-            <p className="mt-4 leading-7 text-black/70">
+            <p className="mt-4 leading-7 text-[#5D554F]">
               Features listed in the project information.
             </p>
           </div>
@@ -407,13 +415,13 @@ export default function OxyFloraPage() {
             {amenities.map((amenity) => (
               <div
                 key={amenity.label}
-                className="flex items-center gap-4 rounded-2xl border border-black/10 bg-[#F7F6F2] p-5 transition hover:border-[#800000]/30 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl border border-black/10 bg-[#F9F6EF] p-5 transition hover:border-[#780202]/30 hover:shadow-md"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9DCC4]/40 text-2xl">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F4ECDD] text-2xl">
                   {amenity.icon}
                 </span>
 
-                <h3 className="font-bold text-[#800000]">
+                <h3 className="font-bold text-[#292321]">
                   {amenity.label}
                 </h3>
               </div>
@@ -426,15 +434,15 @@ export default function OxyFloraPage() {
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Connectivity
             </p>
 
-            <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
               Location Advantages
             </h2>
 
-            <p className="mt-5 leading-8 text-black/70">
+            <p className="mt-5 leading-8 text-[#5D554F]">
               Oxy Flora is located at Nednur on Srisailam Highway.
               The following approximate travel times are listed in
               the supplied project information. Actual travel times
@@ -451,11 +459,11 @@ export default function OxyFloraPage() {
                       : ""
                   }`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-lg">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-lg">
                     {item.icon}
                   </span>
 
-                  <p className="text-sm font-semibold text-black/80 sm:text-base">
+                  <p className="text-sm font-semibold text-[#5D554F] sm:text-base">
                     {item.label}
                   </p>
                 </div>
@@ -465,7 +473,7 @@ export default function OxyFloraPage() {
 
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
             <div className="border-b border-black/10 px-5 py-4">
-              <h3 className="font-extrabold text-[#800000]">
+              <h3 className="font-extrabold text-[#292321]">
                 Oxy Flora Location Map
               </h3>
             </div>
@@ -489,39 +497,19 @@ export default function OxyFloraPage() {
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Discover More
             </p>
 
-            <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
-              Project Video & Layout
+            <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
+              Layout Plan
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-2xl border border-black/10">
+          <div className="mt-10 grid gap-6">
+            <div className="overflow-hidden rounded-2xl border border-black/10 lg:col-span-2">
               <div className="border-b border-black/10 px-5 py-4">
-                <h3 className="font-bold text-[#800000]">
-                  Project Video
-                </h3>
-              </div>
-
-              <video
-                controls
-                preload="metadata"
-                className="aspect-video w-full bg-black"
-              >
-                <source
-                  src="/assets/img/videos/Oxy-Flora.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-
-            <div className="overflow-hidden rounded-2xl border border-black/10">
-              <div className="border-b border-black/10 px-5 py-4">
-                <h3 className="font-bold text-[#800000]">
+                <h3 className="font-bold text-[#292321]">
                   Layout Plan
                 </h3>
               </div>
@@ -544,15 +532,15 @@ export default function OxyFloraPage() {
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               FAQs
             </p>
 
-            <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
               Frequently Asked Questions
             </h2>
 
-            <p className="mt-4 leading-7 text-black/70">
+            <p className="mt-4 leading-7 text-[#5D554F]">
               Find answers to common questions about Oxy Flora.
             </p>
           </div>
@@ -564,15 +552,15 @@ export default function OxyFloraPage() {
                 open={index === 0}
                 className="group rounded-2xl border border-black/10 bg-white p-5 sm:p-6"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#780202]">
                   <span>{faq.q}</span>
 
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-xl transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
+                <p className="mt-4 text-sm leading-7 text-[#5D554F] sm:text-base">
                   {faq.a}
                 </p>
               </details>
@@ -583,16 +571,16 @@ export default function OxyFloraPage() {
 
       {/* CONTACT CTA */}
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#800000] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/20 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B59054]">
                 Aarna Infra Developers
               </p>
 
-              <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl text-white">
                 Interested in Oxy Flora?
               </h2>
 
@@ -605,16 +593,16 @@ export default function OxyFloraPage() {
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4] px-7 py-3 font-extrabold text-[#800000] transition hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#F4ECDD] px-7 py-3 font-extrabold text-[#292321] transition hover:bg-[#D4B57E]"
               >
-                ☎ Call 99593 54255
+                ☎ Call Our Team
               </a>
 
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#780202]"
               >
                 Chat on WhatsApp
               </a>
@@ -631,54 +619,33 @@ export default function OxyFloraPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link
             href="/apartments"
-            className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Apartments
           </Link>
 
           <Link
             href="/openplots"
-            className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Open Plots
           </Link>
 
           <span
             aria-current="page"
-            className="rounded-full bg-[#800000] px-5 py-3 text-sm font-bold text-white"
+            className="rounded-full bg-[#780202] px-5 py-3 text-sm font-bold text-white"
           >
             Farm Lands
           </span>
 
           <Link
             href="/villas-houses"
-            className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Villas & Houses
           </Link>
         </div>
       </nav>
-
-      {/* FLOATING CONTACT BUTTONS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contact on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-xs font-black text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
     </main>
   );
 }

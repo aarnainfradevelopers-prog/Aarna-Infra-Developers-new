@@ -102,7 +102,7 @@ const faqs = [
   {
     question: "How can I arrange a site visit?",
     answer:
-      "Call or WhatsApp Aarna Infra Developers at +91 99593 54255 to enquire about availability and arrange a site visit.",
+      "Call or WhatsApp Aarna Infra Developers via our Contact page to enquire about availability and arrange a site visit.",
   },
 ];
 
@@ -247,7 +247,7 @@ export default function MyscapeSongsOfTheSunPage() {
   return (
     <main
       id="top"
-      className="overflow-hidden bg-[#F7F6F2] text-black"
+      className="overflow-hidden bg-[#F9F6EF] text-[#292321]"
     >
       {schemas.map((schema, index) => (
         <script
@@ -261,28 +261,28 @@ export default function MyscapeSongsOfTheSunPage() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -bottom-10 -left-20 -z-10 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -bottom-10 -left-20 -z-10 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <span className="inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </span>
 
-            <p className="mb-3 mt-7 text-sm font-semibold uppercase tracking-[0.15em] text-black/60">
+            <p className="mb-3 mt-7 text-sm font-semibold uppercase tracking-[0.15em] text-[#857A70]">
               Luxury Apartments · Kokapet
             </p>
 
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-5xl">
               Myscape Songs Of The Sun
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 3 &amp; 4 BHK Apartments
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Explore a residential project on ISB Road, Kokapet, near
               Hyderabad&apos;s Financial District. The supplied project
               details list 592 residences across four towers, with spacious
@@ -294,42 +294,42 @@ export default function MyscapeSongsOfTheSunPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#780202]"
               >
                 Enquire on WhatsApp ↗
               </a>
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
             </div>
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-black/50"
+              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
-              <Link href="/" className="hover:text-[#800000]">
+              <Link href="/" className="hover:text-[#780202]">
                 Home
               </Link>
               <span>/</span>
-              <Link href="/projects" className="hover:text-[#800000]">
+              <Link href="/projects" className="hover:text-[#780202]">
                 Projects
               </Link>
               <span>/</span>
-              <Link href="/apartments" className="hover:text-[#800000]">
+              <Link href="/apartments" className="hover:text-[#780202]">
                 Apartments
               </Link>
               <span>/</span>
-              <span className="text-[#800000]">
+              <span className="text-[#780202]">
                 Myscape Songs Of The Sun
               </span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl">
               <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
@@ -356,7 +356,7 @@ export default function MyscapeSongsOfTheSunPage() {
               </div>
 
               <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/20 bg-black/60 p-5 text-white backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   Featured Project
                 </p>
                 <p className="mt-2 text-xl font-extrabold sm:text-2xl">
@@ -368,11 +368,11 @@ export default function MyscapeSongsOfTheSunPage() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
       </section>
 
       {/* PROJECT STATS */}
@@ -386,12 +386,12 @@ export default function MyscapeSongsOfTheSunPage() {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-b border-r border-black/10 px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 md:border-b-0"
+              className="border-b border-r border-black/10 px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 md:border-b-0"
             >
-              <p className="text-xl font-black text-[#800000] sm:text-2xl">
+              <p className="text-xl font-black text-[#780202] sm:text-2xl">
                 {value}
               </p>
-              <p className="mt-2 text-xs text-black/65 sm:text-sm">
+              <p className="mt-2 text-xs text-[#857A70] sm:text-sm">
                 {label}
               </p>
             </div>
@@ -402,7 +402,7 @@ export default function MyscapeSongsOfTheSunPage() {
       {/* GALLERY AND SUMMARY */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-24">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Gallery
           </p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
@@ -440,10 +440,10 @@ export default function MyscapeSongsOfTheSunPage() {
         </div>
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Quick Summary
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-[#800000] sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Project Details
           </h2>
 
@@ -457,7 +457,7 @@ export default function MyscapeSongsOfTheSunPage() {
                     : ""
                 }`}
               >
-                <strong className="text-sm text-black/60">{label}</strong>
+                <strong className="text-sm text-[#857A70]">{label}</strong>
                 <span className="break-words text-sm font-semibold sm:text-base">
                   {value}
                 </span>
@@ -466,10 +466,10 @@ export default function MyscapeSongsOfTheSunPage() {
           </div>
 
           <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
-            <h3 className="text-xl font-extrabold text-[#800000] sm:text-2xl">
+            <h3 className="text-xl font-extrabold text-[#292321] sm:text-2xl">
               Project Description
             </h3>
-            <div className="mt-4 space-y-4 text-sm leading-7 text-black/75 sm:text-base sm:leading-8">
+            <div className="mt-4 space-y-4 text-sm leading-7 text-[#5D554F] sm:text-base sm:leading-8">
               <p>
                 Myscape Songs Of The Sun is described in the supplied
                 project information as a luxury residential development on
@@ -487,7 +487,7 @@ export default function MyscapeSongsOfTheSunPage() {
                 guest rooms, clubhouse, terrace swimming pool and
                 multipurpose hall.
               </p>
-              <p className="font-semibold text-[#800000]">
+              <p className="font-semibold text-[#780202]">
                 Contact the project team to confirm current pricing,
                 availability, approvals and apartment specifications.
               </p>
@@ -500,13 +500,13 @@ export default function MyscapeSongsOfTheSunPage() {
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Apartment Configurations
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#292321] sm:text-4xl">
               Two Spacious Formats
             </h2>
-            <p className="mt-4 text-sm leading-7 text-black/65 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#857A70] sm:text-base">
               Explore the configurations listed in the supplied project
               information.
             </p>
@@ -516,22 +516,22 @@ export default function MyscapeSongsOfTheSunPage() {
             {unitTypes.map((unit) => (
               <article
                 key={unit.name}
-                className="rounded-2xl border border-black/10 bg-[#F7F6F2] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-8"
+                className="rounded-2xl border border-black/10 bg-[#F9F6EF] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl sm:p-8"
               >
-                <span className="inline-flex rounded-full bg-[#C9DCC4] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#800000]">
+                <span className="inline-flex rounded-full bg-[#F4ECDD] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#780202]">
                   {unit.name}
                 </span>
-                <h3 className="mt-5 text-3xl font-black text-[#800000] sm:text-4xl">
+                <h3 className="mt-5 text-3xl font-black text-[#292321] sm:text-4xl">
                   {unit.area}
                 </h3>
-                <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
+                <p className="mt-4 text-sm leading-7 text-[#5D554F] sm:text-base">
                   {unit.description}
                 </p>
                 <a
                   href="https://wa.me/919959354255"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 font-bold text-[#800000] hover:gap-3"
+                  className="mt-6 inline-flex items-center gap-2 font-bold text-[#780202] hover:gap-3"
                 >
                   Enquire on WhatsApp →
                 </a>
@@ -543,13 +543,13 @@ export default function MyscapeSongsOfTheSunPage() {
 
       {/* AMENITIES */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Facilities
         </p>
         <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
           Project Amenities
         </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65 sm:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
           The amenities listed in the supplied project information.
         </p>
 
@@ -557,9 +557,9 @@ export default function MyscapeSongsOfTheSunPage() {
           {amenities.map(([icon, name]) => (
             <div
               key={name}
-              className="flex items-center gap-4 rounded-xl border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
+              className="flex items-center gap-4 rounded-xl border border-black/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#780202]/30 hover:shadow-md"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-xl">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-xl">
                 {icon}
               </span>
               <span className="text-sm font-semibold sm:text-base">
@@ -573,13 +573,13 @@ export default function MyscapeSongsOfTheSunPage() {
       {/* LOCATION */}
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Connectivity
           </p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
             Location Highlights
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
             Kokapet is the stated project location, near the Financial
             District of Hyderabad. Confirm specific distances and travel
             times before making a purchase decision.
@@ -589,9 +589,9 @@ export default function MyscapeSongsOfTheSunPage() {
             {locationHighlights.map(([icon, label]) => (
               <div
                 key={label}
-                className="flex items-center gap-3 rounded-xl border border-black/10 bg-[#F7F6F2] p-4"
+                className="flex items-center gap-3 rounded-xl border border-black/10 bg-[#F9F6EF] p-4"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-xl">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-xl">
                   {icon}
                 </span>
                 <span className="text-sm font-semibold">{label}</span>
@@ -604,17 +604,17 @@ export default function MyscapeSongsOfTheSunPage() {
       {/* VIDEO, MASTER PLAN AND MAP */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Explore
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-[#800000] sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Project Video, Master Plan &amp; Location
           </h2>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white">
-            <div className="border-b border-black/10 px-5 py-4 font-bold text-[#800000]">
+            <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
               Project Video
             </div>
             <div className="aspect-video w-full">
@@ -630,7 +630,7 @@ export default function MyscapeSongsOfTheSunPage() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white">
-            <div className="border-b border-black/10 px-5 py-4 font-bold text-[#800000]">
+            <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
               Master Plan
             </div>
             <div className="relative h-[300px] w-full sm:h-[420px]">
@@ -645,7 +645,7 @@ export default function MyscapeSongsOfTheSunPage() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white lg:col-span-2">
-            <div className="border-b border-black/10 px-5 py-4 font-bold text-[#800000]">
+            <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
               Location on Map
             </div>
             <iframe
@@ -666,10 +666,10 @@ export default function MyscapeSongsOfTheSunPage() {
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Answers
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold text-[#292321] sm:text-4xl">
               Frequently Asked Questions
             </h2>
           </div>
@@ -679,15 +679,15 @@ export default function MyscapeSongsOfTheSunPage() {
               <details
                 key={faq.question}
                 open={index === 0}
-                className="group rounded-2xl border border-black/10 bg-[#F7F6F2] px-5 py-4 sm:px-6 sm:py-5"
+                className="group rounded-2xl border border-black/10 bg-[#F9F6EF] px-5 py-4 sm:px-6 sm:py-5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#780202]">
                   <span>{faq.question}</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-xl transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-sm leading-7 text-black/75">
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">
                   {faq.answer}
                 </p>
               </details>
@@ -698,15 +698,15 @@ export default function MyscapeSongsOfTheSunPage() {
 
       {/* CONTACT CTA */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#800000] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/15 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B59054]">
                 Aarna Infra Developers
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl text-white">
                 Interested in Myscape Songs Of The Sun?
               </h2>
               <p className="mt-4 leading-7 text-white/80">
@@ -718,15 +718,15 @@ export default function MyscapeSongsOfTheSunPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#C9DCC4]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#D4B57E]"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#780202]"
               >
                 WhatsApp Enquiry
               </a>
@@ -743,50 +743,30 @@ export default function MyscapeSongsOfTheSunPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <span
             aria-current="page"
-            className="rounded-full bg-[#800000] px-5 py-2.5 text-sm font-bold text-white"
+            className="rounded-full bg-[#780202] px-5 py-2.5 text-sm font-bold text-white"
           >
             Apartments
           </span>
           <Link
             href="/openplots"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Open Plots
           </Link>
           <Link
             href="/farmlands"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Farm Lands
           </Link>
           <Link
             href="/villas-houses"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Villas &amp; Houses
           </Link>
         </div>
       </nav>
-
-      {/* FLOATING CONTACT BUTTONS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contact Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-xs font-extrabold text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
     </main>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import HmdaMasterPlanClient from "./HmdaMasterPlanClient";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/hmda-master-plan.html`;
+const pageUrl = `${siteUrl}/hmda-master-plan`;
 const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
 
 export const metadata: Metadata = {
@@ -312,7 +312,7 @@ const faqSchema = {
       name: "How do I contact Aarna Infra Developers for help with HMDA plots?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can call +91 99593 54255, message us on WhatsApp, or use the contact page on our website. Our team can help coordinate project information and site visits for HMDA-approved plots in and around Hyderabad.",
+        text: "You can contact our team via our Contact page, message us on WhatsApp, or use the contact page on our website. Our team can help coordinate project information and site visits for HMDA-approved plots in and around Hyderabad.",
       },
     },
   ],

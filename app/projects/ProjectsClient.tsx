@@ -1,8 +1,9 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { Camera, Layers } from "lucide-react";
+import { projectFaqs } from "./projectFaqs";
 
 const projects = [
   {
@@ -12,6 +13,8 @@ const projects = [
     location: "Near NRSC & Shadnagar",
     sold: true,
     href: "",
+    mediaType: "render" as const,
+    mediaLabel: "Architectural Render",
   },
   {
     name: "Magadha",
@@ -20,6 +23,8 @@ const projects = [
     location: "Near Maisigandi Temple, Kadthal",
     sold: false,
     href: "/projects/Magadha",
+    mediaType: "render" as const,
+    mediaLabel: "Architectural Render",
   },
   {
     name: "Karthikeya Green County",
@@ -28,22 +33,28 @@ const projects = [
     location: "Beside Bangalore Highway, Jadcherla",
     sold: true,
     href: "",
+    mediaType: "render" as const,
+    mediaLabel: "Architectural Render",
   },
   {
     name: "Golden City",
-    image: "/img/projects/Golden-City.jpg",
+    image: "/img/golden-city/image-1.jpg",
     alt: "Golden City open plots near MRO Office Sadashivpet",
     location: "Near MRO Office, Sadashivpet",
     sold: false,
     href: "/projects/Golden-City",
+    mediaType: "photo" as const,
+    mediaLabel: "Site Photo · Dec 2026",
   },
   {
     name: "Golden Terra",
-    image: "/img/projects/Golden-Terra.jpg",
+    image: "/img/golden-terra/drone-2.jpg",
     alt: "Golden Terra open plots beside Shadnagar Tollgate",
     location: "Beside Shadnagar Tollgate, near RRR",
     sold: false,
     href: "/projects/Golden-Terra",
+    mediaType: "photo" as const,
+    mediaLabel: "Site Photo · Dec 2026",
   },
   {
     name: "Golden Valley",
@@ -52,36 +63,40 @@ const projects = [
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
     sold: true,
     href: "",
+    mediaType: "render" as const,
+    mediaLabel: "Architectural Render",
   },
   {
     name: "Green Meadows",
-    image: "/img/projects/Green-Meadows.jpg",
+    image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",
     location: "Balanagar Town and beside RRR (Shadnagar)",
     sold: false,
     href: "/projects/Green-Meadows",
+    mediaType: "photo" as const,
+    mediaLabel: "Site Photo · Dec 2026",
   },
-
-   {
-     name: "srinivasam",
+  {
+    name: "srinivasam",
     image: "/img/srinivasplot4.jpeg",
-     
     alt: "Near Future City, Srisailam Highway",
     location: "Near Future City, Srisailam Highway",
     sold: false,
-    href: "projects/srinivasam-open-plots-kadthal",
+    href: "/projects/srinivasam-open-plots-kadthal",
+    mediaType: "photo" as const,
+    mediaLabel: "Site Photo · Dec 2026",
   },
-  
   {
-name: "fortune-sonthalia-sky-villas",
+    name: "Fortune Sonthalia Sky Villas",
+    category: "Apartments & Villas",
     image: "/img/skyvillasflat3.jpg",
-     
     alt: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad",
-    location: " Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
+    location: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
     sold: false,
-    href: "projects/fortune-sonthalia-sky-villas",
-
-  }
+    href: "/projects/fortune-sonthalia-sky-villas",
+    mediaType: "render" as const,
+    mediaLabel: "Architectural Render",
+  },
 ];
 
 const highlights = [
@@ -101,8 +116,7 @@ const locations = [
   {
     name: "Kadthal",
     type: "Open Plots",
-    description:
-      "Magadha is listed near Maisigandi Temple in Kadthal.",
+    description: "Magadha is listed near Maisigandi Temple in Kadthal.",
   },
   {
     name: "Sadashivpet",
@@ -127,41 +141,6 @@ const locations = [
     type: "Open Plots",
     description:
       "Green Meadows is listed in Balanagar Town and the Shadnagar area beside RRR.",
-  },
-];
-
-const faqs = [
-  {
-    q: "Where can I find open plots near Hyderabad?",
-    a: "Explore the projects listed in Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur and Balanagar. Contact the team to confirm current availability.",
-  },
-  {
-    q: "Which projects are listed near Shadnagar?",
-    a: "Yuva Park is listed near NRSC and Shadnagar, Golden Terra beside Shadnagar Tollgate, and Green Meadows in the Balanagar and Shadnagar area.",
-  },
-  {
-    q: "Are all listed projects currently available?",
-    a: "No. Some projects are marked sold out. Contact the team to verify the current status of a specific project.",
-  },
-  {
-    q: "What documents should I check before buying a plot?",
-    a: "Review title documents, ownership, applicable layout approvals, land use, plot boundaries and registration requirements with a qualified legal professional.",
-  },
-  {
-    q: "How can I enquire about a project?",
-    a: "Call +91 99593 54255 or message us on WhatsApp to enquire about project details, availability, pricing and site visits.",
-  },
-  {
-    q: "What is the difference between HMDA and DTCP approvals?",
-    a: "HMDA and DTCP apply to different planning jurisdictions. Verify the relevant approval documents and layout or LP number for the specific property before purchasing.",
-  },
-  {
-    q: "Do you offer site visits?",
-    a: "The page lists site-visit support for projects. Contact the team to coordinate a suitable date and location.",
-  },
-  {
-    q: "Can I get a bank loan for an open plot?",
-    a: "Some lenders offer plot loans subject to property approvals, lender requirements and buyer eligibility. Confirm terms with your preferred lender.",
   },
 ];
 
@@ -202,43 +181,39 @@ export default function ProjectsClient() {
   }, [activeFilter]);
 
   return (
-    <main className="overflow-hidden bg-[#F7F6F2] text-black">
+    <div className="overflow-hidden bg-ivory text-ink">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+      <section className="relative isolate overflow-hidden pt-12 sm:pt-16 lg:pt-20">
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-gold/25 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-gold-soft/60 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <div className="royal-eyebrow mb-6">
+              <span className="h-2 w-2 rotate-45 bg-gold" />
               Aarna Infra Developers
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-gold-dark sm:text-sm">
               Real Estate Projects Near Hyderabad
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="font-serif max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl">
               Real Estate Projects
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-maroon">
                 in Hyderabad &amp; Telangana
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
-              Explore open plots and residential real estate projects
-              in Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur and
-              Balanagar. Browse project details and contact Aarna Infra
-              Developers to enquire about availability, pricing and
-              property specifications.
+            <p className="mt-6 max-w-2xl text-base leading-8 text-body sm:text-lg">
+              Explore open plots and residential real estate projects in
+              Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur and Balanagar.
+              Browse project details and contact Aarna Infra Developers to
+              enquire about availability, pricing and property specifications.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
-              >
+              <a href="#projects" className="btn-royal-primary group rounded-full px-7">
                 Explore Projects <ArrowIcon />
               </a>
 
@@ -246,7 +221,7 @@ export default function ProjectsClient() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+                className="btn-royal-outline rounded-full px-7"
               >
                 Contact on WhatsApp ↗
               </a>
@@ -254,61 +229,66 @@ export default function ProjectsClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
+              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
+              <Link href="/" className="transition hover:text-maroon">
                 Home
               </Link>
-              <span>/</span>
-              <span className="text-[#800000]">Projects</span>
+              <span className="text-gold">/</span>
+              <span className="text-maroon">Projects</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-gold sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
-            <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
+            <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-pearl shadow-2xl">
               <img
                 src="/img/projects/hyderabad-real-estate-projects.jpeg"
-                alt="Real estate projects near Hyderabad by Aarna Infra Developers"
+                alt="Real estate projects near Hyderabad by Aarna Infra Developers (Architectural Render)"
                 className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
                 fetchPriority="high"
               />
 
-              <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-pearl/25 bg-ink/75 px-3 py-1 text-[11px] font-semibold text-pearl backdrop-blur-sm">
+                <Layers aria-hidden="true" className="h-3.5 w-3.5 text-gold-light" />
+                Architectural Render
+              </span>
+
+              <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-gold/40 bg-[#3C1817]/90 p-5 text-pearl backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
                   Featured Portfolio
                 </p>
-                <h2 className="mt-2 text-2xl font-extrabold">
+                <h2 className="font-serif mt-2 text-2xl font-bold text-pearl">
                   Explore Our Projects
                 </h2>
-                <p className="mt-2 text-sm text-white/80">
+                <p className="mt-2 text-sm text-ivory/85">
                   Open plots across Telangana
                 </p>
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-gold/30 sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-maroon via-gold to-maroon" />
       </section>
 
       {/* HIGHLIGHTS */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-gold/35 bg-pearl shadow-lg md:grid-cols-4">
           {highlights.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 ${
-                index !== 0 ? "border-l border-black/10" : ""
+              className={`px-4 py-6 text-center transition hover:bg-ivory sm:px-6 sm:py-8 ${
+                index !== 0 ? "border-l border-gold/25" : ""
               }`}
             >
-              <p className="text-xl font-black tracking-tight text-[#800000] sm:text-2xl">
+              <p className="font-serif text-xl font-bold tracking-tight text-maroon sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-black/70 sm:text-sm">
+              <p className="mt-2 text-xs font-medium leading-5 text-body sm:text-sm">
                 {item.label}
               </p>
             </div>
@@ -319,53 +299,56 @@ export default function ProjectsClient() {
       {/* INTRODUCTION */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-28">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
             Explore Our Portfolio
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+          <h2 className="font-serif mt-4 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
             Explore Real Estate Projects Near Hyderabad
           </h2>
 
-          <div className="mt-6 space-y-5 text-base leading-8 text-black/80">
+          <div className="mt-6 space-y-5 text-base leading-8 text-body">
             <p>
-              Aarna Infra Developers showcases real estate projects in
-              and around Hyderabad, including open plots in Shadnagar,
-              Kadthal, Sadashivpet, Jadcherla, Kothur and Balanagar.
-              Explore the listed projects and contact the team for
-              information about plot sizes, pricing, availability and
-              applicable documentation.
+              Aarna Infra Developers showcases real estate projects in and
+              around Hyderabad, including open plots in Shadnagar, Kadthal,
+              Sadashivpet, Jadcherla, Kothur and Balanagar. Explore the listed
+              projects and contact the team for information about plot sizes,
+              pricing, availability and applicable documentation.
             </p>
 
             <p>
-              Some listed projects are marked sold out. Check the
-              status displayed on each card and contact the team if
-              you need clarification about current availability.
+              Some listed projects are marked sold out. Check the status
+              displayed on each card and contact the team if you need
+              clarification about current availability.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-7 sm:flex-row sm:items-center">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
+          <div className="mt-8 flex flex-col gap-4 border-t border-gold/25 pt-7 sm:flex-row sm:items-center">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-forest-border bg-forest-soft text-2xl font-bold text-forest shadow-xs">
               ⌂
             </div>
             <div>
-              <h3 className="font-bold text-[#800000]">
+              <h3 className="font-serif font-bold text-forest">
                 Open Plots Across Telangana
               </h3>
-              <p className="mt-1 text-sm leading-6 text-black/70">
+              <p className="mt-1 text-sm leading-6 text-body">
                 Ask about layout approvals, documentation and site visits.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
+        <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-pearl shadow-2xl">
           <img
             src="/img/projects/Projects-Near-Hyderabad.png"
-            alt="Open plot projects near Hyderabad by Aarna Infra Developers"
+            alt="Open plot projects near Hyderabad by Aarna Infra Developers (Architectural Render)"
             className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
             loading="lazy"
           />
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-pearl/25 bg-ink/75 px-3 py-1 text-[11px] font-semibold text-pearl backdrop-blur-sm">
+            <Layers aria-hidden="true" className="h-3.5 w-3.5 text-gold-light" />
+            Architectural Render
+          </span>
         </div>
       </section>
 
@@ -376,23 +359,22 @@ export default function ProjectsClient() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Our Property Portfolio
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="font-serif mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
               Our Featured Projects
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Explore our listed projects. Availability and pricing
-              may change, so contact the team to confirm the latest
-              information.
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-body sm:text-lg">
+              Explore our listed projects. Availability and pricing may change,
+              so contact the team to confirm the latest information.
             </p>
           </div>
 
           {/* Filters */}
-          <div className="mb-8 flex flex-wrap justify-center gap-2">
+          <div className="mb-8 flex flex-wrap justify-center gap-2.5">
             {(
               [
                 ["all", `All Projects (${projects.length})`],
@@ -413,8 +395,12 @@ export default function ProjectsClient() {
                 aria-pressed={activeFilter === filter}
                 className={`rounded-full border px-5 py-2.5 text-sm font-bold transition ${
                   activeFilter === filter
-                    ? "border-[#800000] bg-[#800000] text-white"
-                    : "border-black/15 bg-white text-black hover:border-[#800000] hover:text-[#800000]"
+                    ? filter === "available"
+                      ? "border-maroon bg-maroon text-pearl shadow-sm"
+                      : "border-maroon bg-maroon text-pearl shadow-sm"
+                    : filter === "available"
+                      ? "border-maroon/30 bg-pearl text-maroon hover:border-maroon hover:bg-maroon/5"
+                      : "border-gold/40 bg-pearl text-ink hover:border-maroon hover:text-maroon"
                 }`}
               >
                 {label}
@@ -426,44 +412,57 @@ export default function ProjectsClient() {
             {filteredProjects.map((project, index) => {
               const card = (
                 <article
-                  className={`group relative h-full overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#800000]/30 hover:shadow-xl ${
+                  className={`royal-card group relative h-full overflow-hidden ${
                     project.sold ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-ivory-dark">
                     <img
                       src={project.image}
-                      alt={project.alt}
+                      alt={`${project.alt} (${project.mediaLabel})`}
                       loading={index === 0 ? "eager" : "lazy"}
                       className={`h-full w-full object-cover transition duration-700 ${
-                        project.sold
-                          ? "brightness-75"
-                          : "group-hover:scale-110"
+                        project.sold ? "brightness-75" : "group-hover:scale-110"
                       }`}
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1617]/90 via-black/25 to-transparent" />
 
-                    <span className="absolute left-4 top-4 rounded-full bg-[#C9DCC4] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#800000]">
-                      Open Plots
+                    <span className="absolute left-4 top-4 rounded-full border border-gold/50 bg-pearl/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink shadow-xs">
+                      {"category" in project && project.category
+                        ? project.category
+                        : "Open Plots"}
                     </span>
 
-                    {project.sold && (
-                      <span className="absolute right-4 top-4 rounded-full bg-[#800000] px-4 py-2 text-xs font-extrabold tracking-widest text-white shadow-lg">
+                    <span className="absolute left-4 top-13 inline-flex items-center gap-1 rounded-full border border-pearl/25 bg-ink/75 px-2.5 py-1 text-[10px] font-semibold text-pearl backdrop-blur-sm">
+                      {project.mediaType === "photo" ? (
+                        <Camera aria-hidden="true" className="h-3 w-3 text-emerald-300" />
+                      ) : (
+                        <Layers aria-hidden="true" className="h-3 w-3 text-gold-light" />
+                      )}
+                      {project.mediaLabel}
+                    </span>
+
+                    {project.sold ? (
+                      <span className="absolute right-4 top-4 rounded-full bg-maroon px-4 py-1.5 text-xs font-bold tracking-widest text-pearl shadow-lg">
                         SOLD OUT
+                      </span>
+                    ) : (
+                      <span className="absolute right-4 top-4 rounded-full border border-forest-border bg-forest-soft/95 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-forest shadow-sm">
+                        Available
                       </span>
                     )}
 
-                    <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                    <h3 className="!text-white text-xl font-extrabold sm:text-2xl">
-  {project.name}
-</h3>
-                      <p className="mt-2 text-sm leading-6 text-white/90">
+                    <div className="absolute inset-x-0 bottom-0 p-5 text-pearl sm:p-6">
+                      <h3 className="font-serif text-xl font-bold text-pearl sm:text-2xl">
+                        {project.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-ivory/90">
                         {project.location}
                       </p>
 
                       {!project.sold && (
-                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#C9DCC4]">
+                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gold-light">
                           View Project <ArrowIcon />
                         </span>
                       )}
@@ -478,7 +477,7 @@ export default function ProjectsClient() {
                     <Link
                       href={project.href}
                       aria-label={`View ${project.name} project details`}
-                      className="block h-full rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#800000] focus:ring-offset-4"
+                      className="block h-full rounded-2xl focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-4"
                     >
                       {card}
                     </Link>
@@ -499,17 +498,17 @@ export default function ProjectsClient() {
           </div>
 
           {filteredProjects.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-black/20 bg-white px-5 py-12 text-center">
-              <h3 className="text-lg font-extrabold text-[#800000]">
+            <div className="rounded-2xl border border-dashed border-gold/50 bg-pearl px-5 py-12 text-center">
+              <h3 className="font-serif text-lg font-bold text-maroon">
                 No projects found
               </h3>
-              <p className="mt-2 text-sm text-black/60">
+              <p className="mt-2 text-sm text-muted">
                 Try a different filter.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveFilter("all")}
-                className="mt-4 rounded-full bg-[#800000] px-5 py-2.5 font-semibold text-white transition hover:bg-black"
+                className="btn-royal-primary mt-4 rounded-full"
               >
                 Show All Projects
               </button>
@@ -522,31 +521,28 @@ export default function ProjectsClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Where We Operate
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="font-serif mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
               Project Locations Across Telangana
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Browse the locations associated with our listed open-plot
-              projects and contact us for further details.
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-body sm:text-lg">
+              Browse the locations associated with our listed open-plot projects
+              and contact us for further details.
             </p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {locations.map((location) => (
-              <article
-                key={location.name}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl"
-              >
-                <span className="inline-block rounded-full bg-[#C9DCC4] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#800000]">
+              <article key={location.name} className="royal-card p-6">
+                <span className="inline-block rounded-full border border-forest-border bg-forest-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest">
                   {location.type}
                 </span>
-                <h3 className="mt-4 text-xl font-extrabold text-[#800000]">
+                <h3 className="font-serif mt-4 text-xl font-bold text-ink">
                   {location.name}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-black/70">
+                <p className="mt-3 text-sm leading-7 text-body">
                   {location.description}
                 </p>
               </article>
@@ -558,75 +554,68 @@ export default function ProjectsClient() {
       {/* SEO CONTENT */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
-          <article className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <article className="mx-auto max-w-4xl rounded-3xl border border-gold/35 bg-pearl p-6 shadow-md sm:p-10 lg:p-14">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark sm:text-sm">
               Projects Buying Guide
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="font-serif mt-4 text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-5xl">
               Explore Real Estate Projects Near Hyderabad
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-black/80">
+            <div className="mt-8 space-y-6 text-base leading-8 text-body">
               <p>
-                Aarna Infra Developers showcases real estate projects in
-                and around Hyderabad, including open plots in Shadnagar,
-                Kadthal, Sadashivpet, Jadcherla, Kothur and Balanagar.
-                Explore the listed projects and contact the team for
-                information about plot sizes, pricing, availability and
-                applicable documentation.
+                Aarna Infra Developers showcases real estate projects in and
+                around Hyderabad, including open plots in Shadnagar, Kadthal,
+                Sadashivpet, Jadcherla, Kothur and Balanagar. Explore the listed
+                projects and contact the team for information about plot sizes,
+                pricing, availability and applicable documentation.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="font-serif pt-4 text-xl font-bold text-ink sm:text-2xl">
                 Open Plots for Sale in Shadnagar
               </h3>
               <p>
-                If you are researching open plots near Hyderabad, explore
-                the listings for Yuva Park, Golden Terra and Green Meadows,
-                which are associated with the Shadnagar area. Check each
-                project&apos;s displayed status and confirm current
-                availability before proceeding.
+                If you are researching open plots near Hyderabad, explore the
+                listings for Yuva Park, Golden Terra and Green Meadows, which
+                are associated with the Shadnagar area. Check each
+                project&apos;s displayed status and confirm current availability
+                before proceeding.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="font-serif pt-4 text-xl font-bold text-ink sm:text-2xl">
                 Plots in Kadthal, Sadashivpet and Jadcherla
               </h3>
               <p>
-                Buyers comparing land and residential plots near Hyderabad
-                can explore Magadha near Maisigandi Temple in Kadthal,
-                Golden City near the MRO Office in Sadashivpet, and
-                Karthikeya Green County beside Bangalore Highway in
-                Jadcherla.
+                Buyers comparing land and residential plots near Hyderabad can
+                explore Magadha near Maisigandi Temple in Kadthal, Golden City
+                near the MRO Office in Sadashivpet, and Karthikeya Green County
+                beside Bangalore Highway in Jadcherla.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="font-serif pt-4 text-xl font-bold text-ink sm:text-2xl">
                 What to Check Before Buying a Plot
               </h3>
               <ul className="list-disc space-y-3 pl-6">
                 <li>
-                  Verify ownership and title documents with a qualified
-                  legal professional.
+                  Verify ownership and title documents with a qualified legal
+                  professional.
                 </li>
                 <li>
-                  Confirm applicable layout approvals and land-use
-                  permissions.
+                  Confirm applicable layout approvals and land-use permissions.
                 </li>
                 <li>
                   Check plot dimensions, boundaries and road access.
                 </li>
+                <li>Review the purchase price and applicable charges.</li>
+                <li>Visit the property and assess its surroundings.</li>
                 <li>
-                  Review the purchase price and applicable charges.
-                </li>
-                <li>
-                  Visit the property and assess its surroundings.
-                </li>
-                <li>
-                  Confirm availability and written terms before making
-                  any payment.
+                  Confirm availability and written terms before making any
+                  payment.
                 </li>
               </ul>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="font-serif pt-4 text-xl font-bold text-maroon sm:text-2xl">
                 Contact Aarna Infra Developers
               </h3>
               <p>
@@ -638,14 +627,14 @@ export default function ProjectsClient() {
                 Call{" "}
                 <a
                   href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-maroon underline underline-offset-4"
                 >
-                  +91 99593 54255
+                  Call Our Team
                 </a>{" "}
                 or visit our{" "}
                 <Link
                   href="/contact"
-                  className="font-bold text-[#800000] underline underline-offset-4 hover:text-black"
+                  className="font-bold text-maroon underline underline-offset-4 hover:text-ink"
                 >
                   contact page
                 </Link>
@@ -660,33 +649,33 @@ export default function ProjectsClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Answers
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="font-serif mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Answers to common questions about projects, open plots and
-              buying property near Hyderabad.
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-body sm:text-lg">
+              Answers to common questions about projects, open plots and buying
+              property near Hyderabad.
             </p>
           </div>
 
           <div className="space-y-3">
-            {faqs.map((faq, index) => (
+            {projectFaqs.map((faq, index) => (
               <details
-                key={faq.q}
-                className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
+                key={faq.question}
+                className="group rounded-2xl border border-gold/30 bg-pearl px-5 py-4 shadow-xs sm:px-6 sm:py-5"
                 open={index === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000]">
-                  <span>{faq.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                <summary className="font-serif flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-ink">
+                  <span>{faq.question}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-forest-border bg-forest-soft text-lg font-bold text-forest transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-sm leading-7 text-black/80">
-                  {faq.a}
+                <p className="mt-4 text-sm leading-7 text-body">
+                  {faq.answer}
                 </p>
               </details>
             ))}
@@ -696,36 +685,36 @@ export default function ProjectsClient() {
 
       {/* CONTACT CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-gold/45 bg-pearl px-6 py-12 text-ink shadow-xl sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-gold/20 sm:h-96 sm:w-96" />
+          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark sm:text-sm">
                 Aarna Infra Developers
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+              <h2 className="font-serif mt-4 text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-5xl">
                 Interested in Our Projects?
               </h2>
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team for project details, availability,
-                pricing and site visits.
+              <p className="mt-5 max-w-xl leading-7 text-body sm:text-lg">
+                Contact our team for project details, availability, pricing and
+                site visits.
               </p>
             </div>
 
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C9DCC4]  px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
+                className="btn-royal-primary rounded-full px-7"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="btn-royal-outline rounded-full px-7"
               >
                 Chat on WhatsApp
               </a>
@@ -739,37 +728,33 @@ export default function ProjectsClient() {
         aria-label="Property categories"
         className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
       >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-gold/35 bg-pearl p-5 shadow-sm sm:p-6">
           <Link
             href="/openplots"
-            aria-current="page"
-            className="rounded-full bg-[#C9DCC4]  px-5 py-2.5 text-sm font-bold text-white"
+            className="rounded-full bg-maroon px-5 py-2.5 text-sm font-bold text-pearl"
           >
             Open Plots
           </Link>
           <Link
             href="/apartments"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-gold/40 bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-maroon hover:text-maroon"
           >
             Apartments
           </Link>
           <Link
             href="/farmlands"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-gold/40 bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-maroon hover:text-maroon"
           >
             Farm Lands
           </Link>
           <Link
             href="/villas-houses"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-gold/40 bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-maroon hover:text-maroon"
           >
             Villas &amp; Houses
           </Link>
         </div>
       </nav>
-
-
-      
-    </main>
+    </div>
   );
 }

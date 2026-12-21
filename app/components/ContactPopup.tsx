@@ -1,27 +1,31 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
-import { Montserrat } from "next/font/google";
 import ContactForm from "../contact/ContactForm";
-
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 export default function ContactPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setIsOpen(true);
-    }, 25000);
+    const dismissed =
+      typeof window !== "undefined" &&
+      window.sessionStorage.getItem("aarna_enquiry_popup_dismissed") === "1";
 
-    return () => window.clearInterval(interval);
+    if (dismissed) return;
+
+    const timer = window.setTimeout(() => {
+      setIsOpen(true);
+    }, 60000);
+
+    return () => window.clearTimeout(timer);
   }, []);
+
+  const handleClose = () => {
+    setIsOpen(false);
+    if (typeof window !== "undefined") {
+      window.sessionStorage.setItem("aarna_enquiry_popup_dismissed", "1");
+    }
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -31,7 +35,7 @@ export default function ContactPopup() {
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        handleClose();
       }
     }
 
@@ -47,10 +51,10 @@ export default function ContactPopup() {
     <>
       {isOpen && (
         <div
-          className={`${montserrat.className} fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm`}
+          className="fixed inset-0 z-[100] bg-olive-dark/60 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
-              setIsOpen(false);
+              handleClose();
             }
           }}
         >
@@ -58,25 +62,28 @@ export default function ContactPopup() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-popup-title"
-            className="fixed bottom-24 right-4 z-50 w-[calc(100%-2rem)] max-w-[400px] overflow-hidden rounded-xl bg-white shadow-2xl animate-slide-in-right sm:right-6"
+            className="fixed bottom-24 right-4 z-50 w-[calc(100%-2rem)] max-w-[400px] overflow-hidden rounded-2xl border border-gold/40 bg-pearl shadow-2xl animate-slide-in-right sm:bottom-24 sm:right-6"
           >
-            <div className="relative bg-gradient-to-br from-maroon to-maroon-dark px-5 py-4">
+            <div className="relative border-b border-gold/35 bg-[#1E5238] px-5 py-4">
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 aria-label="Close contact form"
-                className="absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-full text-2xl text-white/90 transition hover:bg-white/10 hover:text-white focus-visible:outline-none"
+                className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full text-xl text-pearl/90 transition hover:bg-pearl/15 hover:text-pearl"
               >
                 ×
               </button>
-              <div className="pr-8">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-gold">
+              <div className="pr-10">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-gold-light">
                   BUSINESS ENQUIRY
                 </span>
-                <h2 id="contact-popup-title" className="mt-1 text-lg font-bold leading-tight text-white">
+                <h2
+                  id="contact-popup-title"
+                  className="font-serif mt-1 text-lg font-bold leading-tight text-pearl"
+                >
                   Tell Us About Your Requirements
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-white/85">
+                <p className="mt-1 text-xs leading-relaxed text-ivory/85">
                   Complete the form below
                 </p>
               </div>

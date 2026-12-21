@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ChannelPartnerClient from "./ChannelPartnerClient";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const canonicalUrl = `${siteUrl}/channel-partner.html`;
+const canonicalUrl = `${siteUrl}/channel-partner`;
 const logo = `${siteUrl}/assets/img/Logo.jpg`;
 
 export const metadata: Metadata = {

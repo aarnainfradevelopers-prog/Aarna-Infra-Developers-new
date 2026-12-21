@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import VillasHousesClient from "./VillasHousesClient";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/villas-houses.html`;
+const pageUrl = `${siteUrl}/villas-houses`;
 const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
 const projectUrl = `${siteUrl}/projects/SLN-Sundaram-Palm-Villas`;
 
@@ -142,15 +142,11 @@ const faqs = [
   },
   {
     q: "How can I enquire about SLN Sundaram Palm Villas?",
-    a: "Use the project card on this page or contact Aarna Infra Developers at 9959354255 to request project information. Confirm current availability and pricing directly with the project representative.",
+    a: "Use the project card on this page or contact Aarna Infra Developers via our Contact page to request project information. Confirm current availability and pricing directly with the project representative.",
   },
   {
     q: "How do I choose between a villa and an independent house in Hyderabad?",
     a: "Compare location, plot size, built-up area, privacy, shared amenities, maintenance charges and community rules. Villas in gated communities often include shared facilities and security, while independent houses may offer more customisation but fewer shared amenities.",
-  },
-  {
-    q: "Are villa prices in Hyderabad negotiable?",
-    a: "Negotiability varies by project, developer and market conditions. Buyers should compare multiple projects, review the total cost including registration and maintenance charges, and negotiate based on current market context rather than assuming fixed pricing.",
   },
   {
     q: "Can NRIs buy villas in Hyderabad?",
@@ -158,7 +154,7 @@ const faqs = [
   },
   {
     q: "How do I schedule a site visit for a villa project?",
-    a: "Contact Aarna Infra Developers at +91 99593 54255 or message us on WhatsApp. Share your preferred project and dates, and our team can help coordinate a site visit.",
+    a: "Contact Aarna Infra Developers via our Contact page or message us on WhatsApp. Share your preferred project and dates, and our team can help coordinate a site visit.",
   },
 ];
 
@@ -179,7 +175,6 @@ const structuredData = {
       },
       image: logoUrl,
       telephone: "+91-9959354255",
-      priceRange: "₹₹₹",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Premnagar, Khairtabad",
@@ -279,7 +274,7 @@ const structuredData = {
             description:
               "Villa project listed in Padmavathi Nagar, Bonguluru, Telangana, offered through Aarna Infra Developers.",
             url: projectUrl,
-            image: `${siteUrl}/assets/img/ongoing-projects/SLN-Sundaram-Palm-Villas.jpg`,
+            image: `${siteUrl}/assets/img/ongoing-projects/SLN-Sundaram.jpg`,
             address: {
               "@type": "PostalAddress",
               addressLocality: "Padmavathi Nagar, Bonguluru",

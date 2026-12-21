@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/terms-of-service",
   },
+  openGraph: {
+    title: "Terms of Service | Aarna Infra Developers",
+    description:
+      "Review the terms for using the Aarna Infra Developers website and submitting property enquiries.",
+    url: "https://aarnainfradevelopers.com/terms-of-service",
+    siteName: "Aarna Infra Developers",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Terms of Service | Aarna Infra Developers",
+    description:
+      "Read the website terms for Aarna Infra Developers.",
+  },
   robots: {
     index: true,
     follow: true,
@@ -142,7 +157,7 @@ const terms = [
         is handled in accordance with our{" "}
         <Link
           href="/privacy-policy"
-          className="font-semibold text-[#183323] underline decoration-[#b6b600] underline-offset-4 hover:text-green-700"
+          className="font-semibold text-[#292321] underline decoration-[#b6b600] underline-offset-4 hover:text-green-700"
         >
           Privacy Policy
         </Link>
@@ -179,10 +194,10 @@ const terms = [
 export default function TermsOfServicePage() {
   return (
     <main className="min-h-screen bg-[#f7f8f4] text-slate-800">
-      <section className="relative overflow-hidden bg-[#183323] py-16 text-white sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-[#1A1617] py-16 text-white sm:py-20 lg:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C9DCC4]/10 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#B59054]/10 blur-3xl"
         />
 
         <Container className="relative">
@@ -190,14 +205,14 @@ export default function TermsOfServicePage() {
             aria-label="Breadcrumb"
             className="mb-6 text-sm text-white/65"
           >
-            <Link href="/" className="hover:text-[#C9DCC4]">
+            <Link href="/" className="hover:text-[#B59054]">
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[#C9DCC4]">Terms of Service</span>
+            <span className="text-[#B59054]">Terms of Service</span>
           </nav>
 
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C9DCC4]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B59054]">
             Website Terms
           </p>
 
@@ -219,22 +234,22 @@ export default function TermsOfServicePage() {
       <Container className="py-10 sm:py-14 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
           <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
-            <h2 className="font-extrabold text-[#183323]">
+            <h2 className="font-extrabold text-[#292321]">
               On this page
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+            <ul className="mt-4 space-y-3 text-sm text-[#857A70]">
               {terms.map((term, index) => (
                 <li key={term.title}>
                   <a
                     href={`#terms-${index + 1}`}
-                    className="transition hover:text-[#183323]"
+                    className="transition hover:text-[#292321]"
                   >
                     {term.title.replace(/^\d+\.\s*/, "")}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#terms-contact" className="hover:text-[#183323]">
+                <a href="#terms-contact" className="hover:text-[#292321]">
                   Contact Us
                 </a>
               </li>
@@ -242,7 +257,7 @@ export default function TermsOfServicePage() {
           </aside>
 
           <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
-            <p className="text-sm leading-8 text-slate-600">
+            <p className="text-sm leading-8 text-[#857A70]">
               These terms describe the general conditions for using
               the Aarna Infra Developers website. Please read them
               carefully. Specific property transactions remain subject
@@ -256,10 +271,10 @@ export default function TermsOfServicePage() {
                   id={`terms-${index + 1}`}
                   className="scroll-mt-24 border-b border-slate-100 pb-8 last:border-0"
                 >
-                  <h2 className="text-lg font-extrabold leading-snug text-[#183323] sm:text-xl">
+                  <h2 className="text-lg font-extrabold leading-snug text-[#292321] sm:text-xl">
                     {term.title}
                   </h2>
-                  <div className="mt-4 space-y-3 text-sm leading-8 text-slate-600 sm:text-base">
+                  <div className="mt-4 space-y-3 text-sm leading-8 text-[#857A70] sm:text-base">
                     {term.body}
                   </div>
                 </section>
@@ -268,7 +283,7 @@ export default function TermsOfServicePage() {
 
             <section
               id="terms-contact"
-              className="mt-4 scroll-mt-24 rounded-2xl bg-[#183323] p-6 text-white sm:p-8"
+              className="mt-4 scroll-mt-24 rounded-2xl bg-[#1A1617] p-6 text-white sm:p-8"
             >
               <h2 className="text-xl font-extrabold">
                 Questions About These Terms?
@@ -282,28 +297,22 @@ export default function TermsOfServicePage() {
                   Email:{" "}
                   <a
                     href="mailto:info@aarnainfradevelopers.com"
-                    className="break-all font-semibold text-[#C9DCC4] hover:underline"
+                    className="break-all font-semibold text-[#B59054] hover:underline"
                   >
                     info@aarnainfradevelopers.com
                   </a>
                 </p>
                 <p>
-                  Phone:{" "}
-                  <a href="tel:+917337317289" className="text-[#C9DCC4]">
-                    +91 73373 17289
-                  </a>
-                </p>
-                <p>
-                  Mobile:{" "}
-                  <a href="tel:+919959354255" className="text-[#C9DCC4]">
-                    +91 99593 54255
-                  </a>
+                  Support:{" "}
+                  <Link href="/contact" className="text-[#B59054]">
+                    Contact Us Page
+                  </Link>
                 </p>
               </div>
 
               <Link
                 href="/contact"
-                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#C9DCC4] px-5 py-3 text-sm font-extrabold text-[#183323] transition hover:bg-yellow-300"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#780202] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#780202]"
               >
                 Contact Our Team
               </Link>

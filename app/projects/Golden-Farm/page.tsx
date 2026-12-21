@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import Link from "next/link";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-Farm`;
@@ -10,6 +11,22 @@ export const metadata: Metadata = {
   description:
     "Explore Golden Farm at Kallepally, Balanagar near Shadnagar. 14.16 acres, 2–5 Guntas plots, Agarwood, Mahogany, Avocado plantations and a proposed 50% harvest revenue-sharing model.",
   alternates: { canonical: pageUrl },
+  openGraph: {
+    title: "Golden Farm | Managed Farm Lands Near Shadnagar",
+    description:
+      "Explore Golden Farm at Kallepally, Balanagar near Shadnagar, with managed plantation plots and project details.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Golden Farm | Managed Farm Lands Near Shadnagar",
+    description:
+      "Discover managed farm land plots and plantation details at Golden Farm.",
+    site: "@Aarnainfradev",
+  },
 };
 
 const projectDetails = [
@@ -112,18 +129,18 @@ const faqs = [
   {
     question: "How can I arrange a site visit?",
     answer:
-      "Call or WhatsApp Aarna Infra Developers at +91 99593 54255 to enquire about a site visit.",
+      "Call or WhatsApp Aarna Infra Developers via our Contact page to enquire about a site visit.",
   },
 ];
 
 export default function GoldenFarmPage() {
   return (
-    <main className="overflow-hidden bg-[#F7F6F2] text-black">
+    <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
       {/* HERO */}
       <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div>
-            <span className="inline-flex rounded-full border border-[#800000]/20 bg-[#800000]/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#800000] sm:text-sm">
+            <span className="inline-flex rounded-full border border-[#780202]/20 bg-[#780202]/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#780202] sm:text-sm">
               Aarna Infra Developers
             </span>
 
@@ -133,12 +150,12 @@ export default function GoldenFarmPage() {
 
             <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-5xl">
               Golden Farm
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 Managed Farm Lands Near Shadnagar
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#857A70] sm:text-lg">
               Explore a proposed 14.16-acre managed plantation project at
               Kallepally, Balanagar, near Shadnagar. Plot sizes range from
               2–5 Guntas, with Agarwood, Mahogany, Avocado and seasonal fruit
@@ -150,14 +167,14 @@ export default function GoldenFarmPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:bg-[#780202]"
               >
                 Enquire on WhatsApp ↗
               </a>
 
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
                 Call Us
               </a>
@@ -167,37 +184,37 @@ export default function GoldenFarmPage() {
               aria-label="Breadcrumb"
               className="mt-8 flex flex-wrap gap-3 text-sm text-gray-500"
             >
-              <a href="/" className="hover:text-[#800000]">
+              <Link href="/" className="hover:text-[#780202]">
                 Home
-              </a>
+              </Link>
               <span>/</span>
-              <a href="/projects" className="hover:text-[#800000]">
+              <Link href="/projects" className="hover:text-[#780202]">
                 Projects
-              </a>
+              </Link>
               <span>/</span>
-              <a href="/farmlands" className="hover:text-[#800000]">
+              <Link href="/farmlands" className="hover:text-[#780202]">
                 Farm Lands
-              </a>
+              </Link>
               <span>/</span>
-              <span className="font-semibold text-[#800000]">
+              <span className="font-semibold text-[#780202]">
                 Golden Farm
               </span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-3 rounded-3xl bg-[#C9DCC4]/40 blur-xl" />
+            <div className="absolute -inset-3 rounded-3xl bg-[#F4ECDD] blur-xl" />
             <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-3 shadow-2xl">
-              <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-green-100 via-lime-50 to-yellow-100 p-8 text-center sm:min-h-[440px]">
+              <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#F9F6EF] via-[#FDFCF9] to-[#F4ECDD] p-8 text-center sm:min-h-[440px]">
                 <div>
                   <span className="text-6xl">🌳</span>
-                  <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+                  <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#780202]">
                     Managed Plantation Project
                   </p>
-                  <h2 className="mt-3 text-3xl font-black text-[#800000] sm:text-4xl">
+                  <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
                     Golden Farm
                   </h2>
-                  <p className="mt-3 text-gray-700">
+                  <p className="mt-3 text-[#5D554F]">
                     Kallepally · Balanagar · Near Shadnagar
                   </p>
                 </div>
@@ -218,12 +235,12 @@ export default function GoldenFarmPage() {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-b border-r border-black/10 p-5 text-center transition hover:bg-yellow-50 sm:p-7"
+              className="border-b border-r border-black/10 p-5 text-center transition hover:bg-[#F9F6EF] sm:p-7"
             >
-              <p className="text-2xl font-black text-[#800000] sm:text-3xl">
+              <p className="text-2xl font-black text-[#780202] sm:text-3xl">
                 {value}
               </p>
-              <p className="mt-2 text-xs leading-5 text-gray-600 sm:text-sm">
+              <p className="mt-2 text-xs leading-5 text-[#857A70] sm:text-sm">
                 {label}
               </p>
             </div>
@@ -234,14 +251,14 @@ export default function GoldenFarmPage() {
       {/* PROJECT OVERVIEW */}
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-12">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
           </p>
           <h2 className="mt-3 text-3xl font-black sm:text-4xl">
             Golden Farm at a Glance
           </h2>
 
-          <div className="mt-6 space-y-4 leading-8 text-gray-600">
+          <div className="mt-6 space-y-4 leading-8 text-[#857A70]">
             <p>
               Golden Farm is presented as a managed farmland project in
               Kallepally, Balanagar, near Shadnagar on Bangalore Highway.
@@ -284,13 +301,13 @@ export default function GoldenFarmPage() {
       {/* PLANTATIONS */}
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Plantation
           </p>
           <h2 className="mt-3 text-3xl font-black sm:text-4xl">
             Plantation Highlights
           </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-gray-600">
+          <p className="mt-4 max-w-2xl leading-7 text-[#857A70]">
             Explore the plantation types listed for the Golden Farm project.
           </p>
 
@@ -298,15 +315,15 @@ export default function GoldenFarmPage() {
             {plantations.map((plantation) => (
               <article
                 key={plantation.name}
-                className="rounded-2xl border border-black/10 bg-[#F7F6F2] p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                className="rounded-2xl border border-black/10 bg-[#F9F6EF] p-6 transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-yellow-100 text-3xl">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F4ECDD] text-3xl">
                   {plantation.icon}
                 </div>
-                <h3 className="mt-5 text-xl font-extrabold text-[#800000]">
+                <h3 className="mt-5 text-xl font-extrabold text-[#292321]">
                   {plantation.name}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-gray-600">
+                <p className="mt-3 text-sm leading-7 text-[#857A70]">
                   {plantation.description}
                 </p>
               </article>
@@ -318,13 +335,13 @@ export default function GoldenFarmPage() {
       {/* REVENUE SHARING */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Managed Plantation Model
           </p>
           <h2 className="mt-3 text-3xl font-black sm:text-4xl">
             50% Harvest Revenue Sharing
           </h2>
-          <p className="mt-5 max-w-3xl leading-8 text-gray-600">
+          <p className="mt-5 max-w-3xl leading-8 text-[#857A70]">
             According to the supplied project details, landowners receive
             50% of harvest revenue while the management team handles
             cultivation, maintenance and harvesting. Confirm the written
@@ -353,13 +370,13 @@ export default function GoldenFarmPage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-black/10 bg-[#F7F6F2] p-6"
+                className="rounded-2xl border border-black/10 bg-[#F9F6EF] p-6"
               >
-                <span className="text-sm font-black text-[#800000]">
+                <span className="text-sm font-black text-[#780202]">
                   STEP {item.step}
                 </span>
                 <h3 className="mt-3 text-xl font-bold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-gray-600">
+                <p className="mt-3 text-sm leading-7 text-[#857A70]">
                   {item.text}
                 </p>
               </div>
@@ -374,7 +391,7 @@ export default function GoldenFarmPage() {
           <h2 className="text-3xl font-black sm:text-4xl">
             Project Amenities
           </h2>
-          <p className="mt-4 leading-7 text-gray-600">
+          <p className="mt-4 leading-7 text-[#857A70]">
             Amenities listed in the supplied Golden Farm project details.
           </p>
 
@@ -382,9 +399,9 @@ export default function GoldenFarmPage() {
             {amenities.map((amenity, index) => (
               <div
                 key={amenity}
-                className="flex items-center gap-3 rounded-xl border border-black/10 bg-[#F7F6F2] p-4 transition hover:border-[#800000]/40"
+                className="flex items-center gap-3 rounded-xl border border-black/10 bg-[#F9F6EF] p-4 transition hover:border-[#780202]/40"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-yellow-100 text-sm font-black text-[#800000]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-sm font-black text-[#780202]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-sm font-semibold">{amenity}</span>
@@ -396,13 +413,13 @@ export default function GoldenFarmPage() {
 
       {/* LOCATION */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Connectivity
         </p>
         <h2 className="mt-3 text-3xl font-black sm:text-4xl">
           Location Highlights
         </h2>
-        <p className="mt-4 max-w-2xl leading-7 text-gray-600">
+        <p className="mt-4 max-w-2xl leading-7 text-[#857A70]">
           Approximate distances and travel times reproduced from the supplied
           project information.
         </p>
@@ -414,7 +431,7 @@ export default function GoldenFarmPage() {
               className="flex items-center justify-between gap-4 rounded-xl border border-black/10 bg-white p-5"
             >
               <span className="font-semibold">{name}</span>
-              <span className="shrink-0 text-sm font-bold text-[#800000]">
+              <span className="shrink-0 text-sm font-bold text-[#780202]">
                 {time}
               </span>
             </div>
@@ -428,7 +445,7 @@ export default function GoldenFarmPage() {
           <h2 className="text-center text-3xl font-black sm:text-4xl">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-center text-gray-600">
+          <p className="mt-4 text-center text-[#857A70]">
             Common questions about Golden Farm.
           </p>
 
@@ -437,15 +454,15 @@ export default function GoldenFarmPage() {
               <details
                 key={faq.question}
                 open={index === 0}
-                className="group rounded-2xl border border-black/10 bg-[#F7F6F2] p-5"
+                className="group rounded-2xl border border-black/10 bg-[#F9F6EF] p-5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#780202]">
                   {faq.question}
                   <span className="text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-sm leading-7 text-gray-600">
+                <p className="mt-4 text-sm leading-7 text-[#857A70]">
                   {faq.answer}
                 </p>
               </details>
@@ -456,12 +473,12 @@ export default function GoldenFarmPage() {
 
       {/* CONTACT */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl bg-[#800000] p-7 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-[#B59054]/45 bg-[#3C1817] p-7 text-white shadow-xl sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-300">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4B57E]">
               Aarna Infra Developers
             </p>
-            <h2 className="mt-4 text-3xl font-black sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl text-white">
               Interested in Golden Farm?
             </h2>
             <p className="mt-4 leading-7 text-white/80">
@@ -473,41 +490,21 @@ export default function GoldenFarmPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <a
               href="tel:+919959354255"
-              className="rounded-full bg-white px-7 py-3 text-center font-bold text-[#800000] transition hover:bg-yellow-300"
+              className="rounded-full bg-white px-7 py-3 text-center font-bold text-[#780202] transition hover:bg-[#D4B57E]"
             >
-              Call 99593 54255
+              Call Our Team
             </a>
             <a
               href="https://wa.me/919959354255"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/40 px-7 py-3 text-center font-bold transition hover:bg-white hover:text-[#800000]"
+              className="rounded-full border border-white/40 px-7 py-3 text-center font-bold transition hover:bg-white hover:text-[#780202]"
             >
               WhatsApp
             </a>
           </div>
         </div>
       </section>
-
-      {/* FLOATING CONTACT */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contact Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-sm font-black text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
     </main>
   );
 }

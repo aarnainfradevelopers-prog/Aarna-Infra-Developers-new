@@ -1,5 +1,5 @@
-
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -13,83 +13,70 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[70vh] items-center justify-center bg-white px-4 py-16 text-[#333333]">
-      <section className="mx-auto w-full max-w-3xl text-center">
+    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-16 text-body">
+      <section className="mx-auto w-full max-w-3xl rounded-3xl border border-gold/35 bg-pearl p-8 text-center shadow-lg sm:p-12">
         {/* Company branding */}
-        <Link href="/" aria-label="Aarna Infra Developers home">
-          <img
-            src="/assets/img/Logo.jpg"
+        <Link
+          href="/"
+          aria-label="Aarna Infra Developers home"
+          className="inline-block overflow-hidden rounded-2xl border border-gold/45 bg-[#730302] shadow-sm"
+        >
+          <Image
+            src="/img/Logo.jpg"
             alt="Aarna Infra Developers"
-            width={180}
-            height={60}
-            className="mx-auto mb-8 h-auto max-w-[180px] object-contain"
+            width={540}
+            height={540}
+            unoptimized
+            className="mx-auto h-28 w-28 object-cover sm:h-32 sm:w-32"
           />
         </Link>
 
         {/* 404 message */}
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#800000]">
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.25em] text-maroon">
           Aarna Infra Developers
         </p>
 
-        <h1 className="mt-4 text-8xl font-extrabold leading-none text-[#800000] sm:text-9xl">
+        <h1 className="font-serif mt-3 text-7xl font-bold leading-none text-maroon sm:text-8xl">
           404
         </h1>
 
-        <h2 className="mt-6 text-2xl font-bold text-gray-900 sm:text-3xl">
+        <h2 className="font-serif mt-5 text-2xl font-bold text-ink sm:text-3xl">
           Oops! Page Not Found
         </h2>
 
-        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-gray-600">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted">
           The page you are looking for does not exist or has been moved.
         </p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/"
-            className="rounded-lg bg-[#800000] px-7 py-3 font-semibold text-white transition hover:bg-black"
-          >
+        <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+          <Link href="/" className="btn-royal-primary">
             Go Back to Home
           </Link>
 
-          <Link
-            href="/projects.html"
-            className="rounded-lg border border-[#800000] px-7 py-3 font-semibold text-[#800000] transition hover:bg-[#800000] hover:text-white"
-          >
+          <Link href="/projects" className="btn-royal-outline">
             Explore Projects
           </Link>
 
           <Link
-            href="/contact.html"
-            className="rounded-lg border border-gray-300 px-7 py-3 font-semibold text-gray-700 transition hover:border-[#800000] hover:text-[#800000]"
+            href="/contact"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-gold/40 bg-ivory px-6 py-3 text-sm font-semibold text-ink transition hover:border-maroon hover:text-maroon"
           >
             Contact Us
           </Link>
         </div>
 
         {/* Contact details */}
-        <div className="mt-12 border-t border-gray-200 pt-6">
-          <p className="font-semibold text-gray-900">
-            Need assistance?
-          </p>
+        <div className="mt-10 border-t border-gold/25 pt-6">
+          <p className="font-serif font-bold text-ink">Need assistance?</p>
 
           <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
-            <a
-              href="tel:+919959354255"
-              className="hover:text-[#800000]"
-            >
-              9959354255
-            </a>
-
-            <a
-              href="tel:+917337317289"
-              className="hover:text-[#800000]"
-            >
-              7337317289
-            </a>
+            <Link href="/contact" className="font-semibold text-maroon hover:underline">
+              Contact Advisory Desk
+            </Link>
 
             <a
               href="mailto:info@aarnainfradevelopers.com"
-              className="break-all hover:text-[#800000]"
+              className="break-all font-medium text-body hover:text-maroon"
             >
               info@aarnainfradevelopers.com
             </a>
@@ -99,12 +86,12 @@ export default function NotFound() {
             href="https://wa.me/919959354255"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700"
+            className="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-maroon px-6 py-3 text-sm font-bold text-pearl transition hover:bg-maroon-dark"
           >
             Chat on WhatsApp
           </a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

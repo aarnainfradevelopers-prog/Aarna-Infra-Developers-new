@@ -1,0 +1,46 @@
+{
+  "name": "Aarna Infra Developers - Premium Open Plots in Hyderabad",
+  "short_name": "Aarna Infra",
+  "description": "HMDA & RERA approved open plots, villas, farmlands & apartments in Hyderabad. Building Dreams. Delivering Excellence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#731D30",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/Logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "real estate", "property"],
+  "shortcuts": [
+    {
+      "name": "Open Plots",
+      "url": "/openplots",
+      "description": "Browse open plots for sale"
+    },
+    {
+      "name": "Contact Us",
+      "url": "/contact",
+      "description": "Get in touch with us"
+    },
+    {
+      "name": "Projects",
+      "url": "/projects",
+      "description": "View all projects"
+    }
+  ]
+}

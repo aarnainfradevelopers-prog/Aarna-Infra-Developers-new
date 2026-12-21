@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "knowledge": "node --env-file=.env.local scripts/build-knowledge.mjs",
     "build": "next build --webpack --experimental-debug-memory-usage",
     "start": "next start"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
+    "@google/genai": "^3.12.0",
+    "@google/generative-ai": "^0.24.1",
     "@next/third-parties": "^16.4.3",
     "framer-motion": "^14.1.0",
     "lucide-react": "^0.468.0",

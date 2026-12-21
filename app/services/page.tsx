@@ -1,38 +1,26 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 const services = [
   {
-    icon: "⌂",
     title: "Real Estate Appraisal",
     tagline: "Property Valuation & Advisory",
     description:
       "Professional property valuation and appraisal support to help you understand market value, location potential and pricing trends before you commit to a purchase.",
   },
   {
-    icon: "✦",
     title: "Premium Quality Projects",
     tagline: "RERA Registered & Verified",
     description:
       "RERA registered properties and approved layouts that support buyer protection and long-term investment security across Hyderabad and nearby corridors.",
   },
   {
-    icon: "☎",
     title: "Customer Support",
     tagline: "End-to-End Assistance",
     description:
       "Experienced support for enquiries, documentation guidance, site visits and booking coordination so your property journey stays smooth from start to finish.",
   },
   {
-    icon: "⚒",
     title: "Property Maintenance",
     tagline: "In-House Maintenance Team",
     description:
@@ -44,7 +32,7 @@ const highlights = [
   { value: "15+ Years", label: "Industry Experience" },
   { value: "RERA", label: "Registered Projects" },
   { value: "End-to-End", label: "Customer Support" },
-  { value: "Hyderabad", label: "Local Market Expertise" },
+  { value: "Hyderabad & Across India", label: "Local & National Expertise" },
 ];
 
 const coreServices = [
@@ -103,37 +91,31 @@ const additionalServices = [
     title: "Legal Documentation Support",
     description:
       "Guidance on the documents typically reviewed during a plot purchase — sale deed, mother deed, encumbrance certificate, revenue records and approved layout plans.",
-    icon: "▤",
   },
   {
     title: "Home Loan & EMI Assistance",
     description:
       "Coordination with banks and housing finance companies for plot loans, EMI options and documentation support where applicable.",
-    icon: "₹",
   },
   {
     title: "NRI Property Services",
     description:
       "Support for NRI and out-of-state buyers through documented project information, site visit coordination and legal review guidance.",
-    icon: "◉",
   },
   {
     title: "Plot Investment Guidance",
     description:
       "Location-based insights on growth corridors, connectivity and long-term potential to help you shortlist plots that match your goals.",
-    icon: "⌖",
   },
   {
     title: "Site Visit Coordination",
     description:
       "Scheduling and coordination for project site visits so you can see the layout, surroundings and access roads in person.",
-    icon: "◫",
   },
   {
     title: "Registration Coordination",
     description:
       "Support through the registration process, including coordination on documentation and applicable charges, so the final steps stay organized.",
-    icon: "✓",
   },
 ];
 
@@ -142,37 +124,31 @@ const whyChoose = [
     title: "12+ Years of Experience",
     description:
       "Over a decade of local experience in Hyderabad real estate, with knowledge of emerging corridors, pricing trends and project quality.",
-    icon: "★",
   },
   {
     title: "RERA Registered Projects",
     description:
       "Projects listed with RERA registration where applicable, supporting buyer protection and clearer project accountability.",
-    icon: "✓",
   },
   {
     title: "Local Market Expertise",
     description:
       "Deep familiarity with areas like Shadnagar, Kothur, Kadthal, Kollur, Mokila, Tellapur, Shamshabad and Patancheru.",
-    icon: "⌖",
   },
   {
     title: "Transparent Communication",
     description:
       "Project details, pricing context and available documentation shared openly so you can compare options with clarity.",
-    icon: "▤",
   },
   {
     title: "End-to-End Support",
     description:
       "From the first enquiry to site visit, documentation and post-booking coordination, the process stays organized.",
-    icon: "◉",
   },
   {
     title: "Hassle-Free Transactions",
     description:
       "Support at each stage so buyers can move through the property search with fewer surprises and clearer next steps.",
-    icon: "☎",
   },
 ];
 
@@ -253,735 +229,464 @@ const seoFaqs = [
   },
 ];
 
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path
-        d="M5 12h14m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [...faqs, ...seoFaqs].map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: a,
+    },
+  })),
+};
 
 export default function ServicesClient() {
   return (
-    <main
-      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
-    >
-      {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
-
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
-              Real Estate Services
-            </div>
-
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
-              Trusted Property Services in Hyderabad
-            </p>
-
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
-              Comprehensive
-              <span className="mt-2 block text-[#800000]">
-                Real Estate Services
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
-              Property appraisal, premium quality projects, customer support
-              and maintenance assistance from Aarna Infra Developers —
-              helping buyers across Hyderabad make informed property
-              decisions with clarity and confidence.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/projects"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
-              >
-                Explore Our Projects <ArrowIcon />
-              </Link>
-
-              <a
-                href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
-              >
-                <span aria-hidden="true">☎</span>
-                Call Our Team
-              </a>
-            </div>
-
-            <nav
-              aria-label="Breadcrumb"
-              className="mt-10 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
-            >
-              <Link href="/" className="transition hover:text-[#800000]">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-[#800000]">Services</span>
-            </nav>
-          </div>
-
-          <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
-
-            <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
-              <img
-                // src="/img/projects/aarna-infra-developers-who-we-are.png"
-
-                 src="/img/aarna-infra-developers-real-estate-services.png"
-                alt="Aarna Infra Developers real estate services in Hyderabad"
-                className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
-                fetchPriority="high"
-              />
-
-              <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
-                  Our Commitment
-                </p>
-                <p className="mt-2 text-xl font-bold sm:text-2xl">
-                  Service You Can Trust
-                </p>
+    <div className="aarna-site">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData),
+        }}
+      />
+      <div>
+        {/* HERO */}
+        <section className="aa-hero">
+          <div className="aa-wrap aa-hero-grid">
+            <div className="aa-hero-copy">
+              <div className="aa-kicker">Real estate services</div>
+              <h1>
+                Services built
+                <br />
+                around your search.
+              </h1>
+              <p>
+                Property appraisal, premium quality projects, customer support
+                and maintenance assistance from Aarna Infra Developers —
+                helping buyers across Hyderabad make informed property
+                decisions with clarity and confidence.
+              </p>
+              <div className="aa-actions">
+                <Link className="aa-btn" href="/projects">
+                  Explore projects <span aria-hidden="true">↗</span>
+                </Link>
+                <a className="aa-btn aa-outline" href="tel:+919959354255">
+                  Call our team
+                </a>
               </div>
             </div>
-
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
-          </div>
-        </div>
-
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
-      </section>
-
-      {/* HIGHLIGHTS */}
-      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
-          {highlights.map((item, index) => (
-            <div
-              key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 ${
-                index !== 0 ? "border-l border-black/10" : ""
-              }`}
-            >
-              <p className="text-xl font-black tracking-tight text-[#800000] sm:text-2xl">
-                {item.value}
-              </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-black/70 sm:text-sm">
-                {item.label}
-              </p>
+            <div className="aa-hero-visual">
+              <Image
+                src="/img/mission-delivery.jpg"
+                alt="Guided site visits and property services by Aarna Infra Developers in Hyderabad"
+                width={1500}
+                height={1000}
+                priority
+              />
+              <div className="aa-hero-caption">
+                <span>Building Dreams. Delivering Excellence.</span>
+                <span>Aarna Infra Developers · Hyderabad</span>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+          <div className="aa-quick">
+            <div className="aa-wrap aa-quick-grid">
+              <span>Aarna in numbers</span>
+              {highlights.map((item) => (
+                <div className="aa-stat" key={item.label}>
+                  <strong>{item.value}</strong>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-28">
-        <div className="relative">
-          <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
-            <img
-              src="/img/aarna-infra-developers-real-estate-services.png"
-              alt="Real estate services by Aarna Infra Developers"
-              className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
+        {/* WHAT WE DO */}
+        <section className="aa-section aa-wrap aa-story-grid">
+          <div className="aa-story-img">
+            <Image
+              src="/img/vision-architecture.jpg"
+              alt="Master-planned plotted communities and residential developments by Aarna Infra Developers"
+              width={1200}
+              height={675}
+              loading="lazy"
             />
           </div>
-        </div>
-
-        <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-            What We Do
-          </p>
-
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-            Real Estate Services Designed Around You
-          </h2>
-
-          <div className="mt-6 space-y-5 text-base leading-8 text-black/80">
+          <div className="aa-story-copy">
+            <div className="aa-kicker">What we do</div>
+            <h2>Real estate services designed around you.</h2>
             <p>
               Aarna Infra Developers offers real estate services built around
-              clarity, communication and follow-through. From property
-              appraisal and premium quality project access to customer
-              support and maintenance assistance, we aim to make the property
-              search process more organized for buyers across Hyderabad.
+              clarity, communication and follow-through. From property appraisal
+              and premium quality project access to customer support and
+              maintenance assistance, we aim to make the property search
+              process more organized for buyers across Hyderabad.
             </p>
-
             <p>
               Our services cover residential open plots, villas, independent
               houses, apartments and farmland. Whether you are buying your
               first plot, comparing villa options or exploring land for
               long-term investment, our team can help coordinate information
-              and site visits so you can make decisions with a clearer
-              picture.
+              and site visits so you can make decisions with a clearer picture.
             </p>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-7 sm:flex-row sm:items-center">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
-              ✓
+            <div className="aa-values">
+              <div>
+                <strong>Hassle-free transactions</strong>
+                <span>
+                  From enquiry to site visit, documentation and registration —
+                  support at every stage.
+                </span>
+              </div>
             </div>
+          </div>
+        </section>
+
+        {/* CORE SERVICES GRID */}
+        <section className="aa-section aa-band">
+          <div className="aa-wrap">
+            <div className="aa-heading">
+              <div>
+                <div className="aa-kicker">Core services</div>
+                <h2>Our four pillars of service.</h2>
+                <p>
+                  Appraisal, premium project access, customer support and
+                  maintenance assistance — each designed to make your property
+                  journey smoother.
+                </p>
+              </div>
+            </div>
+            <div className="aa-grid-4">
+              {services.map((service) => (
+                <article className="aa-card" key={service.title}>
+                  <span className="aa-label">{service.tagline}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* DETAILED CORE SERVICES */}
+        <section className="aa-section aa-wrap">
+          <div className="aa-heading">
             <div>
-              <h3 className="font-bold text-[#800000]">
-                Hassle-Free Property Transactions
-              </h3>
-              <p className="mt-1 text-sm leading-6 text-black/70">
-                From enquiry to site visit, documentation and registration —
-                support at every stage.
+              <div className="aa-kicker">In detail</div>
+              <h2>What each service includes.</h2>
+              <p>
+                A closer look at how our core services support buyers at each
+                stage of the property search.
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* CORE SERVICES GRID */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Core Services
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Our Four Pillars of Service
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Appraisal, premium project access, customer support and
-              maintenance assistance — each designed to make your property
-              journey smoother.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {services.map((service) => (
-              <article
-                key={service.title}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-2 hover:border-[#800000]/30 hover:shadow-xl sm:p-7"
-              >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C9DCC4] text-3xl text-[#800000] transition duration-300 group-hover:bg-[#800000] group-hover:text-white">
-                  {service.icon}
-                </div>
-
-                <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-black/50">
-                  {service.tagline}
-                </p>
-
-                <h3 className="mt-2 text-xl font-extrabold text-[#800000]">
-                  {service.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-black/70">
-                  {service.description}
-                </p>
-
-                <div className="mt-6 h-1 w-12 rounded-full bg-[#C9DCC4] transition-all duration-300 group-hover:w-20" />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* DETAILED CORE SERVICES */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              In Detail
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              What Each Service Includes
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              A closer look at how our core services support buyers at each
-              stage of the property search.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {coreServices.map((service, index) => (
-              <article
-                key={service.number}
-                className={`grid gap-6 rounded-2xl border border-black/10 bg-white p-6 sm:p-8 lg:grid-cols-[auto_1fr_auto] lg:items-start lg:gap-8 ${
-                  index % 2 === 1 ? "lg:grid-cols-[auto_1fr_auto]" : ""
-                }`}
-              >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#800000] text-2xl font-black text-white">
-                  {service.number}
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-extrabold text-[#800000] sm:text-2xl">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-black/70 sm:text-base sm:leading-8">
-                    {service.description}
-                  </p>
-
-                  <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-6">
+            {coreServices.map((service) => (
+              <article className="aa-card" key={service.number}>
+                <div className="aa-grid-2" style={{ alignItems: "start" }}>
+                  <div>
+                    <span className="aa-label">Service {service.number}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <Link className="aa-text-link" href="/contact">
+                      Enquire ↗
+                    </Link>
+                  </div>
+                  <ul className="aa-points">
                     {service.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2 text-sm leading-6 text-black/80"
-                      >
-                        <span className="mt-0.5 text-[#800000]">✓</span>
-                        <span>{point}</span>
-                      </li>
+                      <li key={point}>{point}</li>
                     ))}
                   </ul>
                 </div>
-
-                <Link
-                  href="/contact"
-                  className="group hidden shrink-0 items-center gap-2 rounded-full border border-[#800000]/30 bg-white px-5 py-2.5 text-sm font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white lg:inline-flex"
-                >
-                  Enquire <ArrowIcon />
-                </Link>
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ADDITIONAL SERVICES */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              More Support
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Additional Services We Offer
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Beyond the core services, our team supports buyers with
-              documentation, loans, site visits and more.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {additionalServices.map((service) => (
-              <article
-                key={service.title}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-7"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
-                  {service.icon}
-                </div>
-
-                <h3 className="mt-5 text-lg font-extrabold text-[#800000]">
-                  {service.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-black/70">
-                  {service.description}
+        {/* ADDITIONAL SERVICES */}
+        <section className="aa-section aa-band-sage">
+          <div className="aa-wrap">
+            <div className="aa-heading">
+              <div>
+                <div className="aa-kicker">More support</div>
+                <h2>Additional services we offer.</h2>
+                <p>
+                  Beyond the core services, our team supports buyers with
+                  documentation, loans, site visits and more.
                 </p>
-              </article>
-            ))}
+              </div>
+            </div>
+            <div className="aa-grid-3">
+              {additionalServices.map((service) => (
+                <article className="aa-card" key={service.title}>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Why Aarna Infra
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Why Choose Our Real Estate Services
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Experience, transparency and support that make the property
-              search feel clearer from the first enquiry.
-            </p>
+        {/* WHY CHOOSE US */}
+        <section className="aa-section aa-wrap">
+          <div className="aa-heading">
+            <div>
+              <div className="aa-kicker">Why Aarna Infra</div>
+              <h2>Why choose our real estate services.</h2>
+              <p>
+                Experience, transparency and support that make the property
+                search feel clearer from the first enquiry.
+              </p>
+            </div>
           </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="aa-grid-3">
             {whyChoose.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl sm:p-7"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C9DCC4] text-2xl font-black text-[#800000]">
-                  {item.icon}
-                </div>
-
-                <h3 className="mt-5 text-lg font-extrabold text-[#800000]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-black/70">
-                  {item.description}
-                </p>
+              <article className="aa-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* PROCESS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              How It Works
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Our Service Process
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Four simple steps from sharing your requirements to moving
-              ahead with confidence.
-            </p>
-          </div>
-
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step) => (
-              <li
-                key={step.number}
-                className="relative rounded-2xl border border-black/10 bg-white p-6 sm:p-7"
-              >
-                <span className="text-4xl font-black text-[#800000]/20">
-                  {step.number}
-                </span>
-
-                <h3 className="mt-3 text-lg font-extrabold text-[#800000]">
-                  {step.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-7 text-black/70">
-                  {step.description}
+        {/* PROCESS */}
+        <section className="aa-section aa-band">
+          <div className="aa-wrap">
+            <div className="aa-heading">
+              <div>
+                <div className="aa-kicker">How it works</div>
+                <h2>Our service process.</h2>
+                <p>
+                  Four simple steps from sharing your requirements to moving
+                  ahead with confidence.
                 </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              Answers
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Frequently Asked Questions
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
-              Quick answers to common questions about our real estate
-              services, documentation and the property search process.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((f, i) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
-                open={i === 0}
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
-                  <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-
-                <p className="mt-4 text-sm leading-7 text-black/80">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEO CONTENT */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
-              Aarna Infra Developers
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Real Estate Services in Hyderabad
-            </h2>
-
-            <div className="mt-8 space-y-6 text-base leading-8 text-black/80">
-              <p>
-                Aarna Infra Developers offers real estate services designed to
-                help buyers navigate the property market in Hyderabad with
-                clarity. Our services include property appraisal and
-                valuation support, access to premium quality RERA registered
-                projects, customer support through the buying process and
-                in-house maintenance assistance for property owners.
-              </p>
-
-              <p>
-                Whether you are exploring open plots in growth corridors like
-                Shadnagar, Kothur, Kadthal, Kollur, Mokila or Tellapur, or
-                comparing villas and apartments closer to the city, our team
-                aims to provide the information and coordination you need to
-                make a well-informed decision.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Property Appraisal and Valuation Support
-              </h3>
-
-              <p>
-                Property appraisal helps you understand whether the asking
-                price of a plot, villa or apartment aligns with the local
-                market. Our appraisal support reviews location, connectivity,
-                infrastructure, applicable approvals and comparable pricing to
-                give you a clearer picture before you negotiate or book.
-              </p>
-
-              <p>
-                This is guidance to support your decision-making and does not
-                replace a formal valuation report from a licensed valuer. For
-                any purchase, we encourage buyers to conduct independent
-                research and review all relevant documents.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Premium Quality Projects and RERA Registered Properties
-              </h3>
-
-              <p>
-                We list projects with RERA registration where applicable and
-                present available project details so you can compare layout
-                features, amenities, location potential and pricing. RERA
-                registration supports buyer protection and clearer project
-                accountability, and buyers should always confirm the
-                registration details for the specific project they are
-                considering.
-              </p>
-
-              <p>
-                Our property categories include residential open plots, villa
-                plots, gated-community plots, apartments, independent houses
-                and farmland. Each category has different documentation and
-                approval requirements, and we can help coordinate the
-                information you need to review.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Customer Support Throughout Your Property Search
-              </h3>
-
-              <p>
-                Our customer support covers project enquiries, price sheet
-                sharing, site visit coordination, documentation guidance and
-                post-booking assistance. We aim to keep the process
-                straightforward so you can move at your own pace without
-                pressure to decide before you are ready.
-              </p>
-
-              <p>
-                Site visits are a key part of the process. Seeing the layout,
-                surrounding infrastructure and access roads in person helps
-                you compare projects more realistically than reviewing photos
-                alone. Our team can coordinate visit schedules based on your
-                preferred dates and locations.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Property Maintenance Assistance
-              </h3>
-
-              <p>
-                An in-house maintenance team can support property improvements
-                and specification requirements after purchase. This is useful
-                for plot owners planning construction and for villa owners
-                managing ongoing upkeep. Support can include coordination on
-                improvement specifications and local vendor guidance.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Documentation and Legal Review Guidance
-              </h3>
-
-              <p>
-                Documentation is a critical part of any property purchase.
-                Buyers should review the sale deed, mother deed, encumbrance
-                certificate, revenue records, approved layout plan, RERA
-                registration where applicable and any project-specific
-                documents before proceeding. We can help coordinate the
-                information you need, but independent legal review by a
-                qualified professional is always recommended.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Home Loan and EMI Assistance
-              </h3>
-
-              <p>
-                Several banks and housing finance companies offer plot loans
-                and home loans for approved projects. We can help coordinate
-                information with lenders, but loan eligibility, funding
-                percentage and approval terms should be confirmed directly
-                with your preferred lender.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                NRI and Out-of-State Buyer Services
-              </h3>
-
-              <p>
-                Many NRI and out-of-state buyers explore property in Hyderabad
-                remotely. In such cases, it helps to coordinate site visits
-                through a trusted contact, request documented project
-                information and have documents reviewed by a legal
-                professional in India before proceeding. Our team can share
-                project details and coordinate site visits to support your
-                property search.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Choosing the Right Real Estate Service in Hyderabad
-              </h3>
-
-              <p>
-                When comparing real estate services, look for clear project
-                information, transparent pricing, documentation guidance and
-                responsive support. Local market experience and familiarity
-                with approvals and growth corridors also help. Buyers should
-                avoid relying solely on promotional claims and should verify
-                the specific details of each property independently.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
-                Contact Aarna Infra Developers
-              </h3>
-
-              <p>
-                Looking for property information or real estate services in
-                Hyderabad? Contact Aarna Infra Developers to enquire about
-                listed projects, request further details or arrange a site
-                visit with our team.
-              </p>
-
-              <p>
-                Call{" "}
-                <a
-                  href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
-                >
-                  +91 99593 54255
-                </a>{" "}
-                or visit our{" "}
-                <Link
-                  href="/contact"
-                  className="font-bold text-[#800000] underline underline-offset-4 hover:text-black"
-                >
-                  contact page
-                </Link>{" "}
-                to get in touch.
-              </p>
+              </div>
+            </div>
+            <div className="aa-grid-4">
+              {processSteps.map((step) => (
+                <article className="aa-card" key={step.number}>
+                  <span className="aa-label">Step {step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </article>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* SECONDARY FAQ / SEO FAQS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
-              More Answers
-            </p>
-
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
-              Property Service Insights
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {seoFaqs.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
-                  <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-
-                <p className="mt-4 text-sm leading-7 text-black/80">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CALL TO ACTION */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
-
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
-                Let&apos;s Talk Property
-              </p>
-
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
-                Ready to Explore Our Services?
-              </h2>
-
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
-                Contact our team to discuss available property options,
-                request project details or arrange a site visit.
+        {/* FAQ */}
+        <section className="aa-section aa-wrap">
+          <div className="aa-faq aa-faq--single">
+            <div>
+              <div className="aa-kicker">Answers</div>
+              <h2>Frequently asked questions.</h2>
+              <p>
+                Quick answers to common questions about our real estate
+                services, documentation and the property search process.
               </p>
             </div>
+            <div>
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
 
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
-                href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C9DCC4]  px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
+              <h3
+                style={{
+                  fontSize: 22,
+                  margin: "36px 0 12px",
+                }}
               >
-                ☎ Call 9959354255
-              </a>
+                Property service insights
+              </h3>
 
+              {seoFaqs.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SEO CONTENT */}
+        <section className="aa-section aa-wrap">
+          <div className="aa-prose">
+            <div className="aa-kicker">Aarna Infra Developers</div>
+            <h2>Real estate services in Hyderabad.</h2>
+
+            <p>
+              Aarna Infra Developers offers real estate services designed to
+              help buyers navigate the property market in Hyderabad with
+              clarity. Our services include property appraisal and valuation
+              support, access to premium quality RERA registered projects,
+              customer support through the buying process and in-house
+              maintenance assistance for property owners.
+            </p>
+
+            <p>
+              Whether you are exploring open plots in growth corridors like
+              Shadnagar, Kothur, Kadthal, Kollur, Mokila or Tellapur, or
+              comparing villas and apartments closer to the city, our team aims
+              to provide the information and coordination you need to make a
+              well-informed decision.
+            </p>
+
+            <h3>Property appraisal and valuation support</h3>
+
+            <p>
+              Property appraisal helps you understand whether the asking price
+              of a plot, villa or apartment aligns with the local market. Our
+              appraisal support reviews location, connectivity, infrastructure,
+              applicable approvals and comparable pricing to give you a clearer
+              picture before you negotiate or book.
+            </p>
+
+            <p>
+              This is guidance to support your decision-making and does not
+              replace a formal valuation report from a licensed valuer. For any
+              purchase, we encourage buyers to conduct independent research and
+              review all relevant documents.
+            </p>
+
+            <h3>Premium quality projects and RERA registered properties</h3>
+
+            <p>
+              We list projects with RERA registration where applicable and
+              present available project details so you can compare layout
+              features, amenities, location potential and pricing. RERA
+              registration supports buyer protection and clearer project
+              accountability, and buyers should always confirm the registration
+              details for the specific project they are considering.
+            </p>
+
+            <p>
+              Our property categories include residential open plots, villa
+              plots, gated-community plots, apartments, independent houses and
+              farmland. Each category has different documentation and approval
+              requirements, and we can help coordinate the information you need
+              to review.
+            </p>
+
+            <h3>Customer support throughout your property search</h3>
+
+            <p>
+              Our customer support covers project enquiries, price sheet
+              sharing, site visit coordination, documentation guidance and
+              post-booking assistance. We aim to keep the process straightforward
+              so you can move at your own pace without pressure to decide before
+              you are ready.
+            </p>
+
+            <p>
+              Site visits are a key part of the process. Seeing the layout,
+              surrounding infrastructure and access roads in person helps you
+              compare projects more realistically than reviewing photos alone.
+              Our team can coordinate visit schedules based on your preferred
+              dates and locations.
+            </p>
+
+            <h3>Property maintenance assistance</h3>
+
+            <p>
+              An in-house maintenance team can support property improvements
+              and specification requirements after purchase. This is useful
+              for plot owners planning construction and for villa owners
+              managing ongoing upkeep. Support can include coordination on
+              improvement specifications and local vendor guidance.
+            </p>
+
+            <h3>Documentation and legal review guidance</h3>
+
+            <p>
+              Documentation is a critical part of any property purchase. Buyers
+              should review the sale deed, mother deed, encumbrance
+              certificate, revenue records, approved layout plan, RERA
+              registration where applicable and any project-specific documents
+              before proceeding. We can help coordinate the information you
+              need, but independent legal review by a qualified professional is
+              always recommended.
+            </p>
+
+            <h3>Home loan and EMI assistance</h3>
+
+            <p>
+              Several banks and housing finance companies offer plot loans and
+              home loans for approved projects. We can help coordinate
+              information with lenders, but loan eligibility, funding
+              percentage and approval terms should be confirmed directly with
+              your preferred lender.
+            </p>
+
+            <h3>NRI and out-of-state buyer services</h3>
+
+            <p>
+              Many NRI and out-of-state buyers explore property in Hyderabad
+              remotely. In such cases, it helps to coordinate site visits
+              through a trusted contact, request documented project information
+              and have documents reviewed by a legal professional in India
+              before proceeding. Our team can share project details and
+              coordinate site visits to support your property search.
+            </p>
+
+            <h3>Choosing the right real estate service in Hyderabad</h3>
+
+            <p>
+              When comparing real estate services, look for clear project
+              information, transparent pricing, documentation guidance and
+              responsive support. Local market experience and familiarity with
+              approvals and growth corridors also help. Buyers should avoid
+              relying solely on promotional claims and should verify the
+              specific details of each property independently.
+            </p>
+
+            <h3>Contact Aarna Infra Developers</h3>
+
+            <p>
+              Looking for property information or real estate services in
+              Hyderabad? Contact Aarna Infra Developers to enquire about
+              listed projects, request further details or arrange a site visit
+              with our team.
+            </p>
+
+            <p>
+              Message us on WhatsApp or visit our{" "}
+              <Link href="/contact">contact page</Link> to get in touch.
+            </p>
+          </div>
+        </section>
+
+        {/* CALL TO ACTION */}
+        <section className="aa-contact">
+          <div className="aa-wrap aa-contact-grid">
+            <div>
+              <h2>Ready to explore our services?</h2>
+              <p>
+                Contact our team to discuss available property options, request
+                project details or arrange a site visit.
+              </p>
+            </div>
+            <div className="aa-actions">
+              <Link className="aa-btn" href="/contact">
+                Book a site visit ↗
+              </Link>
               <a
+                className="aa-btn aa-outline"
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
               >
-                Chat on WhatsApp
+                WhatsApp us ↗
               </a>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </div>
+    </div>
   );
 }

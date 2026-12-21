@@ -8,24 +8,24 @@ const pageUrl = `${siteUrl}/projects/Green-Meadows`;
 
 const images = [
   {
-    src: "/assets/img/projects/openplots/Green-Meadows-1.jpg",
-    alt: "Green Meadows entrance arch in Balanagar Town",
+    src: "/img/green-meadows/image-1.jpg",
+    alt: "Green Meadows project view in Balanagar Town",
   },
   {
-    src: "/assets/img/projects/openplots/Green-Meadows-2.jpg",
+    src: "/img/green-meadows/image-2.jpg",
     alt: "Green Meadows 80 feet CC road",
   },
   {
-    src: "/assets/img/projects/openplots/Green-Meadows-3.jpg",
+    src: "/img/green-meadows/image-3.jpg",
     alt: "Green Meadows open plots near Shadnagar",
   },
   {
-    src: "/assets/img/projects/openplots/Green-Meadows-4.jpg",
-    alt: "Green Meadows landscaped park",
+    src: "/img/green-meadows/image-4.jpg",
+    alt: "Green Meadows landscaped view",
   },
   {
-    src: "/assets/img/projects/openplots/Green-Meadows-5.jpg",
-    alt: "Green Meadows open plots layout",
+    src: "/img/green-meadows/image-5.jpg",
+    alt: "Green Meadows project layout",
   },
 ];
 
@@ -34,11 +34,10 @@ const summary = [
   ["Landmark", "Beside RRR, Shadnagar"],
   ["Project Type", "Luxury Villa Open Plots"],
   ["Approval Details", "DTCP (MUDA) and TG RERA listed"],
-  ["DTCP LP Number", "LP/GP/204883/0017/2024"],
+  ["DTCP LP Number", "398091/LP/GP/204883/0017/2024"],
   ["TG RERA Number", "P01400008728"],
-  ["Plot Sizes", "200–1,000 Sq. Yds."],
+  ["Plot Sizes", "200–500 Sq. Yds."],
   ["Road Widths", "80 ft and 60 ft CC Roads"],
-  ["Starting Price", "₹18,999 per Sq. Yd."],
   ["Bank Loan", "Available, subject to lender approval"],
 ];
 
@@ -81,15 +80,11 @@ const faqs = [
   },
   {
     q: "What plot sizes are available?",
-    a: "The supplied project details list villa open plots ranging from 200 to 1,000 square yards.",
-  },
-  {
-    q: "What is the price of Green Meadows plots?",
-    a: "The listed starting price is ₹18,999 per square yard. Contact the developer to confirm current pricing, availability and additional charges.",
+    a: "The supplied project details list villa open plots ranging from 200 to 500 square yards.",
   },
   {
     q: "What are the approval numbers?",
-    a: "The supplied details list DTCP (MUDA) LP No. LP/GP/204883/0017/2024 and TG RERA Registration No. P01400008728. Buyers should independently verify their current validity.",
+    a: "The supplied details list DTCP (MUDA) LP No. 398091/LP/GP/204883/0017/2024 and TG RERA Registration No. P01400008728. Buyers should independently verify their current validity.",
   },
   {
     q: "Are bank loans available?",
@@ -105,7 +100,7 @@ const faqs = [
   },
   {
     q: "How can I arrange a site visit?",
-    a: "Call or WhatsApp Aarna Infra Developers at +91 99593 54255 to enquire about availability and arrange a site visit.",
+    a: "Call or WhatsApp Aarna Infra Developers via our Contact page to enquire about availability and arrange a site visit.",
   },
 ];
 
@@ -150,7 +145,7 @@ export const metadata: Metadata = {
     title: "Green Meadows – Open Plots in Balanagar",
     description:
       "Explore Green Meadows project details, amenities and location near Shadnagar.",
-    images: [`${siteUrl}${images[0].src}`],
+    images: ["/img/green-meadows/image-1.jpg"],
   },
   robots: {
     index: true,
@@ -217,7 +212,7 @@ export default function GreenMeadowsPage() {
   return (
     <main
       id="top"
-      className="overflow-hidden bg-[#F7F6F2] text-black"
+      className="overflow-hidden bg-[#F9F6EF] text-[#292321]"
     >
       {schemas.map((schema, index) => (
         <script
@@ -231,36 +226,32 @@ export default function GreenMeadowsPage() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pb-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </span>
 
-            <p className="mb-3 mt-7 text-sm font-semibold uppercase tracking-[0.16em] text-black/60">
+            <p className="mb-3 mt-7 text-sm font-semibold uppercase tracking-[0.16em] text-[#857A70]">
               Villa Open Plots · Balanagar Town
             </p>
 
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
               Green Meadows
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 Open Plots in Balanagar
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/75 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Explore luxury villa open plots in Balanagar Town near
               Shadnagar. The supplied project details list plots from
-              200 to 1,000 square yards, 80 ft and 60 ft CC roads,
+              200 to 500 square yards, 80 ft and 60 ft CC roads,
               underground drainage and landscaped amenities.
-            </p>
-
-            <p className="mt-4 text-xl font-extrabold text-[#800000] sm:text-2xl">
-              Starting from ₹18,999 / Sq. Yd.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -268,34 +259,34 @@ export default function GreenMeadowsPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#780202]"
               >
                 Contact on WhatsApp ↗
               </a>
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
             </div>
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-black/50"
+              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
-              <Link href="/" className="hover:text-[#800000]">Home</Link>
+              <Link href="/" className="hover:text-[#780202]">Home</Link>
               <span>/</span>
-              <Link href="/projects" className="hover:text-[#800000]">Projects</Link>
+              <Link href="/projects" className="hover:text-[#780202]">Projects</Link>
               <span>/</span>
-              <Link href="/openplots" className="hover:text-[#800000]">Open Plots</Link>
+              <Link href="/openplots" className="hover:text-[#780202]">Open Plots</Link>
               <span>/</span>
-              <span className="text-[#800000]">Green Meadows</span>
+              <span className="text-[#780202]">Green Meadows</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl">
               <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
@@ -309,7 +300,7 @@ export default function GreenMeadowsPage() {
                 />
               </div>
               <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/20 bg-black/60 p-5 text-white backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   Featured Project
                 </p>
                 <p className="mt-2 text-2xl font-extrabold">
@@ -320,30 +311,30 @@ export default function GreenMeadowsPage() {
                 </p>
               </div>
             </div>
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
       </section>
 
-      <div className="h-1 bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+      <div className="h-1 bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
 
       {/* STATS */}
       <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm md:grid-cols-4">
           {[
-            ["200–1,000", "Sq. Yds. Plot Sizes"],
+            ["200–500", "Sq. Yds. Plot Sizes"],
             ["MUDA / DTCP", "Approval Details Listed"],
-            ["₹18,999", "Starting Price / Sq. Yd."],
+            ["Bank Loan", "Available"],
             ["80 ft / 60 ft", "CC Road Widths"],
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-b border-r border-black/10 px-4 py-6 text-center transition last:border-r-0 hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 md:border-b-0"
+              className="border-b border-r border-black/10 px-4 py-6 text-center transition last:border-r-0 hover:bg-[#B59054]/20 sm:px-6 sm:py-8 md:border-b-0"
             >
-              <p className="text-lg font-black text-[#800000] sm:text-2xl">
+              <p className="text-lg font-black text-[#780202] sm:text-2xl">
                 {value}
               </p>
-              <p className="mt-2 text-xs leading-5 text-black/65 sm:text-sm">
+              <p className="mt-2 text-xs leading-5 text-[#857A70] sm:text-sm">
                 {label}
               </p>
             </div>
@@ -354,10 +345,10 @@ export default function GreenMeadowsPage() {
       {/* GALLERY AND SUMMARY */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-24">
         <div>
-          <h2 className="text-3xl font-extrabold text-[#800000] sm:text-4xl">
+          <h2 className="text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Explore Green Meadows
           </h2>
-          <p className="mt-3 text-sm text-black/60 sm:text-base">
+          <p className="mt-3 text-sm text-[#857A70] sm:text-base">
             View the supplied project images.
           </p>
 
@@ -392,7 +383,7 @@ export default function GreenMeadowsPage() {
         </div>
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Quick Summary
           </p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
@@ -409,7 +400,7 @@ export default function GreenMeadowsPage() {
                     : ""
                 }`}
               >
-                <strong className="text-sm text-black/60">{label}</strong>
+                <strong className="text-sm text-[#857A70]">{label}</strong>
                 <span className="break-words text-sm font-semibold sm:text-base">
                   {value}
                 </span>
@@ -418,10 +409,10 @@ export default function GreenMeadowsPage() {
           </div>
 
           <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
-            <h3 className="text-xl font-extrabold text-[#800000] sm:text-2xl">
+            <h3 className="text-xl font-extrabold text-[#292321] sm:text-2xl">
               Project Description
             </h3>
-            <div className="mt-4 space-y-4 text-sm leading-7 text-black/75 sm:text-base sm:leading-8">
+            <div className="mt-4 space-y-4 text-sm leading-7 text-[#5D554F] sm:text-base sm:leading-8">
               <p>
                 Green Meadows by Aarna Infra Developers offers luxury
                 villa open plots in Balanagar Town near Shadnagar,
@@ -429,18 +420,17 @@ export default function GreenMeadowsPage() {
               </p>
               <p>
                 The supplied project information lists plot sizes from
-                200 to 1,000 square yards, with a starting price of
-                ₹18,999 per square yard. The layout includes 80 ft and
+                200 to 500 square yards. The layout includes 80 ft and
                 60 ft CC roads, underground drainage, water connections,
                 avenue plantations and LED streetlights.
               </p>
               <p>
                 Additional listed amenities include a landscaped walking
-                track, children's play area, security, footpaths and
+                track, children&apos;s play area, security, footpaths and
                 rainwater harvesting pits.
               </p>
-              <p className="font-semibold text-[#800000]">
-                Confirm current prices, availability, approvals and
+              <p className="font-semibold text-[#780202]">
+                Confirm availability, approvals and
                 property title before purchasing.
               </p>
             </div>
@@ -451,13 +441,13 @@ export default function GreenMeadowsPage() {
       {/* AMENITIES */}
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Facilities
           </p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
             Project Amenities
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
             Infrastructure and amenities listed in the supplied
             Green Meadows project information.
           </p>
@@ -466,9 +456,9 @@ export default function GreenMeadowsPage() {
             {amenities.map((amenity, index) => (
               <div
                 key={amenity}
-                className="flex items-center gap-4 rounded-xl border border-black/10 bg-[#F7F6F2] p-4 transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
+                className="flex items-center gap-4 rounded-xl border border-black/10 bg-[#F9F6EF] p-4 transition hover:-translate-y-0.5 hover:border-[#780202]/30 hover:shadow-md"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-sm font-black text-[#800000]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-sm font-black text-[#780202]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-sm font-semibold sm:text-base">
@@ -482,13 +472,13 @@ export default function GreenMeadowsPage() {
 
       {/* LOCATION HIGHLIGHTS */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Connectivity
         </p>
         <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
           Location Highlights
         </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65 sm:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
           Schools, healthcare facilities, offices, restaurants and
           transport connections listed near the project.
         </p>
@@ -497,22 +487,22 @@ export default function GreenMeadowsPage() {
           {highlights.map(([name, distance]) => (
             <div
               key={name}
-              className="flex items-start gap-4 rounded-xl border border-black/10 bg-white p-4 transition hover:border-[#800000]/30 hover:shadow-sm"
+              className="flex items-start gap-4 rounded-xl border border-black/10 bg-white p-4 transition hover:border-[#780202]/30 hover:shadow-sm"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/40 text-lg text-[#800000]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-forest-border bg-forest-soft text-lg font-bold text-forest">
                 ✓
               </span>
               <div>
                 <p className="font-bold">{name}</p>
-                <p className="mt-1 text-sm text-black/60">{distance}</p>
+                <p className="mt-1 text-sm text-[#857A70]">{distance}</p>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-6 rounded-2xl border border-black/10 bg-white p-5">
-          <h3 className="font-bold text-[#800000]">Travel Information</h3>
-          <p className="mt-2 text-sm leading-7 text-black/70">
+          <h3 className="font-bold text-[#292321]">Travel Information</h3>
+          <p className="mt-2 text-sm leading-7 text-[#5D554F]">
             The supplied project details estimate approximately 60 minutes
             to HITEC City and 40–45 minutes to Rajiv Gandhi International
             Airport. Actual journey times may vary with traffic and route.
@@ -523,17 +513,17 @@ export default function GreenMeadowsPage() {
       {/* PROJECT LAYOUT AND MAP */}
       <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-3xl font-extrabold text-[#800000] sm:text-4xl">
+          <h2 className="text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Project Layout & Location
           </h2>
-          <p className="mt-3 text-sm text-black/60 sm:text-base">
+          <p className="mt-3 text-sm text-[#857A70] sm:text-base">
             Review the available layout image and explore the general
             Balanagar area on the map.
           </p>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#F7F6F2]">
-              <div className="border-b border-black/10 px-5 py-4 font-bold text-[#800000]">
+            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#F9F6EF]">
+              <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
                 Green Meadows Layout
               </div>
               <div className="relative min-h-[300px] bg-white sm:h-[440px]">
@@ -548,7 +538,7 @@ export default function GreenMeadowsPage() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-black/10">
-              <div className="border-b border-black/10 px-5 py-4 font-bold text-[#800000]">
+              <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
                 Balanagar Location Map
               </div>
               <iframe
@@ -570,14 +560,14 @@ export default function GreenMeadowsPage() {
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Answers
             </p>
             <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
               Frequently Asked Questions
             </h2>
-            <p className="mt-4 text-sm leading-7 text-black/65 sm:text-base">
-              Common questions about Green Meadows plots, pricing,
+            <p className="mt-4 text-sm leading-7 text-[#857A70] sm:text-base">
+              Common questions about Green Meadows plots,
               approvals and amenities.
             </p>
           </div>
@@ -589,13 +579,13 @@ export default function GreenMeadowsPage() {
                 open={index === 0}
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#800000]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#780202]">
                   <span>{faq.q}</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-xl transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4ECDD] text-xl transition group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-sm leading-7 text-black/70">
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">
                   {faq.a}
                 </p>
               </details>
@@ -606,19 +596,19 @@ export default function GreenMeadowsPage() {
 
       {/* CONTACT CTA */}
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#800000] px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#B59054]">
                 Aarna Infra Developers
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl text-white">
                 Interested in Green Meadows?
               </h2>
               <p className="mt-4 leading-7 text-white/80">
-                Contact our team to enquire about current pricing,
+                Contact our team to enquire about
                 plot availability, documentation and site visits.
               </p>
             </div>
@@ -626,15 +616,15 @@ export default function GreenMeadowsPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#C9DCC4]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#D4B57E]"
               >
-                Call 99593 54255
+                Call Our Team
               </a>
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-[#780202]"
               >
                 WhatsApp Enquiry
               </a>
@@ -651,50 +641,30 @@ export default function GreenMeadowsPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link
             href="/apartments"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Apartments
           </Link>
           <span
             aria-current="page"
-            className="rounded-full bg-[#800000] px-5 py-2.5 text-sm font-bold text-white"
+            className="rounded-full bg-[#780202] px-5 py-2.5 text-sm font-bold text-white"
           >
             Open Plots
           </span>
           <Link
             href="/farmlands"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Farm Lands
           </Link>
           <Link
             href="/villas-houses"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Villas & Houses
           </Link>
         </div>
       </nav>
-
-      {/* FLOATING CONTACT BUTTONS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-xs font-extrabold text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
     </main>
   );
 }

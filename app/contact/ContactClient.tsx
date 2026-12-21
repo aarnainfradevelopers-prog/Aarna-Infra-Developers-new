@@ -1,38 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Montserrat } from "next/font/google";
 import ContactForm from "./ContactForm";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-type PopupType = "callback" | "enquiry" | null;
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/contact`;
-
-const projectOptions = [
-  "Yuva Park",
-  "Magadha",
-  "Karthikeya Green County",
-  "Golden City",
-  "Golden Terra",
-  "Golden Valley",
-  "Green Meadows",
-  "GNR Vasavi Nirvana",
-  "Myscape Songs Of The Sun",
-  "Prestige Spring Heights",
-  "The Prestige City",
-  "Godrej Madison Avenue",
-  "SLN Sundaram Palm Villas",
-  "Oxy Flora",
-  "Golden Farm",
-];
 
 const HIGHLIGHTS = [
   { value: "24–48 Hrs", label: "Response Time" },
@@ -84,9 +56,6 @@ const FAQS = [
   },
 ];
 
-const inputClass =
-  "w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-black outline-none transition placeholder:text-black/40 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/20";
-
 declare global {
   interface Window {
     gtag?: (
@@ -112,7 +81,6 @@ export default function ContactClient() {
     image: `${siteUrl}/assets/img/Logo.jpg`,
     telephone: "+91-9959354255",
     email: "info@aarnainfradevelopers.com",
-    priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
       streetAddress: "#101, Road No: 10, Kakatiya Hills, Madhapur",
@@ -227,7 +195,7 @@ export default function ContactClient() {
 
   return (
     <main
-      className={`${montserrat.className} overflow-hidden bg-[#F7F6F2] text-black`}
+      className={`overflow-hidden bg-[#F9F6EF] text-[#292321]`}
     >
       {schemas.map((schema, index) => (
         <script
@@ -241,28 +209,28 @@ export default function ContactClient() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#857A70]">
               We&apos;re Here to Help
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-black sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#292321] sm:text-4xl md:text-5xl lg:text-5xl">
               Contact Us
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 Aarna Infra Developers
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Contact Aarna Infra Developers for premium residential plots,
               apartments, villas and real estate projects in Hyderabad. Our
               team is available to answer your questions, arrange site visits
@@ -272,7 +240,7 @@ export default function ContactClient() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#780202]"
               >
                 <span aria-hidden="true">☎</span>
                 Call 9959354255
@@ -282,7 +250,7 @@ export default function ContactClient() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-7 py-3 font-semibold text-black transition hover:border-[#800000] hover:text-[#800000]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-maroon bg-maroon px-7 py-3 font-semibold text-white transition hover:border-maroon-dark hover:bg-maroon-dark"
               >
                 Chat on WhatsApp
               </a>
@@ -290,29 +258,29 @@ export default function ContactClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
+              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
+              <Link href="/" className="transition hover:text-[#780202]">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#800000]">Contact</span>
+              <span className="text-[#780202]">Contact</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <img
-                src="/img/aarna-infra-developers-contact-us.png"
-                alt="Contact Aarna Infra Developers for property in Hyderabad"
+                src="/img/contact-consultation.jpg"
+                alt="Property consultation at Aarna Infra Developers Madhapur office, Hyderabad"
                 className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
                 fetchPriority="high"
               />
 
              <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
     Madhapur Office
   </p>
 
@@ -326,11 +294,11 @@ export default function ContactClient() {
 </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
       </section>
 
       {/* HIGHLIGHTS */}
@@ -339,14 +307,14 @@ export default function ContactClient() {
           {HIGHLIGHTS.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
-              <p className="text-xl font-black tracking-tight text-[#800000] sm:text-2xl">
+              <p className="text-xl font-black tracking-tight text-[#780202] sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-black/70 sm:text-sm">
+              <p className="mt-2 text-xs font-medium leading-5 text-[#5D554F] sm:text-sm">
                 {item.label}
               </p>
             </div>
@@ -358,87 +326,87 @@ export default function ContactClient() {
       <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Get in Touch
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Ways to Reach Us
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Choose the contact method that works best for you — call, email,
               visit our office or message us on WhatsApp.
             </p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C9DCC4] text-2xl text-[#800000]">
+            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl text-[#780202]">
                 ⌖
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#800000]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#292321]">
                 Our Address
               </h3>
-              <p className="mt-2 text-sm leading-6 text-black/70">
+              <p className="mt-2 text-sm leading-6 text-[#5D554F]">
                 #101, Road No: 10, Kakatiya Hills, Madhapur, Hyderabad –
                 500081, Telangana
               </p>
             </article>
 
-            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C9DCC4] text-2xl text-[#800000]">
+            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl text-[#780202]">
                 ✉
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#800000]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#292321]">
                 Email Us
               </h3>
               <a
                 href="mailto:info@aarnainfradevelopers.com"
-                className="mt-2 inline-block break-all text-sm text-black/70 hover:text-[#800000]"
+                className="mt-2 inline-block break-all text-sm text-[#5D554F] hover:text-[#780202]"
               >
                 info@aarnainfradevelopers.com
               </a>
             </article>
 
-            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C9DCC4] text-2xl text-[#800000]">
+            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl text-[#780202]">
                 ☎
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#800000]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#292321]">
                 Call Us
               </h3>
               <div className="mt-2 space-y-1 text-sm">
                 <a
                   href="tel:+917337317289"
-                  className="block text-black/70 hover:text-[#800000]"
+                  className="block text-[#5D554F] hover:text-[#780202]"
                 >
                   7337317289
                 </a>
                 <a
                   href="tel:+919959354255"
-                  className="block text-black/70 hover:text-[#800000]"
+                  className="block text-[#5D554F] hover:text-[#780202]"
                 >
                   9959354255
                 </a>
               </div>
             </article>
 
-            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#800000]/30 hover:shadow-xl">
+            <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366] text-2xl text-white">
                 ◉
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-[#800000]">
+              <h3 className="mt-4 text-lg font-extrabold text-[#292321]">
                 WhatsApp Us
               </h3>
-              <p className="mt-2 text-sm text-black/70">
+              <p className="mt-2 text-sm text-[#5D554F]">
                 Have a property enquiry?
               </p>
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block font-semibold text-[#800000] hover:underline"
+                className="mt-3 inline-block font-semibold text-[#780202] hover:underline"
               >
                 Start a conversation
               </a>
@@ -453,15 +421,15 @@ export default function ContactClient() {
     {/* Google Maps */}
     <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
       <div className="border-b border-black/10 p-6">
-        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
           Visit Us
         </p>
 
-        <h2 className="mt-3 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+        <h2 className="mt-3 text-2xl font-extrabold text-[#292321] sm:text-3xl">
           Find Us on the Map
         </h2>
 
-        <p className="mt-2 text-sm text-black/60">
+        <p className="mt-2 text-sm text-[#857A70]">
           View our office location in Madhapur, Hyderabad.
         </p>
       </div>
@@ -478,15 +446,15 @@ export default function ContactClient() {
 
     {/* Contact Form */}
     <div className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10">
-      <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+      <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
         Send a Message
       </p>
 
-      <h2 className="mt-3 text-2xl font-extrabold text-[#800000] sm:text-3xl">
+      <h2 className="mt-3 text-2xl font-extrabold text-[#292321] sm:text-3xl">
         Send Us a Message
       </h2>
 
-      <p className="mt-2 text-sm leading-6 text-black/60">
+      <p className="mt-2 text-sm leading-6 text-[#857A70]">
         Fill out the form and our team will get back to you within 24–48
         hours.
       </p>
@@ -505,15 +473,15 @@ export default function ContactClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Contact Guide
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Contact Aarna Infra Developers in Hyderabad
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-black/80">
+            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 If you are looking for residential open plots, villas,
                 apartments or farmland in Hyderabad and nearby areas, our team
@@ -527,21 +495,21 @@ export default function ContactClient() {
                 You can reach us by phone at{" "}
                 <a
                   href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   +91 99593 54255
                 </a>{" "}
                 or{" "}
                 <a
                   href="tel:+917337317289"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   +91 73373 17289
                 </a>
                 , email{" "}
                 <a
                   href="mailto:info@aarnainfradevelopers.com"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   info@aarnainfradevelopers.com
                 </a>
@@ -550,7 +518,7 @@ export default function ContactClient() {
                 enquiries within 24–48 hours.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Our Office in Madhapur, Hyderabad
               </h3>
 
@@ -568,7 +536,7 @@ export default function ContactClient() {
                 is available and prepare the project documents you need.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 What Our Team Can Help With
               </h3>
 
@@ -604,7 +572,7 @@ export default function ContactClient() {
                 </li>
               </ul>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Locations We Serve
               </h3>
 
@@ -617,7 +585,7 @@ export default function ContactClient() {
                 area.
               </p>
 
-              <h3 className="pt-4 text-xl font-bold text-[#800000] sm:text-2xl">
+              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
                 Prefer WhatsApp or a Callback?
               </h3>
 
@@ -633,7 +601,7 @@ export default function ContactClient() {
                 For urgent enquiries, calling us directly at{" "}
                 <a
                   href="tel:+919959354255"
-                  className="font-bold text-[#800000] underline underline-offset-4"
+                  className="font-bold text-[#780202] underline underline-offset-4"
                 >
                   +91 99593 54255
                 </a>{" "}
@@ -648,15 +616,15 @@ export default function ContactClient() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Contact FAQs
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Quick answers to common questions about reaching our team,
               office hours and site visits.
             </p>
@@ -669,14 +637,14 @@ export default function ContactClient() {
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
                 open={i === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000] marker:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#292321] marker:hidden">
                   <span>{f.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-lg font-bold text-[#285641] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-4 text-sm leading-7 text-black/80">{f.a}</p>
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">{f.a}</p>
               </details>
             ))}
           </div>
@@ -686,20 +654,20 @@ export default function ContactClient() {
       {/* CTA */}
      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
   <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-    <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-    <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+    <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+    <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
     <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
       <div className="max-w-2xl">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Let&apos;s Find Your Perfect Property
         </p>
 
-        <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+        <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
           Ready to Talk Property?
         </h2>
 
-        <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
+        <p className="mt-5 max-w-xl leading-7 text-[#5D554F] sm:text-lg">
           Speak with our team about residential plots, apartments,
           villas and other real estate projects in Hyderabad.
         </p>
@@ -710,7 +678,7 @@ export default function ContactClient() {
           href="https://wa.me/919959354255?text=Hello%2C%20I%20would%20like%20to%20request%20a%20callback%20about%20your%20properties."
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9DCC4] px-7 py-3 text-center font-extrabold text-white transition hover:-translate-y-1 hover:bg-white"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 text-center font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
         >
           Request a Call Back
         </a>
@@ -719,7 +687,7 @@ export default function ContactClient() {
           href="https://wa.me/919959354255?text=Hello%2C%20I%20am%20interested%20in%20your%20real%20estate%20projects%20in%20Hyderabad.%20Please%20share%20the%20details."
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 text-center font-bold text-[#800000] transition hover:border-[#800000] hover:bg-white hover:text-white"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 text-center font-bold text-[#780202] transition hover:border-[#780202] hover:bg-[#780202] hover:text-white"
         >
           Enquire Now
         </a>

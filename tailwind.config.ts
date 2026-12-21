@@ -5,55 +5,51 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // PRIMARY: Sage Green (Nature, Growth, Trust)
-        sage: {
-          DEFAULT: '#C9DCC4',
-          primary: '#C9DCC4',
-          light: '#D9E8D5',
-          dark: '#B3C9AD',
-          soft: '#E8F3E5',
-          text: '#5F7C5A',
+        // LIMESTONE & OLIVE PALETTE
+        paper: '#fffdfa',
+        ivory: '#f5f1e9',
+        sage: '#e5e9e0',
+        olive: {
+          DEFAULT: '#405448',
+          dark: '#304237',
         },
+        ink: '#28332d',
+        muted: '#5c6860',
+        bronze: '#aa8961',
+        maroon: '#751d32',
+        line: '#ddd8ce',
         
-        // NEUTRAL: Clean & Professional
-        ivory: { DEFAULT: '#F9F6EF', light: '#FDFCF9', dark: '#F3EFE5' },
-        pearl: '#FFFFFF',
-        cloud: '#F3F4F6',
-        
-        // EARTH TONES: Warm & Trustworthy
-        earth: {
-          brown: '#8B7355',
-          beige: '#D4C5B9',
-          stone: '#9CA3AF',
+        // SEMANTIC ALIASES
+        brand: '#405448',
+        accent: '#aa8961',
+
+        // LEGACY ALIASES — map older page classes onto the Limestone & Olive palette
+        pearl: '#fffdfa',
+        forest: {
+          DEFAULT: '#405448',
+          light: '#5c6f63',
+          soft: '#e5e9e0',
+          border: '#c9d2c6',
         },
-        
-        // MAROON: Minimal Use (Critical CTAs Only)
-        maroon: { DEFAULT: '#731D30', light: '#8B2642', dark: '#5A1726' },
-        
-        // Legacy compatibility
-        gold: { DEFAULT: '#C9DCC4', light: '#D9E8D5', dark: '#B3C9AD' },
-        brand: { DEFAULT: '#731D30', dark: '#5A1726' },
-        accent: { DEFAULT: '#C9DCC4', dark: '#B3C9AD' },
-        'sage-green': '#C9DCC4',
-        
-        // Text Colors
-        ink: '#000000',
-        body: '#333333',
-        light: '#F9F6EF',
-        muted: '#6B7280',
+        gold: {
+          DEFAULT: '#aa8961',
+          light: '#c4b294',
+          dark: '#8a6d47',
+          soft: '#e9e0d0',
+        },
       },
       fontFamily: {
-        sans:    ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        serif:   ['Lora', 'Georgia', 'serif'],
+        sans: ['Manrope', 'Arial', 'sans-serif'],
+        serif: ['Lora', 'Georgia', 'serif'],
         display: ['Lora', 'Georgia', 'serif'],
-        body:    ['Inter', 'system-ui', 'sans-serif'],
+        body: ['Manrope', 'Arial', 'sans-serif'],
       },
       boxShadow: {
-        btn: '0 2px 4px rgba(201,220,196,.2), 0 7px 13px -3px rgba(201,220,196,.15)',
-        card: '0 4px 20px rgba(201,220,196,.2)',
-        elevated: '0 10px 40px rgba(201,220,196,.25)',
-        natural: '0 4px 20px rgba(201,220,196,.2)',
-        sage: '0 0 20px rgba(201,220,196,.4)',
+        btn: '0 2px 8px rgba(64, 84, 72, 0.15)',
+        card: '0 4px 16px rgba(0, 0, 0, 0.06)',
+        elevated: '0 8px 32px rgba(0, 0, 0, 0.08)',
+        bronze: '0 4px 16px rgba(170, 137, 97, 0.2)',
+        gold: '0 4px 16px rgba(170, 137, 97, 0.2)',
       },
       keyframes: {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },

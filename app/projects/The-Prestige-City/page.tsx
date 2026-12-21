@@ -102,7 +102,7 @@ const faqs = [
   },
   {
     q: "How can I book a site visit?",
-    a: "Call +91 99593 54255 or contact Aarna Infra Developers through WhatsApp to enquire about a site visit.",
+    a: "Contact our team via our Contact page or contact Aarna Infra Developers through WhatsApp to enquire about a site visit.",
   },
 ];
 
@@ -124,7 +124,6 @@ export const metadata: Metadata = {
     "3.5 BHK apartments Hyderabad",
     "4 BHK flats Hyderabad",
     "5 BHK apartments Hyderabad",
-    "The Prestige City price",
     "The Prestige City master plan",
     "The Prestige City RERA P02400007209",
     "Prestige City 64 acres",
@@ -189,32 +188,32 @@ export default function ThePrestigeCityPage() {
   return (
     <main
       id="top"
-      className="overflow-hidden bg-[#F7F6F2] text-black"
+      className="overflow-hidden bg-[#F9F6EF] text-[#292321]"
     >
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
-        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+        <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+        <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#800000]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#800000] sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#800000]" />
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#857A70]">
               Residential Township · 64 Acres · 14 Towers
             </p>
 
             <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl lg:text-5xl">
               The Prestige City
-              <span className="mt-2 block text-[#800000]">
+              <span className="mt-2 block text-[#780202]">
                 Luxury Apartments in Hyderabad
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/80 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Explore the listed{" "}
               <strong>1 to 5 BHK apartment configurations</strong> in
               Rajendra Nagar, Hyderabad. The supplied project details
@@ -227,14 +226,14 @@ export default function ThePrestigeCityPage() {
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#C9DCC4]  px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#780202]"
               >
                 Contact on WhatsApp <span aria-hidden="true">↗</span>
               </a>
 
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-white hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/35 bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
                 Call for Details
               </a>
@@ -242,26 +241,26 @@ export default function ThePrestigeCityPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/50"
+              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
-              <Link href="/" className="transition hover:text-[#800000]">
+              <Link href="/" className="transition hover:text-[#780202]">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/projects" className="transition hover:text-[#800000]">
+              <Link href="/projects" className="transition hover:text-[#780202]">
                 Projects
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/apartments" className="transition hover:text-[#800000]">
+              <Link href="/apartments" className="transition hover:text-[#780202]">
                 Apartments
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#800000]">The Prestige City</span>
+              <span className="text-[#780202]">The Prestige City</span>
             </nav>
           </div>
 
           <div className="relative">
-            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#C9DCC4] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
+            <div className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-3xl border-l-4 border-t-4 border-[#B59054] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
 
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
               <div className="relative h-[300px] w-full sm:h-[430px] lg:h-[500px]">
@@ -288,7 +287,7 @@ export default function ThePrestigeCityPage() {
               </div>
 
               <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-7 sm:p-6">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9DCC4]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B59054]">
                   Featured Project
                 </p>
                 <p className="mt-2 text-xl font-bold sm:text-2xl">
@@ -300,11 +299,11 @@ export default function ThePrestigeCityPage() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#C9DCC4] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
+            <div className="absolute -bottom-5 -right-2 -z-10 h-28 w-28 rounded-2xl bg-[#B59054] sm:-bottom-7 sm:-right-5 sm:h-40 sm:w-40" />
           </div>
         </div>
 
-        <div className="h-1 w-full bg-gradient-to-r from-[#800000] via-[#C9DCC4] to-[#800000]" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
       </section>
 
       {/* PROJECT STATS */}
@@ -313,14 +312,14 @@ export default function ThePrestigeCityPage() {
           {stats.map((item, index) => (
             <div
               key={item.label}
-              className={`px-4 py-6 text-center transition hover:bg-[#C9DCC4]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
-              <p className="text-xl font-black tracking-tight text-[#800000] sm:text-2xl">
+              <p className="text-xl font-black tracking-tight text-[#780202] sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs font-medium leading-5 text-black/70 sm:text-sm">
+              <p className="mt-2 text-xs font-medium leading-5 text-[#5D554F] sm:text-sm">
                 {item.label}
               </p>
             </div>
@@ -352,17 +351,17 @@ export default function ThePrestigeCityPage() {
             ))}
           </div>
 
-          <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-black/40">
+          <p className="mt-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#292321]/40">
             ← Swipe / scroll to view gallery →
           </p>
         </div>
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
             Quick Summary
           </p>
 
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl">
             The Prestige City at a Glance
           </h2>
 
@@ -372,10 +371,10 @@ export default function ThePrestigeCityPage() {
                 key={item.label}
                 className="flex items-start justify-between gap-4 px-4 py-4 text-sm sm:px-6 sm:text-base"
               >
-                <strong className="font-bold text-black/70">
+                <strong className="font-bold text-[#5D554F]">
                   {item.label}
                 </strong>
-                <span className="max-w-[60%] text-right text-black/80">
+                <span className="max-w-[60%] text-right text-[#5D554F]">
                   {item.value}
                 </span>
               </li>
@@ -383,12 +382,12 @@ export default function ThePrestigeCityPage() {
           </ul>
 
           <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-xl font-extrabold text-[#800000] sm:text-2xl">
+            <h3 className="text-xl font-extrabold text-[#292321] sm:text-2xl">
               Project Description
             </h3>
 
-            <div className="mt-4 space-y-4 text-sm leading-7 text-black/80 sm:text-base sm:leading-8">
-              <p className="font-bold text-black">
+            <div className="mt-4 space-y-4 text-sm leading-7 text-[#5D554F] sm:text-base sm:leading-8">
+              <p className="font-bold text-[#292321]">
                 A 64-Acre Residential Township in Rajendra Nagar
               </p>
 
@@ -412,7 +411,7 @@ export default function ThePrestigeCityPage() {
                 schools, hospitals, and shopping facilities.
               </p>
 
-              <p className="font-bold text-[#800000]">
+              <p className="font-bold text-[#780202]">
                 The Prestige City — explore the project details and
                 enquire about current availability.
               </p>
@@ -425,15 +424,15 @@ export default function ThePrestigeCityPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Amenities
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl">
               Project Amenities
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#5D554F] sm:text-base">
               Explore the lifestyle and convenience amenities listed
               for this residential township.
             </p>
@@ -442,9 +441,9 @@ export default function ThePrestigeCityPage() {
               {amenities.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-black/80 shadow-sm transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
+                  className="flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-[#5D554F] shadow-sm transition hover:-translate-y-0.5 hover:border-[#780202]/30 hover:shadow-md"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/30 text-lg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B59054]/30 text-lg">
                     {item.icon}
                   </span>
                   {item.label}
@@ -454,15 +453,15 @@ export default function ThePrestigeCityPage() {
           </div>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Connectivity
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl">
               Location Highlights
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-black/70 sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#5D554F] sm:text-base">
               The supplied project source lists the following nearby
               locations and approximate travel times. Actual travel
               times may vary.
@@ -472,17 +471,17 @@ export default function ThePrestigeCityPage() {
               {highlights.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-start gap-3 rounded-xl border border-black/10 bg-white px-4 py-4 text-sm text-black/80 shadow-sm transition hover:-translate-y-0.5 hover:border-[#800000]/30 hover:shadow-md"
+                  className="flex items-start gap-3 rounded-xl border border-black/10 bg-white px-4 py-4 text-sm text-[#5D554F] shadow-sm transition hover:-translate-y-0.5 hover:border-[#780202]/30 hover:shadow-md"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4]/30 text-lg">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B59054]/30 text-lg">
                     {item.icon}
                   </span>
 
                   <span>
-                    <strong className="block font-bold text-black">
+                    <strong className="block font-bold text-[#292321]">
                       {item.label}
                     </strong>
-                    <span className="mt-1 block text-black/60">
+                    <span className="mt-1 block text-[#857A70]">
                       {item.time}
                     </span>
                   </span>
@@ -497,15 +496,15 @@ export default function ThePrestigeCityPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Explore
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Project Video, Master Plan &amp; Location
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               View the project video, review the master plan, and
               explore the listed project location.
             </p>
@@ -513,7 +512,7 @@ export default function ThePrestigeCityPage() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
-              <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
+              <div className="border-b border-[#B59054]/30 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#8E6E3B]">
                 Project Video
               </div>
 
@@ -530,7 +529,7 @@ export default function ThePrestigeCityPage() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
-              <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
+              <div className="border-b border-[#B59054]/30 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#8E6E3B]">
                 Master Plan
               </div>
 
@@ -546,7 +545,7 @@ export default function ThePrestigeCityPage() {
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm lg:col-span-2">
-              <div className="border-b border-black/10 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#800000]">
+              <div className="border-b border-[#B59054]/30 px-5 py-3 text-sm font-bold uppercase tracking-wider text-[#8E6E3B]">
                 Location on Map
               </div>
 
@@ -569,15 +568,15 @@ export default function ThePrestigeCityPage() {
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#800000]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
 
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#800000] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
               Frequently Asked Questions
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">
               Common questions about The Prestige City, apartment
               configurations, amenities, and site visits.
             </p>
@@ -590,15 +589,15 @@ export default function ThePrestigeCityPage() {
                 className="group rounded-2xl border border-black/10 bg-white px-5 py-4 sm:px-6 sm:py-5"
                 open={index === 0}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#800000]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-[#292321]">
                   <span>{faq.q}</span>
 
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C9DCC4] text-lg font-black text-[#800000] transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-lg font-bold text-[#285641] transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-4 text-sm leading-7 text-black/80">
+                <p className="mt-4 text-sm leading-7 text-[#5D554F]">
                   {faq.a}
                 </p>
               </details>
@@ -610,20 +609,20 @@ export default function ThePrestigeCityPage() {
       {/* CONTACT CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#800000]/10 sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#C9DCC4]/20 blur-3xl" />
+          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
+          <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#800000]">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
                 Aarna Infra Developers
               </p>
 
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#800000] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
                 Interested in The Prestige City?
               </h2>
 
-              <p className="mt-5 max-w-xl leading-7 text-black/70 sm:text-lg">
+              <p className="mt-5 max-w-xl leading-7 text-[#5D554F] sm:text-lg">
                 Contact our team to enquire about current pricing,
                 available apartment configurations, possession
                 schedules, and site visits.
@@ -633,16 +632,16 @@ export default function ThePrestigeCityPage() {
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
               <a
                 href="tel:+919959354255"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#800000] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-black"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#780202] px-7 py-3 font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
               >
-                ☎ Call 99593 54255
+                ☎ Call Our Team
               </a>
 
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#800000]/30 bg-white px-7 py-3 font-bold text-[#800000] transition hover:bg-[#800000] hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#780202]/30 bg-white px-7 py-3 font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
               >
                 Chat on WhatsApp
               </a>
@@ -659,54 +658,33 @@ export default function ThePrestigeCityPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
           <span
             aria-current="page"
-            className="rounded-full bg-[#800000] px-5 py-2.5 text-sm font-bold text-white"
+            className="rounded-full bg-[#780202] px-5 py-2.5 text-sm font-bold text-white"
           >
             Apartments
           </span>
 
           <Link
             href="/openplots"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Open Plots
           </Link>
 
           <Link
             href="/farmlands"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Farm Lands
           </Link>
 
           <Link
             href="/villas-houses"
-            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#800000] hover:text-[#800000]"
+            className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-semibold transition hover:border-[#780202] hover:text-[#780202]"
           >
             Villas &amp; Houses
           </Link>
         </div>
       </nav>
-
-      {/* FLOATING CONTACT BUTTONS */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3 sm:bottom-7 sm:right-6">
-        <a
-          href="https://wa.me/919959354255"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contact Aarna Infra Developers on WhatsApp"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-sm font-extrabold text-white shadow-lg transition hover:scale-110"
-        >
-          WA
-        </a>
-
-        <a
-          href="tel:+919959354255"
-          aria-label="Call Aarna Infra Developers"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#800000] text-xl text-white shadow-lg transition hover:scale-110"
-        >
-          ☎
-        </a>
-      </div>
     </main>
   );
 }

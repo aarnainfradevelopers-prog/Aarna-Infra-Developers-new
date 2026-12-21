@@ -1,16 +1,20 @@
-// app/robots.ts
-import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://aarnainfradevelopers.com";
-
+import { MetadataRoute } from 'next'
+ 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/admin/"],
-    },
-    sitemap: `${BASE_URL}/sitemap.xml`,
-    host: BASE_URL,
-  };
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/_next/', '/private/'],
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/_next/'],
+      },
+    ],
+    sitemap: 'https://aarnainfradevelopers.com/sitemap.xml',
+    host: 'https://aarnainfradevelopers.com',
+  }
 }

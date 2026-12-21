@@ -2,13 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
-import { Montserrat } from "next/font/google";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 const projectOptions = [
   "Open Plots",
@@ -134,12 +127,11 @@ export default function ContactForm() {
   }
 
   const inputClasses =
-    "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#800000] focus:ring-2 focus:ring-[#800000]/20";
+    "w-full rounded-xl border border-gold/35 bg-pearl px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted focus:border-maroon focus:ring-2 focus:ring-gold/30";
 
   return (
-    <div className={`${montserrat.className} w-full`}>
+    <div className="w-full">
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        {/* Row 1: Name and Email - Side by side */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <input
@@ -172,7 +164,6 @@ export default function ContactForm() {
           </div>
         </div>
 
-        {/* Row 2: Phone Number - Full Width */}
         <div>
           <input
             id="contact-phone"
@@ -189,16 +180,13 @@ export default function ContactForm() {
           />
         </div>
 
-        {/* Row 3: Interested Service Dropdown - Full Width */}
         <div>
           <select
             id="contact-service"
             name="project"
             value={formData.project}
             onChange={handleChange}
-            className={`${inputClasses} ${
-              !formData.project ? "text-gray-400" : ""
-            }`}
+            className={`${inputClasses} ${!formData.project ? "text-muted" : ""}`}
             required
           >
             <option value="" disabled>
@@ -213,7 +201,6 @@ export default function ContactForm() {
           </select>
         </div>
 
-        {/* Row 4: Business Requirements - Full Width */}
         <div>
           <textarea
             id="contact-message"
@@ -231,9 +218,9 @@ export default function ContactForm() {
           <div
             role="status"
             aria-live="polite"
-            className={`rounded-lg border p-3 text-xs leading-relaxed ${
+            className={`rounded-xl border p-3 text-xs leading-relaxed ${
               status.type === "success"
-                ? "border-green-200 bg-green-50 text-green-800"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border-red-200 bg-red-50 text-red-700"
             }`}
           >
@@ -244,26 +231,37 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#C9DCC4] px-5 py-3 text-sm font-bold text-[#800000] shadow-lg transition hover:bg-[#ffff33] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full min-h-[46px] items-center justify-center gap-2 rounded-xl border border-gold/45 bg-maroon px-5 py-3 text-sm font-bold text-pearl shadow-md transition hover:bg-maroon-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#800000]/30 border-t-[#800000]" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-pearl/30 border-t-pearl" />
               Submitting...
             </>
           ) : (
             <>
               Send Business Enquiry
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              <svg
+                className="h-4 w-4 text-gold-light"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
               </svg>
             </>
           )}
         </button>
 
-        <p className="text-center text-[10px] leading-relaxed text-gray-500">
-          By submitting this form, you agree to be contacted by Aarna Infra Developers regarding your enquiry. See our{" "}
-          <span className="font-semibold text-gray-700">Privacy Policy</span>.
+        <p className="text-center text-[11px] leading-relaxed text-muted">
+          By submitting this form, you agree to be contacted by Aarna Infra
+          Developers regarding your enquiry. See our{" "}
+          <span className="font-semibold text-ink">Privacy Policy</span>.
         </p>
       </form>
     </div>
