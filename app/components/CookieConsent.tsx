@@ -21,7 +21,7 @@ export default function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 bg-[#731D30] text-white p-4 shadow-lg rounded-lg max-w-xs">
+    <div className="fixed bottom-24 right-4 z-50 bg-[#731D30] text-white p-4 shadow-lg rounded-lg max-w-xs md:bottom-28">
       <p className="text-xs mb-3">
         We use cookies to enhance your experience.
         <a 
