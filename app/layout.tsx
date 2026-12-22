@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FloatingContact from "./components/FloatingContact";
 import ContactPopup from "./components/ContactPopup";
+import CookieConsent from "./components/CookieConsent";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aarnainfradevelopers.com"),
@@ -318,6 +319,7 @@ export default function RootLayout({
         <FloatingContact />
         <ContactPopup />
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );
