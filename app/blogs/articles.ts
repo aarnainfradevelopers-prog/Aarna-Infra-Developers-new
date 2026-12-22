@@ -650,7 +650,7 @@ export const blogArticles: BlogArticle[] = [
     description:
       "How the Invest Telangana Global Summit 2026 could reshape Telangana's real estate landscape with new infrastructure, HMDA expansion and integrated urban development.",
     category: "Market Insight",
-    image: "/assets/img/vision-architecture.jpg",
+    image: "/assets/img/future-city/future-city-hero.jpg",
     lead:
       "From the expansion of HMDA to the emergence of Bharat Future City, Hyderabad is entering a new phase of metropolitan development. The Invest Telangana Global Summit 2026 has brought fresh attention to the state's ambitions in technology, infrastructure, manufacturing and urban development.",
     sections: [
