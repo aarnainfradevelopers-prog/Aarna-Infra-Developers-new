@@ -593,7 +593,7 @@ export const blogArticles: BlogArticle[] = [
     description:
       "Understand HMDA's role in Hyderabad real estate, how to verify HMDA approvals, and what plot buyers should check before purchasing HMDA-approved land.",
     category: "Legal Guide",
-    image: "/img/hmda/hmda-expansion-map.png",
+    image: "/assets/img/hmda/hmda-expansion-map.png",
     lead:
       "HMDA (Hyderabad Metropolitan Development Authority) is the planning authority for Hyderabad Metropolitan Region. Understanding HMDA approvals and verification helps buyers make informed decisions about plots within HMDA limits.",
     sections: [
