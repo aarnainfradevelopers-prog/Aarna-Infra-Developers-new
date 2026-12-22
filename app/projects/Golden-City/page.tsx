@@ -7,6 +7,46 @@ export const dynamic = "force-dynamic";
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-City`;
 
+export const metadata: Metadata = {
+  title: "Villa Plots in Sadashivpet | Golden City | Mumbai Highway | Aarna Infra",
+  description:
+    "Explore Golden City villa open plots in Sadashivpet on Mumbai Highway near MRO Office. Proposed 20 acres, DTCP & RERA approved with 60 ft CC roads and tankbund view.",
+  keywords: [
+    "villa plots in Sadashivpet",
+    "Golden City Sadashivpet",
+    "plots on Mumbai Highway",
+    "plots on NH-65",
+    "DTCP approved plots Sadashivpet",
+    "RERA approved plots Sadashivpet",
+    "plots near ORR Hyderabad",
+    "residential plots Sadashivpet",
+    "gated community plots Sadashivpet",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: pageUrl,
+  },
+  openGraph: {
+    title: "Villa Plots in Sadashivpet | Golden City | Aarna Infra Developers",
+    description: "DTCP & RERA approved villa plots on Mumbai Highway with tankbund view.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}/assets/img/golden-city/image-1.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Golden City project in Sadashivpet",
+      },
+    ],
+  },
+};
+
 const images = [
   {
     src: "/img/golden-city/image-1.jpg",
@@ -93,47 +133,6 @@ const faqs = [
     a: "Contact our team via our Contact page or contact the team through WhatsApp.",
   },
 ] as const;
-
-export const metadata: Metadata = {
-  title: "Open Plots in Sadashivpet | Golden City by Aarna Infra Developers",
-  description:
-    "Explore Golden City villa open plots in Sadashivpet near Mumbai Highway. Project details include DTCP and RERA numbers, CC roads, amenities, and bank loan information.",
-  keywords: [
-    "open plots in Sadashivpet",
-    "plots for sale in Sadashivpet",
-    "DTCP approved plots Sadashivpet",
-    "RERA approved plots Sadashivpet",
-    "Golden City Sadashivpet",
-    "Aarna Infra Developers",
-  ],
-  authors: [{ name: "Aarna Infra Developers" }],
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    title: "Golden City — Open Plots in Sadashivpet",
-    description:
-      "Explore Golden City villa open plots by Aarna Infra Developers.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    type: "website",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${siteUrl}${images[0].src}`,
-        width: 1200,
-        height: 630,
-        alt: "Golden City open plots in Sadashivpet",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Golden City — Open Plots in Sadashivpet",
-    description:
-      "Explore Golden City villa open plots in Sadashivpet near Mumbai Highway.",
-    images: ["/img/golden-city/image-1.jpg"],
-    site: "@Aarnainfradev",
-  },
-};
 
 export default function GoldenCityPage() {
   return (

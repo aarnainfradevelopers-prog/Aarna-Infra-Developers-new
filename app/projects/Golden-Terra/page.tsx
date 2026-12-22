@@ -11,6 +11,16 @@ export const metadata: Metadata = {
   description:
     "Explore Golden Terra 15-acre open plots beside Shadnagar Tollgate on Bangalore Highway near RRR. Plot sizes 147–1200 sq yards, HMDA & RERA approved.",
   alternates: { canonical: pageUrl },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Open Plots in Shadnagar | Golden Terra",
     description:

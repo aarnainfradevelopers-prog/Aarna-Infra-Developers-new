@@ -15,6 +15,16 @@ export const metadata: Metadata = {
     "Aarna Infra Developers projects",
   ],
   alternates: { canonical: pageUrl },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Real Estate Projects Near Hyderabad | Aarna Infra Developers",
     description:

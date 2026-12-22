@@ -22,6 +22,7 @@ const mainPages = [
   { path: "/hmda-master-plan", priority: 0.7, changeFreq: "monthly" as const },
   { path: "/privacy-policy", priority: 0.3, changeFreq: "yearly" as const },
   { path: "/terms-of-service", priority: 0.3, changeFreq: "yearly" as const },
+  { path: "/thank-you", priority: 0.1, changeFreq: "yearly" as const },
 ];
 
 // Blog pages synced automatically with published articles

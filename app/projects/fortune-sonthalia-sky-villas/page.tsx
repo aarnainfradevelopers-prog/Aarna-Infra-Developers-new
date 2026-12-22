@@ -6,9 +6,20 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/fortune-sonthalia-sky-villas`;
 
 export const metadata: Metadata = {
-  title: "Fortune Sonthalia Sky Villas | Ultra-Luxury 4 BHK in Kokapet",
+  title: "Fortune Sonthalia Sky Villas | Ultra-Luxury 4 BHK in Kokapet | Aarna Infra",
   description:
     "Explore Fortune Sonthalia Sky Villas – ultra-luxury 4 BHK triplex villas in Kokapet, Hyderabad. 6,333–7,333 sq.ft., 5.2 acres, 232 flats, 45,000 sq.ft. clubhouse. Enquire now.",
+  keywords: [
+    "Fortune Sonthalia Sky Villas",
+    "4 BHK villas in Kokapet",
+    "luxury villas Hyderabad",
+    "sky villas Kokapet",
+    "apartments near Financial District",
+    "ultra-luxury apartments Hyderabad",
+    "4 BHK triplex villas",
+    "premium apartments Kokapet",
+    "villas near Financial District",
+  ],
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Fortune Sonthalia Sky Villas | Ultra-Luxury Living",
@@ -33,7 +44,16 @@ export const metadata: Metadata = {
     images: ["/img/skyvillasflat1.jpg"],
     site: "@Aarnainfradev",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 const projectDetails = [

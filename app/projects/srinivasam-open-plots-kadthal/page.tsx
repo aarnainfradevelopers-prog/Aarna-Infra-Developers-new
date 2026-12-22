@@ -7,12 +7,22 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/srinivasam-open-plots-kadthal`;
 
 export const metadata: Metadata = {
-  title: "Srinivasam Open Plots Near Future City | Kadthal",
+  title: "Srinivasam Open Plots Near Future City | Kadthal | Aarna Infra",
   description:
-    "Explore Srinivasam open plots near Future City on Srisailam Highway, behind Kadthal Police Station. Plot sizes 150–500 sq. yards. Enquire for project details and availability.",
+    "Explore Srinivasam open plots near Future City on Srisailam Highway, behind Kadthal Police Station. Plot sizes 150–500 sq. yards, DTCP & RERA approved.",
+  keywords: [
+    "Srinivasam open plots Kadthal",
+    "plots near Future City",
+    "plots on Srisailam Highway",
+    "DTCP approved plots Kadthal",
+    "RERA approved plots Kadthal",
+    "plots behind Kadthal Police Station",
+    "residential plots Kadthal",
+    "open plots near Future City Hyderabad",
+  ],
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Srinivasam | Open Plots Near Future City",
+    title: "Srinivasam | Open Plots Near Future City | Aarna Infra Developers",
     description:
       "Discover Srinivasam plots near Kadthal on Srisailam Highway. Contact our team for project details and site visits.",
     url: pageUrl,
@@ -34,7 +44,16 @@ export const metadata: Metadata = {
     images: ["/img/srinivasplot4.jpeg"],
     site: "@Aarnainfradev",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 const projectDetails = [

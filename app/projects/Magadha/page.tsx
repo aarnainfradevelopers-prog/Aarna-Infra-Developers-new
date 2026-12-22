@@ -118,6 +118,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: pageUrl,
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Magadha – Residential Plots in Kadthal",
     description:
@@ -141,10 +151,6 @@ export const metadata: Metadata = {
     description:
       "Explore Magadha project details, amenities and location near Future City.",
     images: [`${siteUrl}${images[0].src}`],
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 

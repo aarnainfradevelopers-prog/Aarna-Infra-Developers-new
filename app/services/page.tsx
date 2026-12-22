@@ -1,5 +1,54 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+const siteUrl = "https://aarnainfradevelopers.com";
+const pageUrl = `${siteUrl}/services`;
+
+export const metadata: Metadata = {
+  title: "Real Estate Services in Hyderabad | Property Valuation & Documentation — Aarna Infra",
+  description:
+    "Explore real estate services by Aarna Infra Developers. Property appraisal, documentation assistance, site visits, home loan coordination, NRI property services and maintenance support for plots, villas and apartments in Hyderabad.",
+  keywords: [
+    "real estate services Hyderabad",
+    "property valuation Hyderabad",
+    "property appraisal Hyderabad",
+    "documentation assistance Hyderabad",
+    "site visit coordination Hyderabad",
+    "home loan assistance Hyderabad",
+    "NRI property services Hyderabad",
+    "property maintenance Hyderabad",
+    "real estate advisory Hyderabad",
+    "title verification Hyderabad",
+    "RERA compliance assistance",
+    "HMDA documentation support",
+    "legal documentation support",
+    "property investment guidance",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: pageUrl,
+  },
+  openGraph: {
+    title: "Real Estate Services in Hyderabad | Aarna Infra Developers",
+    description: "Property appraisal, documentation, site visits and maintenance support for Hyderabad real estate.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}/assets/img/Logo.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Aarna Infra Developers",
+      },
+    ],
+  },
+};
 
 const services = [
   {

@@ -11,6 +11,16 @@ export const metadata: Metadata = {
   description:
     "Explore Golden Farm at Kallepally, Balanagar near Shadnagar. 14.16 acres, 2–5 Guntas plots, Agarwood, Mahogany, Avocado plantations and a proposed 50% harvest revenue-sharing model.",
   alternates: { canonical: pageUrl },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Golden Farm | Managed Farm Lands Near Shadnagar",
     description:
