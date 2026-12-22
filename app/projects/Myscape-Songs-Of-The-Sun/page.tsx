@@ -6,6 +6,52 @@ import Image from "next/image";
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Myscape-Songs-Of-The-Sun`;
 
+export const metadata: Metadata = {
+  title: "Myscape Songs Of The Sun | Luxury Apartments in Kokapet | Aarna Infra",
+  description:
+    "Explore Myscape Songs Of The Sun luxury apartments in Kokapet near Financial District. 3 BHK & 4 BHK, 6 acres, 592 residences, HMDA & RERA listed with clubhouse and terrace pool.",
+  keywords: [
+    "Myscape Songs Of The Sun",
+    "apartments in Kokapet",
+    "luxury apartments near Financial District",
+    "3 BHK apartments Kokapet",
+    "4 BHK apartments Kokapet",
+    "flats in Kokapet",
+    "premium apartments Hyderabad",
+    "apartments near ISB",
+    "HMDA apartments Kokapet",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: pageUrl,
+  },
+  openGraph: {
+    title: "Myscape Songs Of The Sun | Luxury Apartments | Aarna Infra Developers",
+    description: "3 BHK & 4 BHK luxury apartments in Kokapet near Financial District.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}/assets/img/projects/Myscape-Songs-Of-The-Sun.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Myscape Songs Of The Sun apartments",
+      },
+    ],
+  },
+};
+
 const images = [
   {
     src: "/assets/img/projects/apartments/Myscape-Songs-Of-The-Sun-1.jpg",
@@ -105,59 +151,6 @@ const faqs = [
       "Call or WhatsApp Aarna Infra Developers via our Contact page to enquire about availability and arrange a site visit.",
   },
 ];
-
-export const metadata: Metadata = {
-  title:
-    "Myscape Songs Of The Sun | 3 & 4 BHK Apartments in Kokapet",
-  description:
-    "Explore Myscape Songs Of The Sun in Kokapet, Hyderabad. View 3 BHK and 4 BHK apartment configurations, project details, amenities and location near Financial District.",
-  keywords: [
-    "Myscape Songs Of The Sun",
-    "apartments in Kokapet",
-    "3 BHK flats in Kokapet",
-    "4 BHK flats in Kokapet",
-    "luxury apartments in Hyderabad",
-    "apartments near Financial District",
-    "flats on ISB Road",
-    "Aarna Infra Developers",
-  ],
-  alternates: {
-    canonical: pageUrl,
-  },
-  openGraph: {
-    title: "Myscape Songs Of The Sun | Kokapet, Hyderabad",
-    description:
-      "Explore luxury 3 BHK and 4 BHK apartment configurations, amenities and project information in Kokapet.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: `${siteUrl}${images[0].src}`,
-        width: 1200,
-        height: 630,
-        alt: images[0].alt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Myscape Songs Of The Sun | Kokapet",
-    description:
-      "Discover apartment configurations, amenities and location details in Kokapet, Hyderabad.",
-    images: [`${siteUrl}${images[0].src}`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
-  },
-};
 
 const schemas = [
   {

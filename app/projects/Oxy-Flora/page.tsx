@@ -5,6 +5,52 @@ import Link from "next/link";
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Oxy-Flora`;
 
+export const metadata: Metadata = {
+  title: "Farm Lands in Nednur | Oxy Flora | Near Pharma City | Aarna Infra",
+  description:
+    "Explore Oxy Flora managed farm lands in Nednur near Pharma City on Srisailam Highway. 2–5 Guntas plots with fruit plantation, security and weekend cottage options.",
+  keywords: [
+    "farm lands in Nednur",
+    "Oxy Flora Kandukur",
+    "farm lands near Pharma City",
+    "plots on Srisailam Highway",
+    "managed farm lands Hyderabad",
+    "agricultural land near Hyderabad",
+    "farm plots near RGIA Airport",
+    "weekend farm plots Hyderabad",
+    "drip irrigation farm lands",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: pageUrl,
+  },
+  openGraph: {
+    title: "Farm Lands in Nednur | Oxy Flora | Aarna Infra Developers",
+    description: "Managed farm lands with fruit plantation near Pharma City and Srisailam Highway.",
+    url: pageUrl,
+    siteName: "Aarna Infra Developers",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: `${siteUrl}/assets/img/projects/Oxy-Flora.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Oxy Flora farm lands in Nednur",
+      },
+    ],
+  },
+};
+
 const images = [
   {
     src: "/assets/img/projects/farmlands/Oxy-Flora-1.jpg",
@@ -94,56 +140,6 @@ const faqs = [
     a: "Contact our team via our Contact page or contact the team through WhatsApp to coordinate a site visit.",
   },
 ];
-
-export const metadata: Metadata = {
-  title:
-    "Oxy Flora Farm Lands in Nednur near Pharma City | Aarna Infra Developers",
-  description:
-    "Explore Oxy Flora managed farm lands at Nednur on Srisailam Highway near Pharma City, Kandukur. Discover 2–5 Gunta plots, plantation, drip irrigation, and project amenities.",
-  keywords: [
-    "Oxy Flora",
-    "Oxy Flora farm lands",
-    "farm lands in Nednur",
-    "farm lands near Pharma City",
-    "farm lands near Srisailam Highway",
-    "farm lands in Kandukur",
-    "managed farm lands near Hyderabad",
-    "farm plots with drip irrigation",
-    "Aarna Infra Developers",
-  ],
-  alternates: {
-    canonical: pageUrl,
-  },
-  openGraph: {
-    title: "Oxy Flora Farm Lands | Aarna Infra Developers",
-    description:
-      "Explore managed farm lands at Nednur near Pharma City, Kandukur.",
-    url: pageUrl,
-    siteName: "Aarna Infra Developers",
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: `${siteUrl}${images[0].src}`,
-        width: 1200,
-        height: 630,
-        alt: "Oxy Flora farm lands",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Oxy Flora Farm Lands | Aarna Infra Developers",
-    description:
-      "Explore managed farm lands at Nednur near Pharma City, Kandukur.",
-    images: ["/assets/img/projects/farmlands/Oxy-Flora-1.jpg"],
-    site: "@Aarnainfradev",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
 
 export default function OxyFloraPage() {
   return (

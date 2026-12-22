@@ -122,6 +122,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: pageUrl,
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title:
       "Green Meadows – Open Plots in Balanagar | Aarna Infra Developers",
@@ -146,10 +156,6 @@ export const metadata: Metadata = {
     description:
       "Explore Green Meadows project details, amenities and location near Shadnagar.",
     images: ["/img/green-meadows/image-1.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 

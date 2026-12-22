@@ -7,7 +7,7 @@ const pageUrl = `${siteUrl}/projects/Prestige-Spring-Heights`;
 
 export const metadata: Metadata = {
   title:
-    "Prestige Spring Heights | 3 & 4 BHK Apartments in Budvel, Hyderabad",
+    "Prestige Spring Heights | 3 & 4 BHK Apartments in Budvel, Hyderabad | Aarna Infra",
   description:
     "Explore Prestige Spring Heights in Budvel, Rajendhra Nagar, Hyderabad. Discover 3 and 4 BHK apartments, project amenities, and RERA details.",
   keywords: [
@@ -16,8 +16,19 @@ export const metadata: Metadata = {
     "3 BHK flats Hyderabad",
     "4 BHK flats Hyderabad",
     "apartments in Rajendhra Nagar",
-    "Aarna Infra Developers",
+    "flats in Budvel",
+    "premium apartments Hyderabad",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Prestige Spring Heights - Budvel, Hyderabad",
