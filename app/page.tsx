@@ -151,6 +151,26 @@ const faqs = [
     q: "How do I check a project's approvals?",
     a: "Ask for project-specific documents and review the relevant approval and registration details with a qualified professional before buying.",
   },
+  {
+    q: "Are bank loans available for the properties?",
+    a: "Bank loans are available for approved layouts subject to lender eligibility. Contact our team for bank loan coordination assistance.",
+  },
+  {
+    q: "What documents should I check before buying?",
+    a: "Layout approval (HMDA/DTCP), LP number, mother deed, encumbrance certificate, revenue records, layout plan, RERA registration (where applicable), and title documentation. Independent legal review is recommended.",
+  },
+  {
+    q: "Can NRIs buy properties from Aarna Infra Developers?",
+    a: "Yes, NRIs can purchase residential properties subject to FEMA/RBI regulations. We provide NRI property services with remote coordination and documentation assistance.",
+  },
+  {
+    q: "What are the key locations where Aarna has projects?",
+    a: "Shadnagar (Bangalore Highway), Kadthal (Srisailam Highway), Balanagar, Sadashivpet (Mumbai Highway), Kothur, Kollur, Mokila, Tellapur, Shamshabad, and near Financial District, Kokapet, Attapur, Budvel, and Rajendra Nagar.",
+  },
+  {
+    q: "How long has Aarna Infra Developers been in business?",
+    a: "Aarna Infra Developers was founded in 2008 and has 15+ years of experience in Hyderabad real estate, serving 5000+ families.",
+  },
 ];
 
 const quickLinks = [
