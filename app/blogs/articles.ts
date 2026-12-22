@@ -587,4 +587,135 @@ export const blogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "hmda-guide-for-plot-buyers",
+    title: "HMDA and Plot Buying: What You Need to Know",
+    description:
+      "Understand HMDA's role in Hyderabad real estate, how to verify HMDA approvals, and what plot buyers should check before purchasing HMDA-approved land.",
+    category: "Legal Guide",
+    image: "/assets/img/hmda/hmda-expansion-map.png",
+    lead:
+      "HMDA (Hyderabad Metropolitan Development Authority) is the planning authority for Hyderabad Metropolitan Region. Understanding HMDA approvals and verification helps buyers make informed decisions about plots within HMDA limits.",
+    sections: [
+      {
+        heading: "What is HMDA and its role",
+        paragraphs: [
+          "HMDA is the planning and development authority for the Hyderabad Metropolitan Region, which covers Hyderabad and surrounding areas. It is responsible for planning, development, and regulation of land use within its jurisdiction.",
+          "For plot buyers, HMDA's role is important because layouts within HMDA limits require HMDA approval. This approval indicates that the layout has been reviewed against applicable planning regulations, but buyers should still verify the actual approval document.",
+        ],
+      },
+      {
+        heading: "Difference between HMDA and DTCP",
+        paragraphs: [
+          "HMDA applies within the Hyderabad Metropolitan Region, while DTCP (Directorate of Town and Country Planning) applies outside HMDA limits in Telangana. Both authorities review layouts against their respective regulations.",
+          "When you see 'HMDA approved' on a brochure, it means the layout was reviewed by HMDA. However, the specific plot number, dimensions, and conditions should be verified against the actual approval document, not just the claim.",
+        ],
+      },
+      {
+        heading: "How to verify HMDA approval",
+        paragraphs: [
+          "Request the complete HMDA layout approval from the seller, including the approval number, sanctioned plan, and any conditions. The approval should clearly show the layout, plot numbers, and boundaries.",
+          "Use the approval number to verify the document on official HMDA channels. Check that the specific plot you are considering is included in the approved layout and that no relevant conditions have been overlooked.",
+        ],
+      },
+      {
+        heading: "HMDA master plan and zones",
+        paragraphs: [
+          "HMDA maintains a master plan that designates land use zones such as residential, commercial, industrial, and mixed-use. Understanding the zone of your plot helps you know what is permitted and what future development might occur nearby.",
+          "Check the HMDA master plan for the area where your plot is located. This can reveal proposed roads, infrastructure, or development that may affect the property over time.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does HMDA approval guarantee a good investment?",
+        answer:
+          "No. HMDA approval indicates the layout was reviewed against planning regulations, but it does not guarantee price appreciation, infrastructure development, or risk-free transactions. Verify title, location, and market conditions independently.",
+      },
+      {
+        question: "How do I check if a plot is within HMDA limits?",
+        answer:
+          "Check the HMDA jurisdiction map or consult the HMDA official website. The seller should also be able to confirm whether the plot falls within HMDA limits and provide the relevant approval if it does.",
+      },
+      {
+        question: "What documents should I check for an HMDA-approved plot?",
+        answer:
+          "Request the HMDA layout approval with the approval number, sanctioned plan, and conditions. Verify that the plot number and dimensions match the approved plan. Have an independent lawyer review the title and approval documents.",
+      },
+    ],
+  },
+  {
+    slug: "bharat-future-city-hyderabad",
+    title: "The Next Hyderabad: Bharat Future City Unveiled",
+    description:
+      "How the Invest Telangana Global Summit 2026 could reshape Telangana's real estate landscape with new infrastructure, HMDA expansion and integrated urban development.",
+    category: "Market Insight",
+    image: "/assets/img/future-city/future-city-hero.jpg",
+    lead:
+      "From the expansion of HMDA to the emergence of Bharat Future City, Hyderabad is entering a new phase of metropolitan development. The Invest Telangana Global Summit 2026 has brought fresh attention to the state's ambitions in technology, infrastructure, manufacturing and urban development.",
+    sections: [
+      {
+        heading: "A New Chapter in Hyderabad's Urban Development",
+        paragraphs: [
+          "Hyderabad has established itself as one of India's major economic and technology centres. Over the years, the city has experienced significant growth in information technology, pharmaceuticals, biotechnology, financial services, manufacturing, education and residential development.",
+          "The expansion of established business districts, particularly Madhapur, Gachibowli, Kondapur and the surrounding western corridor, has contributed to Hyderabad's position as a major destination for businesses, professionals and property investors.",
+          "However, Hyderabad's development is no longer limited to its existing urban boundaries. The focus is gradually shifting towards a larger metropolitan region, supported by new infrastructure, industrial development and planned urban expansion.",
+        ],
+      },
+      {
+        heading: "Understanding Bharat Future City",
+        paragraphs: [
+          "Bharat Future City is a proposed integrated urban development initiative of the Government of Telangana, envisioned as a sustainable, technology-oriented and economically diversified city in the southern Hyderabad metropolitan region.",
+          "The project has been described as a development of approximately 30,000 acres, with a vision centred on sustainability, innovation, employment and integrated urban infrastructure.",
+          "Unlike conventional residential townships, the Future City concept is intended to combine multiple economic and urban functions within a coordinated development framework.",
+        ],
+        bullets: [
+          "Work: Technology, manufacturing, research, commercial and business centres.",
+          "Live: Residential communities, housing and supporting urban infrastructure.",
+          "Learn: Educational institutions, universities and skill-development facilities.",
+          "Play: Sports, entertainment, recreation and public spaces.",
+        ],
+      },
+      {
+        heading: "HMDA Expansion: Creating a Larger Metropolitan Development Framework",
+        paragraphs: [
+          "The expansion of the Hyderabad Metropolitan Development Authority's jurisdiction is another important development shaping Hyderabad's future. On 12 March 2025, the Telangana Government issued G.O.Ms.No.68, expanding the Hyderabad Metropolitan Region.",
+          "The expanded metropolitan region covers approximately 10,472.723 square kilometres, 1,355 revenue villages, 104 mandals and 11 districts.",
+          "At the same time, the government issued G.O.Ms.No.69 on 12 March 2025, establishing the Future City Development Authority (FCDA) as a separate Special Area Development Authority.",
+          "It is important to understand that HMDA and FCDA are separate planning authorities with different geographical and administrative responsibilities. The expansion of HMDA does not automatically mean that all newly included villages become residential development zones.",
+        ],
+      },
+      {
+        heading: "Invest Telangana Global Summit 2026: A Major Investment Development",
+        paragraphs: [
+          "Held from 7 to 9 December 2026 at Bharat Future City, the summit provided a platform for discussing investment opportunities, industrial development, infrastructure and the state's long-term economic vision.",
+          "According to reported summit outcomes, Telangana attracted approximately ₹9.70 lakh crore in investment commitments and project announcements through 225 investment-related agreements, alongside 56 non-financial partnerships.",
+          "The announced commitments were associated with potential employment generation of approximately 3.1 lakh jobs. The announcements covered several major sectors including data centres (₹4.30 lakh crore), power (₹2.40 lakh crore), IT and other industries (₹1.50 lakh crore), and tourism (more than ₹10,000 crore).",
+          "These figures demonstrate the scale of investment interest reported during the summit. However, investment commitments should not be confused with completed investments, operational facilities or jobs already created.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is Bharat Future City?",
+        answer:
+          "Bharat Future City is a proposed integrated urban development initiative of the Government of Telangana, envisioned as a sustainable, technology-oriented and economically diversified city in the southern Hyderabad metropolitan region, covering approximately 30,000 acres.",
+      },
+      {
+        question: "How has HMDA expanded?",
+        answer:
+          "On 12 March 2025, the Telangana Government expanded the Hyderabad Metropolitan Region to cover approximately 10,472.723 square kilometres, 1,355 revenue villages, 104 mandals and 11 districts.",
+      },
+      {
+        question: "What were the key outcomes of the Invest Telangana Global Summit 2026?",
+        answer:
+          "The summit reported approximately ₹9.70 lakh crore in investment commitments through 225 agreements, with potential employment generation of approximately 3.1 lakh jobs across sectors including data centres, power, IT and tourism.",
+      },
+      {
+        question: "Does HMDA expansion automatically mean residential development in all areas?",
+        answer:
+          "No. The expansion of HMDA does not automatically mean that all newly included villages become residential development zones. Property owners and investors must verify the applicable statutory master plan, land-use classification and development permissions for each property.",
+      },
+    ],
+  },
 ];

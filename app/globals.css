@@ -197,7 +197,7 @@
   .aa-location-row h3{font-size:20px}
   .aa-hero-caption{align-items:start;flex-direction:column;gap:2px}
   .aa-values{gap:0 12px}
-  .aa-actions .aa-btn{flex:1;gap:12px}
+  .aa-actions .aa-btn{flex:1;gap:8px;padding:10px 12px;font-size:11px;min-height:38px}
   .aa-project-info{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.aarna-site *{transition:none!important;scroll-behavior:auto!important}}
