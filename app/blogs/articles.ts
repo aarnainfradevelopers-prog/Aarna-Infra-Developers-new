@@ -646,7 +646,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "bharat-future-city-hyderabad",
-    title: "Bharat Future City: Hyderabad's Next Urban Frontier",
+    title: "The Next Hyderabad: Bharat Future City Unveiled",
     description:
       "How the Invest Telangana Global Summit 2026 could reshape Telangana's real estate landscape with new infrastructure, HMDA expansion and integrated urban development.",
     category: "Market Insight",
