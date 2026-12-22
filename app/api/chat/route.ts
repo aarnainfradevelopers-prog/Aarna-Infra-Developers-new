@@ -3,14 +3,15 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { retrieveChunks, knowledgeChunks } from '@/app/lib/knowledge';
 
 // Initialize Gemini API with fallback model order
-const API_KEY = process.env.GEMINI_API_KEY || '';
+const API_KEY = process.env.GEMINI_API_KEY as string;
+
+if (!API_KEY) {
+  throw new Error('GEMINI_API_KEY is missing from environment variables');
+}
 
 const MODEL_FALLBACK_ORDER = [
-  'gemini-flash-lite-latest',
-  'gemini-3.5-flash-lite',
-  'gemini-3.1-flash-lite',
-  'gemini-flash-latest',
   'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
 ];
 
 const MODEL_TIMEOUT_MS = 30000;
@@ -337,13 +338,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!API_KEY) {
-      console.error('GEMINI_API_KEY is not configured');
-      return NextResponse.json(
-        { error: 'AI service is not configured' },
-        { status: 500 }
-      );
-    }
+
 
     // Retrieve relevant website content for this question (RAG)
     const queryEmbedding = await embedQuery(message);
