@@ -3,18 +3,14 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { retrieveChunks, knowledgeChunks } from '@/app/lib/knowledge';
 
 // Initialize Gemini API with fallback model order
-const API_KEY = process.env.GEMINI_API_KEY as string;
-
-if (!API_KEY) {
-  throw new Error('GEMINI_API_KEY is missing from environment variables');
-}
+const API_KEY = process.env.GEMINI_API_KEY;
 
 const MODEL_FALLBACK_ORDER = [
   'gemini-3.8-flash',
   'gemini-3.5-flash-lite',
 ];
 
-const MODEL_TIMEOUT_MS = 30000;
+const MODEL_TIMEOUT_MS = 15000;
 
 // System prompt for Aarna Infra Developers
 const SYSTEM_PROMPT = `You are the official Executive Property Concierge for Aarna Infra Developers, an established real estate developer in Hyderabad since 2008 with 15+ years of experience.
@@ -285,7 +281,7 @@ async function embedQuery(text: string): Promise<number[] | null> {
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(5000),
         body: JSON.stringify({
           model: `models/${EMBED_MODEL}`,
           content: { parts: [{ text }] },
@@ -338,7 +334,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!API_KEY) {
+      console.error('GEMINI_API_KEY is not configured');
 
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'AI service is temporarily unavailable.',
+        },
+        { status: 503 }
+      );
+    }
 
     // Retrieve relevant website content for this question (RAG)
     const queryEmbedding = await embedQuery(message);

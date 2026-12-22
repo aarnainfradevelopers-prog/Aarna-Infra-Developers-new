@@ -159,13 +159,14 @@
 .aa-guide-item p{font-size:14px;margin-bottom:19px}
 .aa-faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(30px,6vw,85px)}
 .aa-faq p{margin-top:14px}
-.aa-faq details{border-bottom:1px solid var(--aarna-line);padding:20px 0}
+.aa-faq details{border-bottom:1px solid var(--aarna-line);padding:20px 0;transition:all 0.2s ease}
 .aa-faq details:first-child{border-top:1px solid var(--aarna-line)}
-.aa-faq summary{cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:15px;font-weight:750;list-style:none}
+.aa-faq summary{cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:15px;font-weight:750;list-style:none;transition:all 0.2s ease}
 .aa-faq summary::-webkit-details-marker{display:none}
-.aa-faq summary:after{content:"+";font-size:18px;color:var(--aarna-olive)}
+.aa-faq summary:after{content:"+";font-size:18px;color:var(--aarna-olive);transition:all 0.2s ease}
 .aa-faq details[open] summary:after{content:"−"}
-.aa-faq details p{font-size:14px}
+.aa-faq details p{font-size:14px;animation:fadeIn 0.2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 .aa-contact{background:var(--aarna-olive-dark);color:#fff;padding:58px 0}
 .aa-contact-grid{display:flex;align-items:center;justify-content:space-between;gap:30px}
 .aa-contact h2{font-size:clamp(30px,4vw,48px);color:#fff}
