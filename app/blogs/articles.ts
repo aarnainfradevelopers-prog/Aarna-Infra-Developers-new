@@ -587,4 +587,61 @@ export const blogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "hmda-guide-for-plot-buyers",
+    title: "HMDA and Plot Buying: What You Need to Know",
+    description:
+      "Understand HMDA's role in Hyderabad real estate, how to verify HMDA approvals, and what plot buyers should check before purchasing HMDA-approved land.",
+    category: "Legal Guide",
+    image: "/img/hmda/hmda-expansion-map.png",
+    lead:
+      "HMDA (Hyderabad Metropolitan Development Authority) is the planning authority for Hyderabad Metropolitan Region. Understanding HMDA approvals and verification helps buyers make informed decisions about plots within HMDA limits.",
+    sections: [
+      {
+        heading: "What is HMDA and its role",
+        paragraphs: [
+          "HMDA is the planning and development authority for the Hyderabad Metropolitan Region, which covers Hyderabad and surrounding areas. It is responsible for planning, development, and regulation of land use within its jurisdiction.",
+          "For plot buyers, HMDA's role is important because layouts within HMDA limits require HMDA approval. This approval indicates that the layout has been reviewed against applicable planning regulations, but buyers should still verify the actual approval document.",
+        ],
+      },
+      {
+        heading: "Difference between HMDA and DTCP",
+        paragraphs: [
+          "HMDA applies within the Hyderabad Metropolitan Region, while DTCP (Directorate of Town and Country Planning) applies outside HMDA limits in Telangana. Both authorities review layouts against their respective regulations.",
+          "When you see 'HMDA approved' on a brochure, it means the layout was reviewed by HMDA. However, the specific plot number, dimensions, and conditions should be verified against the actual approval document, not just the claim.",
+        ],
+      },
+      {
+        heading: "How to verify HMDA approval",
+        paragraphs: [
+          "Request the complete HMDA layout approval from the seller, including the approval number, sanctioned plan, and any conditions. The approval should clearly show the layout, plot numbers, and boundaries.",
+          "Use the approval number to verify the document on official HMDA channels. Check that the specific plot you are considering is included in the approved layout and that no relevant conditions have been overlooked.",
+        ],
+      },
+      {
+        heading: "HMDA master plan and zones",
+        paragraphs: [
+          "HMDA maintains a master plan that designates land use zones such as residential, commercial, industrial, and mixed-use. Understanding the zone of your plot helps you know what is permitted and what future development might occur nearby.",
+          "Check the HMDA master plan for the area where your plot is located. This can reveal proposed roads, infrastructure, or development that may affect the property over time.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does HMDA approval guarantee a good investment?",
+        answer:
+          "No. HMDA approval indicates the layout was reviewed against planning regulations, but it does not guarantee price appreciation, infrastructure development, or risk-free transactions. Verify title, location, and market conditions independently.",
+      },
+      {
+        question: "How do I check if a plot is within HMDA limits?",
+        answer:
+          "Check the HMDA jurisdiction map or consult the HMDA official website. The seller should also be able to confirm whether the plot falls within HMDA limits and provide the relevant approval if it does.",
+      },
+      {
+        question: "What documents should I check for an HMDA-approved plot?",
+        answer:
+          "Request the HMDA layout approval with the approval number, sanctioned plan, and conditions. Verify that the plot number and dimensions match the approved plan. Have an independent lawyer review the title and approval documents.",
+      },
+    ],
+  },
 ];
