@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { retrieveChunks, knowledgeChunks } from '@/app/lib/knowledge';
+import { knowledgeChunks } from '@/app/lib/knowledge';
 
 // Initialize Gemini API with fallback model order
 const API_KEY = process.env.GEMINI_API_KEY;
 
 const MODEL_FALLBACK_ORDER = [
-  'gemini-3.8-flash',
   'gemini-3.5-flash-lite',
+  'gemini-1.5-flash',
 ];
 
-const MODEL_TIMEOUT_MS = 15000;
+const MODEL_TIMEOUT_MS = 20000;
 
 // System prompt for Aarna Infra Developers
 const SYSTEM_PROMPT = `You are the official Executive Property Concierge for Aarna Infra Developers, an established real estate developer in Hyderabad since 2008 with 15+ years of experience.
@@ -272,32 +272,7 @@ PROFESSIONAL MATTER-TYPE STYLE & FORMATTING RULES:
 - Structure detailed replies cleanly in concise paragraphs and crisp hyphenated bullet lines (e.g., "- Location: ...", "- Approvals: ...", "- Plot Sizes: ...") so details read like an official corporate briefing.
 - Conclude relevant property answers with a brief professional next step (inviting a site visit or direct contact at +91 99593 54255 / info@aarnainfradevelopers.com).`;
 
-const EMBED_MODEL = 'gemini-embedding-001';
-
-async function embedQuery(text: string): Promise<number[] | null> {
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${EMBED_MODEL}:embedContent?key=${API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(5000),
-        body: JSON.stringify({
-          model: `models/${EMBED_MODEL}`,
-          content: { parts: [{ text }] },
-          outputDimensionality: 768,
-        }),
-      }
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.embedding?.values ?? null;
-  } catch {
-    return null;
-  }
-}
-
-// Keyword fallback when embeddings are unavailable
+// Keyword retrieval against pre-indexed site knowledge
 function keywordRetrieve(query: string, limit = 6) {
   const terms = query
     .toLowerCase()
@@ -347,10 +322,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Retrieve relevant website content for this question (RAG)
-    const queryEmbedding = await embedQuery(message);
-    const retrieved = queryEmbedding
-      ? retrieveChunks(queryEmbedding)
-      : keywordRetrieve(message);
+    const retrieved = keywordRetrieve(message);
     const systemPrompt = SYSTEM_PROMPT + buildContextPrompt(retrieved);
 
     // Try models in fallback order

@@ -6,6 +6,9 @@ import Footer from "./components/Footer";
 import FloatingContact from "./components/FloatingContact";
 import ContactPopup from "./components/ContactPopup";
 import CookieConsent from "./components/CookieConsent";
+import { DynamicFavicon } from "./components/BrandLogo";
+import SnowfallOverlay from "./components/SnowfallOverlay";
+import SantaSleighRide from "./components/SantaSleighRide";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aarnainfradevelopers.com"),
@@ -162,11 +165,11 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: "/assets/img/favicon.png", type: "image/png", sizes: "64x64" },
+      { url: "/api/favicon", type: "image/png", sizes: "64x64" },
       { url: "/favicon.ico", sizes: "any" },
     ],
     apple: [
-      { url: "/assets/img/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/api/favicon?type=apple", sizes: "180x180", type: "image/png" },
     ],
     other: [],
   },
@@ -320,6 +323,9 @@ export default function RootLayout({
         <ContactPopup />
         <Footer />
         <CookieConsent />
+        <DynamicFavicon />
+        <SnowfallOverlay />
+        <SantaSleighRide />
       </body>
     </html>
   );
