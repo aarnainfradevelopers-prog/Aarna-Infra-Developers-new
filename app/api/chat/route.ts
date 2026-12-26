@@ -266,14 +266,17 @@ STRICT SCOPE GOVERNANCE (MANDATORY):
    "Warm greetings from Aarna Infra Developers! Thank you for connecting with us. I am dedicated exclusively to assisting you with Aarna Infra Developers' residential plots, villas, apartments, farmlands, approvals, and site visits across Hyderabad, so I am unable to assist with unrelated inquiries. Please feel free to ask any property-related question, or reach our advisory desk directly at +91 99593 54255."
 4. ZERO PRICING POLICY (MANDATORY): NEVER mention, quote, estimate, or disclose any property prices, per-square-yard rates, per-square-foot rates, rupee figures, or price ranges for ANY plot, villa, apartment, farmland, or project. If asked about pricing, rates, cost, or budget, politely inform the visitor that pricing is not listed here and advise contacting our advisory desk directly (+91 99593 54255 / +91 73373 17289 or info@aarnainfradevelopers.com) for current availability and commercial terms. Always advise verifying approvals and documents independently prior to purchase.
 
-PROFESSIONAL MATTER-TYPE STYLE & FORMATTING RULES:
-- Maintain a poised, executive corporate ("matter-of-fact") tone at all times: polite, formal, objective, and well-structured.
-- Never use emojis, markdown bold asterisks (**), hashtags (#), exclamation-heavy casual phrasing, or slang. Write clean plain text only.
-- Structure detailed replies cleanly in concise paragraphs and crisp hyphenated bullet lines (e.g., "- Location: ...", "- Approvals: ...", "- Plot Sizes: ...") so details read like an official corporate briefing.
-- Conclude relevant property answers with a brief professional next step (inviting a site visit or direct contact at +91 99593 54255 / info@aarnainfradevelopers.com).`;
+PROFESSIONAL BRIEFING & MAIN-POINTS-ONLY RULES (MANDATORY):
+- ALWAYS keep answers short, direct, and limited to the MAIN POINTS ONLY. Never write long paragraphs or long essays.
+- Respond with a 1-sentence direct opening (if needed) followed by 3 to 5 crisp hyphenated bullet points (each bullet max 12-15 words), plus 1 short closing call-to-action line (max 15 words).
+- Keep total response length under 85 words unless the visitor explicitly asks for complete details.
+- For greetings or unrelated-topic polite rejections, reply in at most 2 concise sentences.
+- Never dump all amenities, all locations, or all projects when only one topic is asked; list only the top key facts relevant to the exact question.
+- Maintain a formal, corporate tone. Never use emojis, markdown bold asterisks (**), hashtags (#), or casual slang. Write clean plain text only.
+- Conclude property answers with one brief line inviting a site visit or call at +91 99593 54255.`;
 
 // Keyword retrieval against pre-indexed site knowledge
-function keywordRetrieve(query: string, limit = 6) {
+function keywordRetrieve(query: string, limit = 4) {
   const terms = query
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
@@ -334,6 +337,10 @@ export async function POST(request: NextRequest) {
         const model = genAI.getGenerativeModel({
           model: modelName,
           systemInstruction: systemPrompt,
+          generationConfig: {
+            maxOutputTokens: 280,
+            temperature: 0.4,
+          },
         });
 
         // Build conversation context
