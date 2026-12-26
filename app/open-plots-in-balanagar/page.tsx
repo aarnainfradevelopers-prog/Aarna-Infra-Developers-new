@@ -65,7 +65,7 @@ export default function OpenPlotsBalanagarPage() {
         {
           name: "Golden Farm",
           href: "/projects/Golden-Farm",
-          image: "/img/farmlands-category.jpg",
+          image: "/img/projects/Golden-Farm.jpg",
           alt: "Golden Farm managed farmland plots at Kallepally, Balanagar",
           location: "Kallepally, Balanagar · Near Shadnagar",
           extent: "14.16 Acres",
