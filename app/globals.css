@@ -235,7 +235,7 @@
 .aa-reviews-marquee::before,.aa-reviews-marquee::after{content:"";position:absolute;top:0;bottom:0;width:clamp(24px,6vw,96px);z-index:2;pointer-events:none}
 .aa-reviews-marquee::before{left:0;background:linear-gradient(to right,var(--aarna-ivory),transparent)}
 .aa-reviews-marquee::after{right:0;background:linear-gradient(to left,var(--aarna-ivory),transparent)}
-.aa-reviews-track{display:flex;align-items:stretch;gap:16px;width:max-content;animation:aaReviewsScroll 55s linear infinite;will-change:transform}
+.aa-reviews-track{display:flex;align-items:stretch;gap:16px;width:max-content;animation:aaReviewsScroll 80s linear infinite;will-change:transform}
 .aa-reviews-marquee:hover .aa-reviews-track,.aa-reviews-marquee:focus-within .aa-reviews-track{animation-play-state:paused}
 .aa-review-card{flex:0 0 clamp(250px,24vw,310px);display:flex;flex-direction:column;justify-content:space-between;background:var(--aarna-paper);border:1px solid var(--aarna-line);border-top:2px solid var(--aarna-olive);padding:16px 18px;box-shadow:0 6px 18px rgba(40,51,45,.04);transition:border-color .25s ease,transform .25s ease}
 .aa-review-card:hover{border-color:var(--aarna-bronze);border-top-color:var(--aarna-maroon);transform:translateY(-2px)}

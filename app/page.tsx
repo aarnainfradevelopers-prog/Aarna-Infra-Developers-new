@@ -307,6 +307,60 @@ const clientReviews: ClientReview[] = [
       "I will definitely recommend them to everyone I know!",
     ],
   },
+  {
+    name: "Gopala Naidu",
+    initials: "GN",
+    avatarBg: "#405448",
+    meta: "3 reviews",
+    date: "2 years ago",
+    paragraphs: [
+      "1) Quite impressed with the narration with necessary facts by K Arjun of Aarna regarding the upcoming Kartikeya project@ Bhoothpur under MUDA limits. Decided to participate as a stake holder.",
+      "2) Arjun & his team have scheduled visits to MRO offices, conveniently in a planned way and completed the Dharani procedures for registration / compliances.",
+      "3)In a nutshell, Arjun K is excellent in his approach & attitude and is sincere in presentation of the project & also has good comprehension about growth prospects of the investors.",
+      "4)I am a satisfied customer of Aarna and wish Arjun the very best in his business endeavours.",
+    ],
+  },
+  {
+    name: "Nageshwar Reddy K",
+    initials: "NR",
+    avatarBg: "#751d32",
+    meta: "2 reviews",
+    date: "3 years ago",
+    paragraphs: [
+      "AARNA INFRA DEVELOPERS managed by Arjun Kommalapati. he made me buying/investing in land with futuristic vision along with smooth and pleasant experience.he is extremly helpful&responsive. He remained confident when i encountered challenges&always kept me on target. I would highly recommend AID group to any one for better/best investments. He was treated me like his younger brother. My heartfull thanks to Arjun.",
+      "Thanks, Arjun,Aarna Infra Developers. I am Very happy and satisfied with your wonderful services and updates.",
+    ],
+  },
+  {
+    name: "Penumuchu Anil kumar",
+    initials: "PA",
+    avatarBg: "#304237",
+    meta: "5 reviews · 1 photo",
+    date: "3 years ago",
+    paragraphs: [
+      'Finding and buying a property was not an easy Today but , "Aarna infra developers" made it possible in a very easy way. Mr Arjun Kommalpati was so down to earth and soft spoken & Trust worthy person. He guided us in a right way and helped us obtain the excellent property. I would highly recommend "Aarna infra developers" to anyone looking to purchase property. Thanks Arjun Garu.',
+    ],
+  },
+  {
+    name: "Prasanna Kumar",
+    initials: "P",
+    avatarBg: "#aa8961",
+    meta: "1 review",
+    date: "3 years ago",
+    paragraphs: [
+      "Arjun is an expert in futuristic investments. When I am looking to invest, he recommended me Karthikeya Green County, which is within an hour from airport and 20 mins from Regional Ring Road. When I visited the site, it has everything, I am looking for an investment. Huge upcoming IT park, Olectra electric bus manufacturing unit, Amar Raja gigafactory, Karvena reservoir, SEZs, schools & colleges. I immediately bought 1.5 acres in this venture. Arjun helped me to get best plots for this acre investment. Arjun made the entire process from site visit to registration very smooth and hassle free. In addition, he also gives continuous updates on ongoing developments around this area, so that you know how your investment is growing. Thanks Arjun and Aarna Infra for recommending Karthikeya Green County.",
+    ],
+  },
+  {
+    name: "Ricky Shah",
+    initials: "R",
+    avatarBg: "#405448",
+    meta: "3 reviews",
+    date: "3 years ago",
+    paragraphs: [
+      "Mr. Arjun Kommalapati is having excellent knowledge in Hyderabad real estate market. He always provided excellent advice and many investment options. I have taken 1500 sq yards recently. I am really happy with the service.I strongly recommend Aarna Infra Developers to all the investors. Thanks Mr.Arjun.",
+    ],
+  },
 ];
 
 export default function Home() {
