@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import BrandLogo from "./components/BrandLogo";
 
 export const metadata: Metadata = {
   title: "404 Not Found | Aarna Infra Developers",
@@ -21,10 +21,12 @@ export default function NotFound() {
           aria-label="Aarna Infra Developers home"
           className="inline-block overflow-hidden rounded-2xl border border-gold/45 bg-[#730302] shadow-sm"
         >
-          <BrandLogo
+          <Image
+            src="/img/Logo.jpg"
             alt="Aarna Infra Developers"
             width={540}
             height={540}
+            unoptimized
             className="mx-auto h-28 w-28 object-cover sm:h-32 sm:w-32"
           />
         </Link>

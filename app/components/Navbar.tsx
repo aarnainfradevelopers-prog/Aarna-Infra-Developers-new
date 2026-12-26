@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
-import BrandLogo from "./BrandLogo";
 
 const PHONE = "+919959354255";
 
@@ -66,10 +66,12 @@ export default function Navbar() {
             aria-label="Aarna Infra Developers home"
             className="flex shrink-0 items-center gap-2.5 sm:gap-3"
           >
-            <BrandLogo
+            <Image
+              src="/img/Logo.jpg"
               alt="Aarna Infra Developers logo"
               width={54}
               height={54}
+              unoptimized
               priority
               className="h-11 w-11 shrink-0 rounded-xl object-cover shadow-sm sm:h-[54px] sm:w-[54px]"
             />

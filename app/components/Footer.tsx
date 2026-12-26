@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BrandLogo from "./BrandLogo";
+import Image from "next/image";
 
 const propertyLinks = [
   { label: "Open plots", href: "/openplots" },
@@ -88,10 +88,12 @@ export default function Footer() {
               aria-label="Aarna Infra Developers home"
               className="inline-flex items-center gap-3"
             >
-              <BrandLogo
+              <Image
+                src="/img/Logo.jpg"
                 alt="Aarna Infra Developers logo"
                 width={54}
                 height={54}
+                unoptimized
                 className="h-[54px] w-[54px] shrink-0 rounded-xl object-cover shadow-sm"
               />
               <span className="flex flex-col items-center text-center leading-none">

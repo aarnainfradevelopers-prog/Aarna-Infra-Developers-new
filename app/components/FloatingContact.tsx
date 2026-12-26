@@ -2,8 +2,8 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Send, X } from "lucide-react";
-import BrandLogo from "./BrandLogo";
 
 function GeminiSparkIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
@@ -286,9 +286,11 @@ export default function FloatingContact() {
           <div className="flex items-center justify-between gap-3 border-b border-gold/35 bg-olive-dark px-5 py-4 text-pearl">
             <div className="flex items-center gap-3">
               <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/60 bg-[#730302] shadow-sm">
-                <BrandLogo
+                <Image
+                  src="/img/Logo.jpg"
                   alt="Aarna Infra Developers logo"
                   fill
+                  unoptimized
                   sizes="48px"
                   className="object-cover"
                 />
