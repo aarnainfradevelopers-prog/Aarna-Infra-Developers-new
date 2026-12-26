@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
+import { CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Magadha`;
@@ -38,7 +39,7 @@ const summary = [
   ["Project Area", "32 Acres"],
   ["Total Plots", "435"],
   ["DTCP Number", "261/2023/H"],
-  ["RERA Number", "P02400008668 (Verify on rera.telangana.gov.in)"],
+  ["RERA Number", "P02400008668"],
   ["Plot Sizes", "165–500 Sq. Yds."],
   ["Road", "Srisailam Highway"],
   ["Bank Loan", "Available, subject to lender approval"],
@@ -80,7 +81,7 @@ const faqs = [
   },
   {
     q: "Is Magadha DTCP and RERA approved?",
-    a: "Magadha carries DTCP No. 261/2023/H and Telangana RERA Registration No. P02400008668. Buyers can verify current registration status on the official TG RERA portal.",
+    a: "Magadha carries DTCP No. 261/2023/H and RERA No. P02400008668.",
   },
   {
     q: "Are bank loans available?",
@@ -623,6 +624,15 @@ export default function MagadhaPage() {
           </div>
         </div>
       </section>
+
+      <CorridorRelatedLinks
+        links={[
+          { label: "Open Plots in Kadthal", href: "/open-plots-in-kadthal" },
+          { label: "Plots Near Future City", href: "/plots-near-future-city-hyderabad" },
+          { label: "Plots on Srisailam Highway (NH-765)", href: "/plots-on-srisailam-highway" },
+          { label: "Srinivasam (Kadthal)", href: "/projects/srinivasam-open-plots-kadthal" },
+        ]}
+      />
 
       {/* PROPERTY CATEGORY LINKS */}
       <nav

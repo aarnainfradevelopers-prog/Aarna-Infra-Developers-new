@@ -25,7 +25,9 @@ const seoSearchColumns = [
       { label: "Open Plots for Sale in Kadthal", href: "/open-plots-in-kadthal" },
       { label: "Open Plots Near Future City", href: "/plots-near-future-city-hyderabad" },
       { label: "Open Plots for Sale in Sadashivpet", href: "/open-plots-in-sadashivpet" },
-      { label: "Open Plots in Balanagar (Near RRR)", href: "/open-plots-in-balanagar" },
+      { label: "Open Plots on Bangalore Highway", href: "/plots-on-bangalore-highway" },
+      { label: "Open Plots on Srisailam Highway", href: "/plots-on-srisailam-highway" },
+      { label: "Open Plots on Mumbai Highway", href: "/plots-on-mumbai-highway" },
       { label: "Open Plots in Hyderabad", href: "/openplots" },
       { label: "HMDA Master Plan – Kothur Zone", href: "/hmda-master-plan" },
       { label: "HMDA Master Plan – Maheshwaram Zone", href: "/hmda-master-plan" },
@@ -36,7 +38,7 @@ const seoSearchColumns = [
   {
     title: "Villas & Farm Lands",
     links: [
-      { label: "4 BHK Sky Villas in Kokapet", href: "/projects/fortune-sonthalia-sky-villas" },
+      { label: "4 BHK Sky Villas in Kokapet", href: "/sky-villas-in-kokapet" },
       { label: "Palm Villas in Bonguluru", href: "/projects/SLN-Sundaram-Palm-Villas" },
       { label: "Gated Community Villas in Hyderabad", href: "/villas-houses" },
       { label: "Managed Farmlands in Balanagar", href: "/projects/Golden-Farm" },

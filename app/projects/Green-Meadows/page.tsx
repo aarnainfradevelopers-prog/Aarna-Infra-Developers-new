@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
+import { CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Green-Meadows`;
@@ -85,7 +86,7 @@ const faqs = [
   },
   {
     q: "What are the approval numbers?",
-    a: "Green Meadows carries DTCP (MUDA) LP No. 398091/LP/GP/204883/0017/2024 and TG RERA Registration No. P01400008728. Buyers should independently verify current validity on the official portal.",
+    a: "Green Meadows carries DTCP (MUDA) LP No. 398091/LP/GP/204883/0017/2024 and RERA No. P01400008728.",
   },
   {
     q: "Are bank loans available?",
@@ -650,6 +651,15 @@ export default function GreenMeadowsPage() {
           </div>
         </div>
       </section>
+
+      <CorridorRelatedLinks
+        links={[
+          { label: "Open Plots in Balanagar", href: "/open-plots-in-balanagar" },
+          { label: "Open Plots in Shadnagar", href: "/open-plots-in-shadnagar" },
+          { label: "Plots on Bangalore Highway (NH-44)", href: "/plots-on-bangalore-highway" },
+          { label: "Golden Terra (Shadnagar)", href: "/projects/Golden-Terra" },
+        ]}
+      />
 
       {/* PROPERTY CATEGORY LINKS */}
       <nav

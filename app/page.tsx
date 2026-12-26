@@ -59,7 +59,7 @@ const projects = [
     name: "Srinivasam",
     location: "Kadthal · Near Future City",
     description:
-      "DTCP & RERA approved residential open plots near Future City on Srisailam Highway.",
+      "Residential open plots near Future City on Srisailam Highway.",
     image: "/img/srinivasplot2.jpeg",
     imageClass: "object-[50%_22%]",
     href: "/projects/srinivasam-open-plots-kadthal",
@@ -116,7 +116,7 @@ const values = [
   { title: "Personalized assistance", text: "Discuss your requirements directly." },
   { title: "Site visit coordination", text: "Experience the property in person." },
   { title: "Home loan assistance", text: "Coordinate plot and home loan enquiries with partner banks." },
-  { title: "RERA & approval guidance", text: "Verify HMDA, DTCP and RERA details upfront." },
+  { title: "Approval & document review", text: "Review layout records and ownership details upfront." },
   { title: "NRI & outstation support", text: "Smooth remote coordination and documentation assistance." },
 ];
 
@@ -143,38 +143,59 @@ const guideItems = [
 
 const faqs = [
   {
-    q: "What types of properties can I explore?",
-    a: "Open plots, villas, apartments and farmland in Hyderabad and surrounding locations. Contact our team for current options.",
+    q: "Which real estate categories can I compare on Aarna Infra Developers?",
+    a: "You can browse four dedicated property categories across our platform: Open Plots (/openplots), Villas & Houses (/villas-houses), Apartments (/apartments), and Managed Farmlands (/farmlands) spanning Hyderabad's emerging corridors.",
   },
   {
-    q: "Can I arrange a site visit?",
-    a: "Yes. Contact our team to discuss a convenient date, preferred property and location, subject to availability.",
+    q: "Who leads Aarna Infra Developers and where is the office located?",
+    a: "Founded in 2008 and led by Founder & CEO Arjun Kommalapati alongside Director Sandhya Rani Kommalapati, Aarna Infra Developers operates from Kakatiya Hills, Madhapur, Hyderabad.",
   },
   {
-    q: "How do I check a project's approvals?",
-    a: "Ask for project-specific documents and review the relevant approval and registration details with a qualified professional before buying.",
+    q: "How do the dedicated Hyderabad growth corridor pages help buyers?",
+    a: "Our corridor guides for Shadnagar, Kadthal, Future City, Sadashivpet, Balanagar, NH-44, NH-765, NH-65, and Kokapet bring together listed projects, connectivity snapshots, buyer checklists, and corridor status updates in one place.",
   },
   {
-    q: "Are bank loans available for the properties?",
-    a: "Bank loans are available for approved layouts subject to lender eligibility. Contact our team for bank loan coordination assistance.",
+    q: "Does Aarna Infra Developers provide area planning maps online?",
+    a: "Yes. Our Master Plan directory (/hmda-master-plan) covers 30+ areas across the Hyderabad Metropolitan Region — including Shamshabad, Kothur, Maheshwaram, Shankarpally, and Yacharam — so you can check statutory land-use zones before visiting a site.",
   },
   {
-    q: "What documents should I check before buying?",
-    a: "Layout approval (HMDA/DTCP), LP number, mother deed, encumbrance certificate, revenue records, layout plan, RERA registration (where applicable), and title documentation. Independent legal review is recommended.",
+    q: "Where can buyers review layout approval numbers and project documents?",
+    a: "Each project page displays its layout permit references, plot dimensions, and Last Verified date in its quick summary table, and our Madhapur advisory team shares full project document copies for independent legal verification.",
   },
   {
-    q: "Can NRIs buy properties from Aarna Infra Developers?",
-    a: "Yes, NRIs can purchase residential properties subject to FEMA/RBI regulations. We provide NRI property services with remote coordination and documentation assistance.",
+    q: "How does the website distinguish real site photos from architectural renders?",
+    a: "Project portfolio cards label verified site photography separately from architectural renders, and flagship plotted developments display a dated Site Progress Tracker covering entrance arches, internal roads, electricity, and water lines.",
   },
   {
-    q: "What are the key locations where Aarna has projects?",
-    a: "Shadnagar (Bangalore Highway), Kadthal (Srisailam Highway), Balanagar, Sadashivpet (Mumbai Highway), Kothur, Kollur, Mokila, Tellapur, Shamshabad, and near Financial District, Kokapet, Attapur, Budvel, and Rajendra Nagar.",
+    q: "What does Aarna Market Intelligence track across Hyderabad corridors?",
+    a: "Aarna Market Intelligence separates operational highways, rail stations, and civic facilities from officially approved or proposed plans (such as Regional Ring Road stretches and Future City corridors) so buyers can make realistic evaluations.",
   },
   {
-    q: "How long has Aarna Infra Developers been in business?",
-    a: "Aarna Infra Developers was founded in 2008 and has 15+ years of experience in Hyderabad real estate, serving 5000+ families.",
+    q: "How do I schedule a guided property site visit or consultation?",
+    a: "Book through our Contact page, message our advisory team via the WhatsApp button, or call 099593 54255 / +91 73373 17289 during office hours (Mon–Sat, 9:00 AM–7:00 PM IST).",
+  },
+  {
+    q: "Can NRI and outstation buyers review layouts and documentation remotely?",
+    a: "Yes. Our Madhapur team shares layout plans and approval references digitally, arranges guided site visits for local family members, and coordinates bank plot loans and registration support under FEMA and RBI regulations.",
+  },
+  {
+    q: "Can real estate advisors or job seekers connect with Aarna through the website?",
+    a: "Yes. Independent advisors can register through our Channel Partner portal (/channel-partner), while candidates seeking sales, marketing, operations, or site coordination roles can apply directly on our Careers page (/career).",
   },
 ];
+
+const homepageFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.a,
+    },
+  })),
+};
 
 const quickLinks = [
   { label: "Open plots", href: "/openplots" },
@@ -409,11 +430,11 @@ export default function Home() {
             <div className="aa-wrap grid grid-cols-2 gap-3 py-3 text-[12.5px] font-semibold text-[#28332d] md:grid-cols-4 md:gap-6">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#405448]" aria-hidden="true" />
-                <span>TG RERA Agent · A02400003358</span>
+                <span>Trusted Advisory Since 2008</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#405448]" aria-hidden="true" />
-                <span>HMDA &amp; DTCP Approved Layouts</span>
+                <span>Verified Layout Documentation</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#405448]" aria-hidden="true" />
@@ -668,10 +689,16 @@ export default function Home() {
 
         {/* FAQ */}
         <section className="aa-section aa-wrap aa-faq">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(homepageFaqSchema).replace(/</g, "\\u003c"),
+            }}
+          />
           <div>
             <div className="aa-kicker">Frequently asked questions</div>
             <h2>A little more clarity.</h2>
-            <p>Helpful answers before you start your search.</p>
+            <p>Helpful answers about our platform, approvals and site visits.</p>
           </div>
           <div>
             {faqs.map((faq) => (

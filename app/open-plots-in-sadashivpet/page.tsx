@@ -33,21 +33,21 @@ export default function OpenPlotsSadashivpetPage() {
       slug="/open-plots-in-sadashivpet"
       kicker="Mumbai Highway (NH-65) Corridor"
       h1="Open Plots for Sale in Sadashivpet"
-      subtitle="Explore DTCP and RERA listed villa open plots in Sadashivpet town along the Hyderabad–Mumbai Highway (NH-65), close to the MRO Office, schools, banks and industrial hubs."
+      subtitle="Explore villa open plots in Sadashivpet town along the Hyderabad–Mumbai Highway (NH-65), close to the MRO Office, schools, banks and industrial hubs."
       heroImage="/img/golden-city/image-1.jpg"
       heroAlt="Golden City open plots in Sadashivpet along Mumbai Highway NH-65"
       heroCaptionTitle="Sadashivpet · NH-65 Mumbai Highway"
-      heroCaptionSub="DTCP & TG RERA Listed Layout"
+      heroCaptionSub="Gated Villa Open Plots"
       corridorStats={[
         { value: "NH-65 Access", label: "Mumbai Highway" },
         { value: "20 Acres", label: "Proposed Extent" },
-        { value: "DTCP & RERA", label: "Listed Approvals" },
+        { value: "60 & 33 ft", label: "CC Internal Roads" },
         { value: "Town Proximity", label: "Near MRO & Bus Stand" },
       ]}
       overviewTitle="Why West Hyderabad buyers look at Sadashivpet."
       overviewParagraphs={[
         "Sadashivpet is an established municipal town along the Mumbai National Highway (NH-65) west of Sangareddy and Patancheru. Proximity to MRF manufacturing, existing educational institutions, municipal services and Nimz/industrial corridors supports practical town-edge residential growth.",
-        "Buyers evaluating plots in Sadashivpet should review DTCP/Municipality layout permissions, confirm TG RERA status on the official portal and inspect actual road widths and plot boundary markings on site.",
+        "Buyers evaluating plots in Sadashivpet should review layout permissions, road widths and plot boundary markings on site.",
       ]}
       projects={[
         {
@@ -58,7 +58,7 @@ export default function OpenPlotsSadashivpetPage() {
           location: "Sadashivpet Town · Near MRO Office & Mumbai Hwy",
           extent: "Proposed 20 Acres",
           plotSizes: "Villa Open Plots",
-          approvals: "DTCP & RERA",
+          approvals: "60 & 33 ft CC Roads · Parks",
           description:
             "Villa open plots within town convenience near Sadashivpet MRO Office and Bus Stand, featuring 60 ft & 33 feet CC roads, mini tankbund view, entrance arch and landscaped parks.",
         },
@@ -85,7 +85,7 @@ export default function OpenPlotsSadashivpetPage() {
         },
       ]}
       dueDiligenceItems={[
-        "Verify DTCP LP No. 007/LO/3054/2024 and RERA No. P01100009959 on official portals.",
+        "Review Golden City layout permit No. 007/LO/3054/2024 and registration No. P01100009959.",
         "Confirm municipal access, CC road widths (60 ft & 33 ft) and drainage connections on site.",
         "Inspect mother deed, encumbrance certificate and plot boundary markings.",
         "Confirm bank loan availability and lender terms before signing booking documents.",

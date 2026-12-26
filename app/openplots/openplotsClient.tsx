@@ -139,8 +139,24 @@ const faqs = [
     a: "No. Some project cards are marked SOLD. Check each card's status and contact the team to clarify whether any plots are currently available.",
   },
   {
-    q: "What is the difference between HMDA and DTCP approved plots?",
-    a: "HMDA approvals apply within the Hyderabad Metropolitan Region, while DTCP approvals apply outside HMDA limits. Both indicate that a layout has been reviewed against applicable regulations, but buyers should always verify the approval copy and LP number for the specific project.",
+    q: "What is an HMDA-approved plot?",
+    a: "An HMDA-approved plot belongs to a residential or commercial layout sanctioned by the Hyderabad Metropolitan Development Authority within the Hyderabad Metropolitan Region, meeting statutory norms for road widths, open spaces and infrastructure.",
+  },
+  {
+    q: "What is a DTCP-approved plot?",
+    a: "A DTCP-approved plot belongs to a layout sanctioned by the Directorate of Town and Country Planning in Telangana areas outside HMDA jurisdiction, confirming that layout planning, roads and public open spaces comply with state planning rules.",
+  },
+  {
+    q: "How can I verify a property's RERA registration?",
+    a: "Review the registration ID and Layout Permit (LP) number listed on the project page and cross-check the developer name, approved project name, survey numbers and sanction copies with state regulatory records before booking.",
+  },
+  {
+    q: "Is RERA registration mandatory for every open plot?",
+    a: "RERA registration applies to real estate projects that exceed statutory land-area or unit thresholds (over 500 sq. metres or more than 8 units/plots). Projects below threshold limits or completed before the Act's commencement may follow local layout rules.",
+  },
+  {
+    q: "What documents should I verify before buying an open plot?",
+    a: "Inspect the sanctioned layout approval copy, LP number, mother deed and link documents, 30-year Encumbrance Certificate (EC), revenue records (pahani/passbook), plot boundary demarcation, and project registration details with a legal professional.",
   },
   {
     q: "Can I get a bank loan for an open plot in Hyderabad?",
@@ -229,13 +245,13 @@ export default function OpenPlotsPage() {
         "@type": "ListItem",
         position: 2,
         name: "Projects",
-        item: "https://aarnainfradevelopers.com/openplots",
+        item: "https://aarnainfradevelopers.com/projects",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Open Plots",
-        item: "https://aarnainfradevelopers.com/openplots.html",
+        item: "https://aarnainfradevelopers.com/openplots",
       },
     ],
   };
@@ -425,8 +441,7 @@ export default function OpenPlotsPage() {
               Developers showcases real estate projects in locations including
               Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur and Balanagar.
               Explore the available project listings to compare locations and
-              request information about plot availability, pricing and
-              property details.
+              request information about plot availability and property details.
             </p>
 
             <p>
@@ -448,8 +463,8 @@ export default function OpenPlotsPage() {
                 HMDA &amp; DTCP Approved Layouts
               </h3>
               <p className="mt-1 text-sm leading-6 text-[#5D554F]">
-                Verified documentation with site-visit support and transparent
-                pricing.
+                Verified documentation with site-visit support and clear
+                guidance.
               </p>
             </div>
           </div>
@@ -671,29 +686,11 @@ export default function OpenPlotsPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
-              Open Plots for Sale Near Hyderabad
+              Corridor &amp; Approval Overview Across Hyderabad
             </h2>
 
             <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
-              <p>
-                Looking for open plots for sale near Hyderabad? Aarna Infra
-                Developers showcases real estate projects in locations
-                including Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur
-                and Balanagar. Explore the available project listings to
-                compare locations and request information about plot
-                availability, pricing and property details.
-              </p>
-
-              <p>
-                When searching for residential plots in Hyderabad and
-                surrounding areas, consider road connectivity, nearby
-                infrastructure, development in the locality, plot dimensions,
-                documentation and your intended use. Comparing these factors
-                can help you shortlist a property that matches your needs and
-                budget.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
+              <h3 className="pt-2 text-xl font-bold text-[#292321] sm:text-2xl">
                 Open Plots in Shadnagar and Near the Regional Ring Road
               </h3>
 

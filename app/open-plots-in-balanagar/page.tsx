@@ -6,7 +6,7 @@ const pageUrl = "https://aarnainfradevelopers.com/open-plots-in-balanagar";
 export const metadata: Metadata = {
   title: "Open Plots in Balanagar Near RRR & NH-44",
   description:
-    "Explore DTCP & TG RERA approved villa open plots and managed farmlands in Balanagar near Shadnagar, RRR and Bangalore Highway (NH-44). View Green Meadows & Golden Farm with Aarna Infra.",
+    "Explore villa open plots and managed farmlands in Balanagar near Shadnagar, RRR and Bangalore Highway (NH-44). View Green Meadows & Golden Farm with Aarna Infra.",
   keywords: [
     "open plots in Balanagar",
     "plots for sale in Balanagar Town",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Open Plots in Balanagar Near RRR & NH-44 | Aarna Infra",
     description:
-      "Compare DTCP (MUDA) & TG RERA listed villa open plots and managed farm lands in Balanagar Town near Shadnagar.",
+      "Compare villa open plots and managed farm lands in Balanagar Town near Shadnagar.",
     url: pageUrl,
     siteName: "Aarna Infra Developers",
     locale: "en_IN",
@@ -33,16 +33,16 @@ export default function OpenPlotsBalanagarPage() {
       slug="/open-plots-in-balanagar"
       kicker="Bangalore Highway · RRR Corridor"
       h1="Open Plots in Balanagar Near RRR"
-      subtitle="Explore DTCP (MUDA) & TG RERA approved villa open plots and managed plantation farm plots in Balanagar Town near Shadnagar, close to NH-44 and the Regional Ring Road alignment."
+      subtitle="Explore gated villa open plots and managed plantation farm plots in Balanagar Town near Shadnagar, close to NH-44 and the Regional Ring Road alignment."
       heroImage="/img/green-meadows/image-1.jpg"
       heroAlt="Green Meadows open plots in Balanagar Town near NH-44 and RRR"
       heroCaptionTitle="Balanagar · Shadnagar Growth Belt"
-      heroCaptionSub="DTCP / MUDA & TG RERA Listed"
+      heroCaptionSub="Villa Plots & Managed Farmlands"
       corridorStats={[
         { value: "200 m", label: "Near NH-44 Highway" },
         { value: "200–500", label: "Sq. Yards Villa Plots" },
         { value: "80 & 60 ft", label: "Internal CC Roads" },
-        { value: "TG RERA", label: "Registered Layout" },
+        { value: "Clear Title", label: "Verified Documentation" },
       ]}
       overviewTitle="Why homebuyers consider Balanagar near Shadnagar."
       overviewParagraphs={[
@@ -58,7 +58,7 @@ export default function OpenPlotsBalanagarPage() {
           location: "Balanagar Town · Approx. 300 m from RRR & 200 m from NH-44",
           extent: "Villa Open Plots",
           plotSizes: "200 – 500 sq. yds.",
-          approvals: "DTCP (MUDA) & RERA",
+          approvals: "80 & 60 ft CC Roads · Drainage",
           description:
             "Gated villa open plots with entrance arch, 80 ft & 60 ft CC roads, underground drainage, plot water connections, walking track and rainwater harvesting pits.",
         },
@@ -109,9 +109,9 @@ export default function OpenPlotsBalanagarPage() {
             "Green Meadows offers 200–500 sq. yd. villa open plots in Balanagar Town, and Golden Farm offers 2–5 Gunta managed plantation plots at Kallepally, Balanagar.",
         },
         {
-          question: "Is Green Meadows RERA registered?",
+          question: "What approvals apply to Green Meadows in Balanagar?",
           answer:
-            "Yes. Green Meadows lists TG RERA Registration No. P01400008728 and DTCP (MUDA) LP No. 398091/LP/GP/204883/0017/2024.",
+            "Green Meadows lists Registration No. P01400008728 and Layout Permit No. 398091/LP/GP/204883/0017/2024.",
         },
         {
           question: "Can bank loans be availed for villa plots in Balanagar?",

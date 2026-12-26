@@ -34,21 +34,21 @@ export default function OpenPlotsKadthalPage() {
       slug="/open-plots-in-kadthal"
       kicker="Srisailam Highway · Future City Corridor"
       h1="Open Plots in Kadthal Near Future City"
-      subtitle="Explore DTCP and RERA listed residential plotted developments in Kadthal along the Srisailam Highway, close to Maisigandi Temple and the Future City growth zone."
+      subtitle="Explore residential plotted developments in Kadthal along the Srisailam Highway, close to Maisigandi Temple and the Future City growth zone."
       heroImage="/assets/img/projects/openplots/Magadha-1.jpg"
       heroAlt="Open plots in Kadthal along Srisailam Highway near Future City"
       heroCaptionTitle="Kadthal · Srisailam Highway Corridor"
-      heroCaptionSub="DTCP & TG RERA Listed Layouts"
+      heroCaptionSub="Gated Residential Layouts"
       corridorStats={[
         { value: "Srisailam Hwy", label: "Direct Access" },
         { value: "150–500", label: "Sq. Yards Options" },
-        { value: "DTCP & RERA", label: "Approved Layouts" },
+        { value: "Clear Title", label: "Approved Layouts" },
         { value: "Near Future City", label: "Growth Zone" },
       ]}
       overviewTitle="Evaluating Kadthal along Srisailam Highway."
       overviewParagraphs={[
         "Kadthal lies along the Srisailam Highway (NH-765) corridor south of Tukkuguda (ORR Exit 14) and Maheshwaram, offering direct connectivity toward Shamshabad International Airport, Adibatla and South Hyderabad employment hubs.",
-        "Interest in Kadthal has grown alongside planned developments around Future City and Pharma City. As always, Aarna Infra Developers advises buyers to separate confirmed infrastructure from proposed developments and verify DTCP layout sanction and TG RERA numbers directly before committing.",
+        "Interest in Kadthal has grown alongside planned developments around Future City. Aarna Infra Developers helps buyers evaluate layouts with clear title, finished internal roads and transparent documentation.",
       ]}
       projects={[
         {
@@ -59,7 +59,7 @@ export default function OpenPlotsKadthalPage() {
           location: "Maisigandi, Kadthal · Srisailam Highway",
           extent: "32 Acres (435 Plots)",
           plotSizes: "165 – 500 sq. yds.",
-          approvals: "DTCP & RERA",
+          approvals: "Clubhouse & Shivoham Park",
           description:
             "32-acre gated plotted community beside Maisigandi Temple near Future City, featuring Shivoham Theme Park, grand clubhouse, all BT roads and 24/7 security.",
         },
@@ -71,7 +71,7 @@ export default function OpenPlotsKadthalPage() {
           location: "Behind Kadthal Police Station · Near Future City",
           extent: "21 Acres",
           plotSizes: "150 – 500 sq. yds.",
-          approvals: "DTCP & RERA",
+          approvals: "BT Roads · Gated Security",
           description:
             "21-acre DTCP & RERA listed residential plotted layout on Srisailam Highway behind Kadthal Police Station with BT roads, avenue plantation and children's play area.",
         },
@@ -98,8 +98,8 @@ export default function OpenPlotsKadthalPage() {
         },
       ]}
       dueDiligenceItems={[
-        "Verify DTCP LP No. (Magadha: 261/2023/H; Srinivasam: 382/2021/H) on official records.",
-        "Confirm Telangana RERA registration numbers on rera.telangana.gov.in.",
+        "Request project approval copies (Magadha: 261/2023/H; Srinivasam: 382/2021/H).",
+        "Review layout registration details before completing booking.",
         "Inspect approach roads from Srisailam Highway and plot demarcation stones on site.",
         "Check HMDA/DTCP land-use zoning before long-term construction planning.",
         "Review clear title chain and bank loan eligibility with a qualified advocate.",

@@ -205,7 +205,7 @@ export default function LocationLandingPage({
                     <dd className="font-bold text-[#28332d]">{project.plotSizes}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-[#5c6860]">Approvals</dt>
+                    <dt className="font-semibold text-[#5c6860]">Highlights</dt>
                     <dd className="font-bold text-[#405448]">{project.approvals}</dd>
                   </div>
                 </dl>

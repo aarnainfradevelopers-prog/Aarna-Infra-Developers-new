@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
+import { ProjectJsonLd, CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/srinivasam-open-plots-kadthal`;
@@ -122,7 +123,7 @@ const faqs = [
   {
     question: "What are the DTCP and RERA numbers?",
     answer:
-      "Srinivasam carries DTCP LP No. 382/2021/H and RERA No. P02400004793. Verify the current registration and approval status on the official portals before purchasing.",
+      "Srinivasam carries DTCP LP No. 382/2021/H and RERA No. P02400004793.",
   },
   {
     question: "Is a bank loan available?",
@@ -144,6 +145,13 @@ export default function SrinivasamPage() {
 
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
+      <ProjectJsonLd
+        name="Srinivasam Open Plots"
+        pageUrl={pageUrl}
+        categoryName="Open Plots"
+        categoryUrl="/openplots"
+        faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))}
+      />
       {/* HERO */}
       <section className="relative isolate overflow-hidden px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div
@@ -564,7 +572,7 @@ export default function SrinivasamPage() {
               </h2>
               <p className="mt-4 leading-7 text-white/80">
                 Contact our team to enquire about current plot availability,
-                pricing, documentation and site visits.
+                documentation and site visits.
               </p>
             </div>
 
@@ -588,8 +596,14 @@ export default function SrinivasamPage() {
         </div>
       </section>
 
-   
-      
+      <CorridorRelatedLinks
+        links={[
+          { label: "Open Plots in Kadthal", href: "/open-plots-in-kadthal" },
+          { label: "Plots Near Future City", href: "/plots-near-future-city-hyderabad" },
+          { label: "Plots on Srisailam Highway", href: "/plots-on-srisailam-highway" },
+          { label: "Magadha (Kadthal)", href: "/projects/Magadha" },
+        ]}
+      />
     </main>
   );
 }

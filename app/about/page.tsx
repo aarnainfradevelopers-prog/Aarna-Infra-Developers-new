@@ -258,27 +258,6 @@ const processSteps = [
   },
 ];
 
-const testimonials = [
-  {
-    quote:
-      "The team shared every project detail clearly and arranged a site visit within a couple of days. It made comparing plots in Shadnagar much easier.",
-    name: "Ramesh K.",
-    role: "Plot Buyer, Shadnagar",
-  },
-  {
-    quote:
-      "I was exploring farmland near Kadthal and appreciated the honest information about land use and documentation. No pushy sales talk.",
-    name: "Sneha P.",
-    role: "Farmland Buyer, Kadthal",
-  },
-  {
-    quote:
-      "As an NRI, I needed someone to coordinate site visits and share documents. Their team was responsive and followed up consistently.",
-    name: "Arun V.",
-    role: "NRI Investor",
-  },
-];
-
 const faqs = [
   {
     q: "What types of properties does Aarna Infra Developers list?",
@@ -678,38 +657,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* TESTIMONIALS */}
-        <section className="aa-section aa-wrap">
-          <div className="aa-heading">
-            <div>
-              <div className="aa-kicker">Customer voices</div>
-              <h2>What buyers say about us.</h2>
-              <p>
-                A few words from customers who explored projects through our
-                team.
-              </p>
-            </div>
-          </div>
-          <div className="aa-grid-3">
-            {testimonials.map((t) => (
-              <figure className="aa-card" key={t.name}>
-                <div className="aa-label" aria-label="5 out of 5">
-                  ★★★★★
-                </div>
-                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption style={{ marginTop: 20, borderTop: "1px solid var(--aarna-line)", paddingTop: 16 }}>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: "var(--aarna-ink)", margin: 0 }}>
-                    {t.name}
-                  </p>
-                  <p style={{ fontSize: 12, color: "var(--aarna-muted)", margin: "4px 0 0" }}>
-                    {t.role}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
         {/* FAQ */}
         <section className="aa-section aa-wrap">
           <div className="aa-faq aa-faq--single" style={{ gridTemplateColumns: "1fr" }}>
@@ -760,19 +707,17 @@ export default function AboutPage() {
             <p>
               If you are searching for open plots for sale in Hyderabad,
               compare the location, connectivity, plot dimensions, available
-              infrastructure, price and applicable approvals for each project.
+              infrastructure and applicable approvals for each project.
               Before buying residential land, review the title documents, land
               use, encumbrance details and registration eligibility with
               qualified professionals.
             </p>
 
             <p>
-              Plot prices vary widely depending on location. Premium zones near
-              the Financial District and ORR corridors tend to be higher, while
-              emerging corridors along the Bengaluru highway and regional ring
-              road offer more affordable options. Buyers should think about
-              their budget, intended use and time frame before shortlisting a
-              location.
+              Buyers evaluate both well-established western hubs near the
+              Financial District and emerging highway corridors along the
+              Bengaluru, Srisailam and Mumbai highways based on commuting needs,
+              long-term development plans and household goals.
             </p>
 
             <p>

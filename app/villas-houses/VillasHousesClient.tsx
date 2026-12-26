@@ -465,8 +465,7 @@ export default function VillasHousesPage() {
               established neighbourhoods and developing areas. When
               comparing houses for sale in Hyderabad, consider the
               location, road connectivity, nearby infrastructure, property
-              specifications, amenities, documentation and total purchase
-              cost.
+              specifications, amenities and documentation.
             </p>
           </div>
 
@@ -630,31 +629,11 @@ export default function VillasHousesPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#292321] sm:text-4xl lg:text-5xl">
-              Villas for Sale in Hyderabad
+              Choosing Villas &amp; Gated Homes in Hyderabad
             </h2>
 
             <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
-              <p>
-                Looking for villas for sale in Hyderabad? Aarna Infra
-                Developers helps property buyers explore residential real
-                estate options that suit their location preferences,
-                lifestyle needs and budget. Whether you are searching for
-                luxury villas in Hyderabad, gated community villas, premium
-                homes or independent houses, explore the available project
-                information and contact our team for assistance.
-              </p>
-
-              <p>
-                Hyderabad offers residential property options across
-                established neighbourhoods and developing areas. When
-                comparing houses for sale in Hyderabad, consider the
-                location, road connectivity, nearby infrastructure, property
-                specifications, amenities, documentation and total purchase
-                cost. These factors can help you evaluate a property based
-                on your family&apos;s needs and long-term plans.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
+              <h3 className="pt-2 text-xl font-bold text-[#292321] sm:text-2xl">
                 Explore Luxury Villas and Gated Community Villas
               </h3>
 

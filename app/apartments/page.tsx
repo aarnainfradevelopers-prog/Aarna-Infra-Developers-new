@@ -693,16 +693,7 @@ export default function ApartmentsPage() {
             </h2>
 
             <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
-              <p>
-                Looking for apartments in Hyderabad? Aarna Infra Developers
-                showcases residential apartment projects to help homebuyers
-                explore locations, compare project information and enquire
-                about available options. Before choosing a flat, consider your
-                budget, preferred neighbourhood, travel requirements, floor
-                plan, amenities and the project&apos;s current availability.
-              </p>
-
-              <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">
+              <h3 className="pt-2 text-xl font-bold text-[#292321] sm:text-2xl">
                 Premium Flats and Gated Community Apartments
               </h3>
 
@@ -731,7 +722,7 @@ export default function ApartmentsPage() {
                 Kokapet and the Financial District are among the locations
                 buyers consider when exploring residential property in
                 Hyderabad. Compare commute times, nearby facilities, project
-                specifications and current pricing to determine whether a
+                specifications and availability to determine whether a
                 property suits your requirements.
               </p>
 
@@ -769,8 +760,8 @@ export default function ApartmentsPage() {
                 When comparing 2 BHK and 3 BHK flats in Hyderabad, consider
                 usable space, bedroom sizes, ventilation, natural light,
                 storage, parking and your long-term household needs. Confirm
-                the available configurations and prices directly for each
-                project; do not assume every project offers every layout.
+                the available configurations directly for each project; do
+                not assume every project offers every layout.
               </p>
 
               <p>

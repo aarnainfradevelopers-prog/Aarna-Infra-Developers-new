@@ -265,16 +265,32 @@ const faqs = [
 
 const seoFaqs = [
   {
+    q: "What is a Power of Attorney in a property transaction?",
+    a: "A Power of Attorney (POA) is a registered legal instrument authorizing a trusted representative to act on an owner's behalf for specified property matters, such as signing sale deeds or completing registration when the principal is unavailable or residing abroad.",
+  },
+  {
+    q: "Who can witness a property document?",
+    a: "Any adult of sound mind who is legally competent to contract (typically two witnesses for a sale deed or conveyance deed) can witness a property document by signing with valid identity details at the sub-registrar office.",
+  },
+  {
+    q: "Can NRIs purchase property in India?",
+    a: "Yes. Non-Resident Indians (NRIs) can purchase residential or commercial properties in India under FEMA guidelines using funds remitted through banking channels or NRE/NRO/FCNR accounts, though agricultural land generally requires prior RBI permission.",
+  },
+  {
+    q: "What is an Encumbrance Certificate (EC)?",
+    a: "An Encumbrance Certificate (EC) is an official sub-registrar record showing whether a property is free from legal or financial liabilities such as active mortgages, liens, or registered encumbrances over a specified period.",
+  },
+  {
     q: "What is property appraisal and why does it matter?",
-    a: "Property appraisal is the process of assessing a property's market value based on location, infrastructure, approvals, size and comparable sales. It helps buyers understand whether the asking price aligns with the local market and supports better decision-making.",
+    a: "Property appraisal evaluates location, infrastructure, layout approvals and comparable locality benchmarks to help buyers make well-informed decisions.",
   },
   {
     q: "How do I choose the right real estate service in Hyderabad?",
-    a: "Look for a service that offers clear project information, transparent pricing, documentation guidance and responsive support. Local market experience and familiarity with approvals and growth corridors are also important when comparing property services.",
+    a: "Look for an advisory team offering clear documentation support, responsive communication, local corridor knowledge and transparent guidance from site visits through registration.",
   },
   {
     q: "What makes a property a good long-term investment?",
-    a: "Location, connectivity, infrastructure growth, clear title, applicable approvals and surrounding development are key factors. Independent research and legal review are always recommended before making a property purchase.",
+    a: "Location, connectivity, infrastructure growth, clear title, applicable approvals and surrounding development are key factors. Independent legal review is always recommended before purchase.",
   },
 ];
 

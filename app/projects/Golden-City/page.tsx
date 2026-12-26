@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
+import { ProjectJsonLd, CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 export const dynamic = "force-dynamic";
 
@@ -138,6 +139,13 @@ const faqs = [
 export default function GoldenCityPage() {
   return (
     <main id="top" className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
+      <ProjectJsonLd
+        name="Golden City"
+        pageUrl={pageUrl}
+        categoryName="Open Plots"
+        categoryUrl="/openplots"
+        faqs={faqs}
+      />
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
@@ -524,6 +532,14 @@ export default function GoldenCityPage() {
           </Link>
         </div>
       </nav>
+
+      <CorridorRelatedLinks
+        links={[
+          { label: "Open Plots in Sadashivpet", href: "/open-plots-in-sadashivpet" },
+          { label: "Plots on Mumbai Highway (NH-65)", href: "/plots-on-mumbai-highway" },
+          { label: "Golden Terra (Shadnagar)", href: "/projects/Golden-Terra" },
+        ]}
+      />
     </main>
   );
 }

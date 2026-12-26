@@ -600,7 +600,7 @@ export default function FarmLandsPage() {
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#292321] sm:text-4xl lg:text-5xl">
-              Explore Farm Land Near Hyderabad
+              Corridor Highlights Across Hyderabad
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#5D554F] sm:text-lg">

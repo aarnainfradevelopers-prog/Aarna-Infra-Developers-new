@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectJsonLd, CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Oxy-Flora`;
@@ -147,6 +148,13 @@ export default function OxyFloraPage() {
       id="top"
       className="overflow-hidden bg-[#F9F6EF] text-[#292321]"
     >
+      <ProjectJsonLd
+        name="Oxy Flora"
+        pageUrl={pageUrl}
+        categoryName="Farm Lands"
+        categoryUrl="/farmlands"
+        faqs={faqs}
+      />
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
@@ -641,6 +649,14 @@ export default function OxyFloraPage() {
           </Link>
         </div>
       </nav>
+
+      <CorridorRelatedLinks
+        links={[
+          { label: "Plots on Srisailam Highway (NH-765)", href: "/plots-on-srisailam-highway" },
+          { label: "Open Plots in Kadthal", href: "/open-plots-in-kadthal" },
+          { label: "Golden Farm (Balanagar)", href: "/projects/Golden-Farm" },
+        ]}
+      />
     </main>
   );
 }

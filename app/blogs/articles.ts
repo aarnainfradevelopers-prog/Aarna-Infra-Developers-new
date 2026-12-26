@@ -718,4 +718,132 @@ export const blogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "shadnagar-vs-kadthal-vs-sadashivpet-comparison",
+    title: "Shadnagar vs Kadthal vs Sadashivpet – A Detailed Corridor Comparison",
+    description:
+      "Compare Hyderabad's three major open plot corridors — Shadnagar (NH-44), Kadthal (Srisailam Highway) and Sadashivpet (NH-65) across approvals, connectivity and buyer suitability.",
+    category: "Location Guides",
+    image: "/img/golden-terra/drone-3.jpg",
+    lead:
+      "Choosing between Shadnagar on Bangalore Highway, Kadthal on Srisailam Highway and Sadashivpet on Mumbai Highway depends on your commute direction, approval requirements and holding horizon.",
+    sections: [
+      {
+        heading: "1. Shadnagar & Balanagar (Bangalore Highway NH-44)",
+        paragraphs: [
+          "Shadnagar anchors Hyderabad's southern NH-44 corridor beyond Shamshabad Airport and Kothur, offering operational rail access, established logistics clusters and town civic facilities.",
+          "Flagship approved layouts such as Golden Terra beside Shadnagar Tollgate (HMDA LP No. 0466/HMDA/SWDL/2025, RERA No. P02400010212) and Green Meadows in Balanagar serve buyers prioritizing direct national highway frontage.",
+        ],
+      },
+      {
+        heading: "2. Kadthal & Maisigandi (Srisailam Highway NH-765)",
+        paragraphs: [
+          "Positioned along Srisailam Highway south of Tukkuguda ORR Exit 14 and near Future City master-planning corridors, Kadthal draws long-term investors and residential plot buyers looking at Adibatla and Pharma City ecosystems.",
+          "DTCP and RERA listed layouts such as Magadha (32 acres, RERA No. P02400008668) and Srinivasam (21 acres, RERA No. P02400004793) offer structured gated infrastructure.",
+        ],
+      },
+      {
+        heading: "3. Sadashivpet (Mumbai Highway NH-65)",
+        paragraphs: [
+          "Located west of Sangareddy along Mumbai Highway NH-65, Sadashivpet appeals to families and investors connected to West Hyderabad, Patancheru, MRF and industrial corridors.",
+          "Golden City near the Sadashivpet MRO Office (DTCP No. 007/LO/3054/2024, RERA No. P01100009959) combines town access with the officially approved northern RRR proximity.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which corridor is best for NH-44 connectivity?",
+        answer:
+          "Shadnagar and Balanagar sit directly along Hyderabad–Bengaluru Highway (NH-44) with rail connectivity and proximity to Shamshabad Airport.",
+      },
+      {
+        question: "Which corridor connects to Future City and Srisailam Highway?",
+        answer:
+          "Kadthal sits directly on Srisailam Highway (NH-765) south of ORR Exit 14, close to Future City planning zones.",
+      },
+      {
+        question: "Does Sadashivpet suit West Hyderabad commuters?",
+        answer:
+          "Yes. Sadashivpet connects directly via NH-65 toward Sangareddy and Patancheru ORR Exit 3.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-verify-telangana-rera-registration",
+    title: "How to Verify a Telangana RERA Registration Number",
+    description:
+      "Step-by-step guide to checking any open plot, villa or apartment project on the official Telangana RERA (TG RERA) portal before booking.",
+    category: "Approvals & Legal",
+    image: "/img/golden-city/image-1.jpg",
+    lead:
+      "Checking project documentation and official approval records before booking helps Hyderabad property buyers move forward with confidence.",
+    sections: [
+      {
+        heading: "Understanding TG RERA Number Formats",
+        paragraphs: [
+          "On the Telangana RERA portal, registered real estate projects carry registration IDs beginning with 'P' (for example P02400010212 for Golden Terra, P02400008668 for Magadha, P01400008728 for Green Meadows and P01100009959 for Golden City), while registered real estate agents carry IDs starting with 'A' (such as Aarna Infra Developers' agent registration A02400003358).",
+        ],
+      },
+      {
+        heading: "What to Match on the Official Portal",
+        paragraphs: [
+          "Always ask the project representative for the full sanction letter and cross-check every filed detail against official records.",
+        ],
+        bullets: [
+          "Match the exact registered project name, phase and registered promoter entity.",
+          "Confirm the district, mandal, village and exact survey numbers listed.",
+          "Verify the attached HMDA or DTCP Layout Permit (LP) number and validity dates.",
+          "Review quarterly construction and development updates filed by the promoter.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Where can buyers review Telangana project registration details?",
+        answer:
+          "Request the registration code and layout sanction letter from the developer or search the official state real estate regulatory records by project name.",
+      },
+      {
+        question: "What does a P-series vs A-series RERA number mean?",
+        answer:
+          "P-series numbers identify registered real estate projects, while A-series numbers identify registered real estate agents.",
+      },
+    ],
+  },
+  {
+    slug: "shadnagar-real-estate-outlook-2027",
+    title: "Shadnagar Real Estate Outlook 2027 – Infrastructure and Property Trends",
+    description:
+      "Objective review of operational highways, rail connectivity, proposed Regional Ring Road links and HMDA/DTCP plot buying fundamentals in Shadnagar heading into 2027.",
+    category: "Market Insight",
+    image: "/img/golden-terra/drone-2.jpg",
+    lead:
+      "Heading into 2027, Shadnagar remains a primary focus along South Hyderabad's NH-44 corridor. Separating operational infrastructure from proposed plans helps buyers make grounded decisions.",
+    sections: [
+      {
+        heading: "Operational Fundamentals Already Supporting Shadnagar",
+        paragraphs: [
+          "Unlike speculative greenfield locations without existing transport, Shadnagar already relies on an operational six-lane National Highway (NH-44), active passenger and freight rail links, NRSC (ISRO), warehousing parks and established municipal infrastructure.",
+        ],
+      },
+      {
+        heading: "Proposed Developments: Regional Ring Road & Corridor Growth",
+        paragraphs: [
+          "While the proposed southern Regional Ring Road (RRR) junction near Shadnagar and Balanagar is a long-term catalyst, prudent buyers evaluate plots based on confirmed layout approvals, immediate highway access and clear title chain rather than unverified timeline assumptions.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Should buyers check whether Shadnagar RRR stretches are operational or proposed?",
+        answer:
+          "Yes. Always verify official NHAI and state government notifications to distinguish operational highway connectivity from proposed alignments.",
+      },
+      {
+        question: "Which approved layouts showcase open plots near Shadnagar Tollgate?",
+        answer:
+          "Golden Terra beside Shadnagar Tollgate on NH-44 (HMDA & RERA listed) and Green Meadows in Balanagar (DTCP/MUDA & RERA listed) can both be visited with Aarna Infra Developers.",
+      },
+    ],
+  },
 ];

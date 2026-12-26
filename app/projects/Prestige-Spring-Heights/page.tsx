@@ -124,7 +124,7 @@ const faqs = [
   },
   {
     q: "What is the RERA number?",
-    a: "The project carries Telangana RERA registration number P02400009416. Verify current details on the official TG RERA portal.",
+    a: "Prestige Spring Heights carries RERA registration number P02400009416.",
   },
   {
     q: "What amenities are listed?",

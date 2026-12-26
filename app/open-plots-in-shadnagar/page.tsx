@@ -34,21 +34,21 @@ export default function OpenPlotsShadnagarPage() {
       slug="/open-plots-in-shadnagar"
       kicker="Bangalore Highway (NH-44) Corridor"
       h1="Open Plots for Sale in Shadnagar"
-      subtitle="Explore HMDA and DTCP approved residential and commercial open plots near Shadnagar Tollgate and Balanagar along Hyderabad–Bengaluru Highway (NH-44) and the Regional Ring Road (RRR) corridor."
+      subtitle="Explore approved residential and commercial open plots near Shadnagar Tollgate and Balanagar along Hyderabad–Bengaluru Highway (NH-44) and the Regional Ring Road (RRR) corridor."
       heroImage="/img/golden-terra/drone-3.jpg"
       heroAlt="Open plots in Shadnagar along Bangalore Highway NH-44 near Tollgate"
       heroCaptionTitle="Shadnagar · NH-44 Highway Corridor"
-      heroCaptionSub="HMDA & RERA Listed Layouts"
+      heroCaptionSub="Residential & Commercial Plots"
       corridorStats={[
         { value: "NH-44 Facing", label: "Bangalore Highway" },
         { value: "147–1200", label: "Sq. Yards Options" },
-        { value: "HMDA / DTCP", label: "Listed Approvals" },
+        { value: "Clear Title", label: "Verified Documentation" },
         { value: "Bank Loans", label: "Subject to Eligibility" },
       ]}
       overviewTitle="Why homebuyers & investors evaluate Shadnagar."
       overviewParagraphs={[
         "Shadnagar sits directly along Hyderabad–Bengaluru National Highway 44 (NH-44), connecting South Hyderabad, Shamshabad Airport, Kothur and Balanagar toward Jadcherla. Because of existing railway connectivity, nearby NRSC/ISRO campus, warehouse parks and residential expansion, buyers consider the belt for both end-use construction and long-term holding.",
-        "When choosing a plot in Shadnagar, verify whether a specific layout falls under HMDA or DTCP/MUDA jurisdiction, check TG RERA registration on the official portal, inspect road widths on site and review original link documents with an independent legal advisor.",
+        "When choosing a plot in Shadnagar, check the layout plan, inspect road widths on site and review original link documents with a qualified legal advisor.",
       ]}
       projects={[
         {
@@ -59,7 +59,7 @@ export default function OpenPlotsShadnagarPage() {
           location: "Beside Shadnagar Tollgate · NH-44 Facing",
           extent: "15 Acres",
           plotSizes: "147 – 1200 sq. yds.",
-          approvals: "HMDA & RERA",
+          approvals: "Highway Facing · 33 ft BT Roads",
           description:
             "Highway-facing residential and commercial plotted layout beside Shadnagar Tollgate near RRR, featuring 33 ft BT roads, CCTV security, avenue plantation and entrance arch.",
         },
@@ -71,7 +71,7 @@ export default function OpenPlotsShadnagarPage() {
           location: "Balanagar Town · Near Shadnagar & RRR",
           extent: "Villa Open Plots",
           plotSizes: "200 – 500 sq. yds.",
-          approvals: "DTCP (MUDA) & RERA",
+          approvals: "80 & 60 ft CC Roads · Villa Plots",
           description:
             "Villa open plot community near NH-44 (approx. 200 m) and RRR (approx. 300 m) featuring 80 ft & 60 ft CC roads, underground drainage and individual water connections.",
         },
@@ -98,8 +98,8 @@ export default function OpenPlotsShadnagarPage() {
         },
       ]}
       dueDiligenceItems={[
-        "Verify HMDA LP No. or DTCP/MUDA layout sanction copy for the exact survey numbers.",
-        "Cross-check Telangana RERA project registration on rera.telangana.gov.in.",
+        "Verify the layout approval and sanction copy for the exact survey numbers.",
+        "Review project registration references shared by the developer.",
         "Confirm 100% layout mortgage release status, road widths and park gifting deeds.",
         "Verify 30-year Encumbrance Certificate (EC) and link deeds independently.",
         "Visit the physical site beside Shadnagar Tollgate / Balanagar before booking.",

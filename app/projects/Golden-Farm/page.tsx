@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProjectJsonLd, CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-Farm`;
@@ -145,6 +146,13 @@ const faqs = [
 export default function GoldenFarmPage() {
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
+      <ProjectJsonLd
+        name="Golden Farm"
+        pageUrl={pageUrl}
+        categoryName="Farm Lands"
+        categoryUrl="/farmlands"
+        faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))}
+      />
       {/* HERO */}
       <section className="relative bg-white px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
@@ -491,7 +499,7 @@ export default function GoldenFarmPage() {
               Interested in Golden Farm?
             </h2>
             <p className="mt-4 leading-7 text-white/80">
-              Contact our team to enquire about plot availability, pricing,
+              Contact our team to enquire about plot availability,
               documentation and site visits.
             </p>
           </div>
@@ -514,6 +522,14 @@ export default function GoldenFarmPage() {
           </div>
         </div>
       </section>
+
+      <CorridorRelatedLinks
+        links={[
+          { label: "Open Plots & Farmlands in Balanagar", href: "/open-plots-in-balanagar" },
+          { label: "Plots on Bangalore Highway (NH-44)", href: "/plots-on-bangalore-highway" },
+          { label: "Oxy Flora (Nednur)", href: "/projects/Oxy-Flora" },
+        ]}
+      />
     </main>
   );
 }

@@ -133,7 +133,7 @@ const faqs = [
   {
     question: "What is the RERA registration number?",
     answer:
-      "The project carries RERA registration number P02400008721. Verify current registration details on the Telangana RERA portal.",
+      "Myscape Songs Of The Sun carries RERA registration number P02400008721.",
   },
   {
     question: "What amenities are listed?",

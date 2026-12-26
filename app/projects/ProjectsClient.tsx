@@ -22,7 +22,7 @@ const projects = [
     image: "/img/projects/Magadha.jpg",
     alt: "Magadha open plots near Maisigandi Temple Kadthal",
     location: "Near Maisigandi Temple, Kadthal",
-    spec: "32 Acres · 165–500 Sq. Yds. · DTCP & RERA",
+    spec: "32 Acres · 165–500 Sq. Yds.",
     sold: false,
     href: "/projects/Magadha",
     mediaType: "render" as const,
@@ -44,7 +44,7 @@ const projects = [
     image: "/img/golden-city/image-1.jpg",
     alt: "Golden City open plots near MRO Office Sadashivpet",
     location: "Near MRO Office, Sadashivpet",
-    spec: "20 Acres · CC Roads · DTCP & RERA",
+    spec: "20 Acres · 60 & 33 ft CC Roads",
     sold: false,
     href: "/projects/Golden-City",
     mediaType: "photo" as const,
@@ -55,7 +55,7 @@ const projects = [
     image: "/img/golden-terra/drone-2.jpg",
     alt: "Golden Terra open plots beside Shadnagar Tollgate",
     location: "Beside Shadnagar Tollgate, near RRR",
-    spec: "15 Acres · 147–1200 Sq. Yds. · HMDA & RERA",
+    spec: "15 Acres · 147–1200 Sq. Yds.",
     sold: false,
     href: "/projects/Golden-Terra",
     mediaType: "photo" as const,
@@ -77,7 +77,7 @@ const projects = [
     image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",
     location: "Balanagar Town and beside RRR (Shadnagar)",
-    spec: "200–500 Sq. Yds. · 80 & 60 ft CC Roads · RERA",
+    spec: "200–500 Sq. Yds. · 80 & 60 ft CC Roads",
     sold: false,
     href: "/projects/Green-Meadows",
     mediaType: "photo" as const,
@@ -88,7 +88,7 @@ const projects = [
     image: "/img/srinivasplot4.jpeg",
     alt: "Srinivasam open plots near Future City, Srisailam Highway",
     location: "Near Future City, Srisailam Highway",
-    spec: "21 Acres · 150–500 Sq. Yds. · DTCP & RERA",
+    spec: "21 Acres · 150–500 Sq. Yds.",
     sold: false,
     href: "/projects/srinivasam-open-plots-kadthal",
     mediaType: "photo" as const,
@@ -155,7 +155,7 @@ const locations = [
 const highlights = [
   { value: `${projects.length} Projects`, label: "Across Telangana" },
   { value: `${locations.length} Locations`, label: "Hyderabad Corridors" },
-  { value: "HMDA & DTCP", label: "Verified Approvals" },
+  { value: "Clear Title", label: "Verified Documentation" },
   { value: "Site Visits", label: "Explore In Person" },
 ];
 
@@ -328,7 +328,7 @@ export default function ProjectsClient() {
               around Hyderabad, including open plots in Shadnagar, Kadthal,
               Sadashivpet, Jadcherla, Kothur and Balanagar. Explore the listed
               projects and contact the team for information about plot sizes,
-              pricing, availability and applicable documentation.
+              availability and applicable documentation.
             </p>
 
             <p>
@@ -579,19 +579,11 @@ export default function ProjectsClient() {
             </p>
 
             <h2 className="font-serif mt-4 text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-5xl">
-              Explore Real Estate Projects Near Hyderabad
+              Corridor &amp; Document Checklist for Hyderabad Buyers
             </h2>
 
             <div className="mt-8 space-y-6 text-base leading-8 text-body">
-              <p>
-                Aarna Infra Developers showcases real estate projects in and
-                around Hyderabad, including open plots in Shadnagar, Kadthal,
-                Sadashivpet, Jadcherla, Kothur and Balanagar. Explore the listed
-                projects and contact the team for information about plot sizes,
-                pricing, availability and applicable documentation.
-              </p>
-
-              <h3 className="font-serif pt-4 text-xl font-bold text-ink sm:text-2xl">
+              <h3 className="font-serif pt-2 text-xl font-bold text-ink sm:text-2xl">
                 Open Plots for Sale in Shadnagar
               </h3>
               <p>
@@ -626,7 +618,7 @@ export default function ProjectsClient() {
                 <li>
                   Check plot dimensions, boundaries and road access.
                 </li>
-                <li>Review the purchase price and applicable charges.</li>
+                <li>Review layout specifications, terms and applicable charges.</li>
                 <li>Visit the property and assess its surroundings.</li>
                 <li>
                   Confirm availability and written terms before making any

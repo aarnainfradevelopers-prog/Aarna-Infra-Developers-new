@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
+import { ProjectJsonLd, CorridorRelatedLinks } from "../../components/ProjectStructuredData";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-Terra`;
@@ -67,7 +68,7 @@ const details = [
   ["Project Name", "Golden Terra"],
   ["Promoter / Marketing Partner", "Aarna Infra Developers"],
   ["HMDA LP No", "0466/HMDA/SWDL/2025"],
-  ["RERA NO", "P02400010212 (Verify on rera.telangana.gov.in)"],
+  ["RERA NO", "P02400010212"],
   ["Project Size", "15 Acres"],
   ["Project Type", "Residential & Commercial Open Plots"],
   ["Plot Sizes", "147 - 1200 sq yards"],
@@ -135,6 +136,13 @@ const faqs = [
 export default function GoldenTerraPage() {
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
+      <ProjectJsonLd
+        name="Golden Terra"
+        pageUrl={pageUrl}
+        categoryName="Open Plots"
+        categoryUrl="/openplots"
+        faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))}
+      />
       {/* HERO */}
       <section className="relative isolate overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pb-24">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
@@ -404,9 +412,8 @@ export default function GoldenTerraPage() {
             Approval Details
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
-            Golden Terra layout approvals and Telangana RERA registration
-            details are listed below for independent verification on the
-            official TG RERA portal before purchasing.
+            Golden Terra layout permit and registration references are listed
+            below for your records.
           </p>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -499,7 +506,7 @@ export default function GoldenTerraPage() {
               </h2>
               <p className="mt-4 leading-7 text-white/80">
                 Contact our team to enquire about current plot availability,
-                pricing, documentation and site visits.
+                documentation and site visits.
               </p>
             </div>
 
@@ -522,6 +529,14 @@ export default function GoldenTerraPage() {
           </div>
         </div>
       </section>
+
+      <CorridorRelatedLinks
+        links={[
+          { label: "Open Plots in Shadnagar", href: "/open-plots-in-shadnagar" },
+          { label: "Plots on Bangalore Highway (NH-44)", href: "/plots-on-bangalore-highway" },
+          { label: "Green Meadows (Balanagar)", href: "/projects/Green-Meadows" },
+        ]}
+      />
     </main>
   );
 }
