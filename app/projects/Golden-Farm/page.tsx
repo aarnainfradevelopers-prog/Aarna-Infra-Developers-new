@@ -6,8 +6,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-Farm`;
 
 export const metadata: Metadata = {
-  title:
-    "Golden Farm | Managed Farm Lands Near Shadnagar | Aarna Infra",
+  title: "Golden Farm – Managed Farm Lands Near Shadnagar",
   description:
     "Explore Golden Farm at Kallepally, Balanagar near Shadnagar. 14.16 acres, 2–5 Guntas plots, Agarwood, Mahogany, Avocado plantations and a proposed 50% harvest revenue-sharing model.",
   alternates: { canonical: pageUrl },
@@ -114,7 +113,7 @@ const faqs = [
   {
     question: "Where is Golden Farm located?",
     answer:
-      "Golden Farm is located at Kallepally, Balanagar, near Shadnagar on Bangalore Highway, according to the supplied project details.",
+      "Golden Farm is located at Kallepally, Balanagar, near Shadnagar along the Bangalore Highway corridor.",
   },
   {
     question: "What plot sizes are available?",
@@ -352,11 +351,11 @@ export default function GoldenFarmPage() {
             50% Harvest Revenue Sharing
           </h2>
           <p className="mt-5 max-w-3xl leading-8 text-[#857A70]">
-            According to the supplied project details, landowners receive
-            50% of harvest revenue while the management team handles
-            cultivation, maintenance and harvesting. Confirm the written
+            Under the project&apos;s harvest management arrangement, landowners
+            receive 50% of harvest revenue while the management team handles
+            cultivation, maintenance and harvesting. Review the written
             agreement to understand deductions, responsibilities and
-            payment schedules. Harvest income and investment returns are
+            payment schedules, as harvest income and investment returns are
             not guaranteed.
           </p>
 

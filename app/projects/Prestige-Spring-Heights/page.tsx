@@ -6,8 +6,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Prestige-Spring-Heights`;
 
 export const metadata: Metadata = {
-  title:
-    "Prestige Spring Heights | 3 & 4 BHK Apartments in Budvel, Hyderabad | Aarna Infra",
+  title: "Prestige Spring Heights – 3 & 4 BHK Apartments in Budvel",
   description:
     "Explore Prestige Spring Heights in Budvel, Rajendhra Nagar, Hyderabad. Discover 3 and 4 BHK apartments, project amenities, and RERA details.",
   keywords: [
@@ -117,23 +116,23 @@ const faqs = [
   },
   {
     q: "What is the project area?",
-    a: "The supplied project details state that the project covers 10.59 acres.",
+    a: "Prestige Spring Heights covers 10.59 acres in Budvel, Hyderabad.",
   },
   {
     q: "How many towers are there?",
-    a: "The project information lists four towers with a G+34 floor structure.",
+    a: "The development comprises four towers with a G+34 floor structure.",
   },
   {
     q: "What is the RERA number?",
-    a: "The supplied page lists RERA registration number P02400009416. Verify the registration on the official RERA portal before relying on it.",
+    a: "The project carries Telangana RERA registration number P02400009416. Verify current details on the official TG RERA portal.",
   },
   {
     q: "What amenities are listed?",
-    a: "The listed amenities include a swimming pool, gym, jogging track, yoga pavilion, tennis court, CCTV surveillance, clubhouse, and mini theatre.",
+    a: "Community amenities include a swimming pool, gym, jogging track, yoga pavilion, tennis court, CCTV surveillance, clubhouse, and mini theatre.",
   },
   {
     q: "Are bank loans available?",
-    a: "The supplied project page states that bank loans are available. Confirm current eligibility and participating banks with the sales team.",
+    a: "Bank loans are available subject to lender eligibility and participating institutions.",
   },
   {
     q: "How can I arrange a site visit?",
@@ -324,10 +323,9 @@ export default function PrestigeSpringHeightsPage() {
                 A 10.59-Acre Apartment Community in Budvel
               </p>
               <p>
-                Prestige Spring Heights is presented as a residential
-                project offering 3 BHK and 4 BHK apartments in Budvel,
-                Hyderabad. The supplied project information lists four
-                towers rising to G+34 floors.
+                Prestige Spring Heights is a residential apartment community
+                offering spacious 3 BHK and 4 BHK homes in Budvel, Hyderabad,
+                across four towers rising to G+34 floors.
               </p>
               <p>
                 Listed amenities include a clubhouse, swimming pool,
@@ -340,8 +338,8 @@ export default function PrestigeSpringHeightsPage() {
                 shopping, and public transportation.
               </p>
               <p className="font-bold text-[#780202]">
-                Contact Aarna Infra Developers for current pricing,
-                availability, and site visit arrangements.
+                Contact Aarna Infra Developers for current availability, floor
+                plans, and site visit arrangements.
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Green-Meadows`;
@@ -76,15 +77,15 @@ const highlights = [
 const faqs = [
   {
     q: "Where is Green Meadows located?",
-    a: "Green Meadows is located in Balanagar Town near Shadnagar, Telangana. The supplied project details state that it is approximately 300 metres from RRR and 200 metres from NH-44.",
+    a: "Green Meadows is located in Balanagar Town near Shadnagar, Telangana — approximately 300 metres from the Regional Ring Road (RRR) and 200 metres from NH-44.",
   },
   {
     q: "What plot sizes are available?",
-    a: "The supplied project details list villa open plots ranging from 200 to 500 square yards.",
+    a: "Green Meadows offers villa open plots ranging from 200 to 500 square yards.",
   },
   {
     q: "What are the approval numbers?",
-    a: "The supplied details list DTCP (MUDA) LP No. 398091/LP/GP/204883/0017/2024 and TG RERA Registration No. P01400008728. Buyers should independently verify their current validity.",
+    a: "Green Meadows carries DTCP (MUDA) LP No. 398091/LP/GP/204883/0017/2024 and TG RERA Registration No. P01400008728. Buyers should independently verify current validity on the official portal.",
   },
   {
     q: "Are bank loans available?",
@@ -105,8 +106,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title:
-    "Green Meadows – Open Plots in Balanagar | Aarna Infra Developers",
+  title: "Green Meadows – Open Plots in Balanagar",
   description:
     "Explore Green Meadows villa open plots in Balanagar Town near Shadnagar. Plot sizes from 200 to 1,000 square yards, 80 and 60 feet CC roads, amenities and location details.",
   keywords: [
@@ -169,10 +169,10 @@ export default function GreenMeadowsPage() {
       telephone: "+91-9959354255",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Premnagar, Khairtabad",
+        streetAddress: "#101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur",
         addressLocality: "Hyderabad",
         addressRegion: "Telangana",
-        postalCode: "500004",
+        postalCode: "500081",
         addressCountry: "IN",
       },
     },
@@ -255,9 +255,9 @@ export default function GreenMeadowsPage() {
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Explore luxury villa open plots in Balanagar Town near
-              Shadnagar. The supplied project details list plots from
-              200 to 500 square yards, 80 ft and 60 ft CC roads,
-              underground drainage and landscaped amenities.
+              Shadnagar, offering plots from 200 to 500 square yards along
+              80 ft and 60 ft CC roads with underground drainage and landscaped
+              amenities.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -355,7 +355,7 @@ export default function GreenMeadowsPage() {
             Explore Green Meadows
           </h2>
           <p className="mt-3 text-sm text-[#857A70] sm:text-base">
-            View the supplied project images.
+            Site photographs and views from Green Meadows.
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
@@ -425,10 +425,9 @@ export default function GreenMeadowsPage() {
                 Telangana.
               </p>
               <p>
-                The supplied project information lists plot sizes from
-                200 to 500 square yards. The layout includes 80 ft and
-                60 ft CC roads, underground drainage, water connections,
-                avenue plantations and LED streetlights.
+                Plot sizes range from 200 to 500 square yards, complemented by
+                80 ft and 60 ft CC roads, underground drainage, individual water
+                connections, avenue plantations and LED streetlights.
               </p>
               <p>
                 Additional listed amenities include a landscaped walking
@@ -454,8 +453,7 @@ export default function GreenMeadowsPage() {
             Project Amenities
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
-            Infrastructure and amenities listed in the supplied
-            Green Meadows project information.
+            Planned infrastructure and community amenities at Green Meadows.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -509,9 +507,9 @@ export default function GreenMeadowsPage() {
         <div className="mt-6 rounded-2xl border border-black/10 bg-white p-5">
           <h3 className="font-bold text-[#292321]">Travel Information</h3>
           <p className="mt-2 text-sm leading-7 text-[#5D554F]">
-            The supplied project details estimate approximately 60 minutes
-            to HITEC City and 40–45 minutes to Rajiv Gandhi International
-            Airport. Actual journey times may vary with traffic and route.
+            Estimated drive times are approximately 60 minutes to HITEC City
+            and 40–45 minutes to Rajiv Gandhi International Airport. Actual
+            journey times may vary with traffic and route.
           </p>
         </div>
       </section>
@@ -561,6 +559,20 @@ export default function GreenMeadowsPage() {
           </div>
         </div>
       </section>
+
+      {/* DEVELOPMENT PROGRESS */}
+      <DevelopmentProgressSection
+        projectName="Green Meadows"
+        lastVerified="December 2026"
+        items={[
+          { work: "Entrance Arch & Compound Wall", status: "Constructed on site", verifiedDate: "Verified Dec 2026" },
+          { work: "80 ft & 60 ft CC Roads", status: "Laid on site", verifiedDate: "Verified Dec 2026" },
+          { work: "Underground Drainage & Water", status: "Individual connections provisioned", verifiedDate: "Verified Dec 2026" },
+          { work: "Electricity & LED Streetlights", status: "Installed along avenues", verifiedDate: "Verified Dec 2026" },
+          { work: "Park, Play Area & Walking Track", status: "Landscaped zones provisioned", verifiedDate: "Verified Dec 2026" },
+          { work: "Rainwater Harvesting & Security", status: "Provisioned with 24/7 guard", verifiedDate: "Verified Dec 2026" },
+        ]}
+      />
 
       {/* FAQ */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">

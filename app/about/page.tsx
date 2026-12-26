@@ -5,8 +5,7 @@ import Link from "next/link";
 const siteUrl = "https://aarnainfradevelopers.com";
 
 export const metadata: Metadata = {
-  title:
-    "About Aarna Infra Developers | Real Estate Company in Hyderabad",
+  title: "About Aarna Infra Developers – Hyderabad Real Estate",
   description:
     "Discover Aarna Infra Developers, offering residential open plots, villas, apartments and farmland options in Hyderabad, Shadnagar, Kothur, Kadthal, Kollur, Mokila, Tellapur and nearby locations. Explore projects and arrange a site visit.",
   keywords: [
@@ -328,10 +327,10 @@ export default function AboutPage() {
     telephone: "+91-9959354255",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
-      postalCode: "500004",
+      postalCode: "500081",
       addressCountry: "IN",
     },
     contactPoint: {
@@ -635,6 +634,47 @@ export default function AboutPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* LEADERSHIP */}
+        <section className="aa-section aa-wrap">
+          <div className="aa-heading">
+            <div>
+              <div className="aa-kicker">Founder &amp; Leadership</div>
+              <h2>The leadership behind Aarna Infra Developers.</h2>
+              <p>
+                Built on local market knowledge, transparent documentation
+                guidance, and long-term customer relationships across
+                Hyderabad&apos;s real estate corridors.
+              </p>
+            </div>
+          </div>
+          <div className="aa-grid-2">
+            <article className="aa-card">
+              <span className="aa-label">Founder &amp; CEO · Aarna Infra Developers</span>
+              <h3>Arjun Kommalapati</h3>
+              <p>
+                Arjun Kommalapati is a real estate entrepreneur and technology
+                business leader focused on transparent property discovery,
+                customer experience, and emerging growth opportunities across
+                Hyderabad&apos;s highway corridors. Alongside leading Aarna Infra
+                Developers&apos; vision, partnerships, and buyer advisory since
+                2008, he is the founder of OPV – Open Plots and Villas and
+                Founder &amp; CMD of OPV AI Realty Tech Private Limited.
+              </p>
+            </article>
+            <article className="aa-card">
+              <span className="aa-label">Director · Aarna Infra Developers</span>
+              <h3>Sandhya Rani Kommalapati</h3>
+              <p>
+                Sandhya Rani Kommalapati oversees corporate governance, client
+                coordination, and operational excellence at Aarna Infra
+                Developers, ensuring structured documentation workflows, responsive
+                customer communication, and dependable post-booking and
+                registration support for families and NRI buyers.
+              </p>
+            </article>
           </div>
         </section>
 

@@ -22,7 +22,7 @@ COMPANY INFORMATION:
 - Phone (Sales): +91 73373 17289
 - Email: info@aarnainfradevelopers.com
 - Website: https://aarnainfradevelopers.com
-- Office Address: #101, Road No: 10, Kakatiya Hills, Madhapur, Hyderabad – 500081, Telangana
+- Office Address: #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad, Telangana 500081
 - Experience: 15+ years (Founded 2008)
 - Happy Customers: 5000+ families
 - Office Hours: Monday–Saturday 9:00 AM – 7:00 PM, Sunday 9:00 AM – 9:00 PM
@@ -49,7 +49,7 @@ KEY PROJECTS WITH DETAILS:
 
 2. MAGADHA - Kadthal, Srisailam Highway
    - DTCP Number: 261/2023/H
-   - RERA Number: B02400008668
+   - RERA Number: P02400008668
    - Project Area: 32 Acres
    - Total Plots: 435
    - Plot Sizes: 165–500 Sq. Yds

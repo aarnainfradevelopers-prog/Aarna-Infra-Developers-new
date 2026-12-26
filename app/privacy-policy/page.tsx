@@ -4,7 +4,7 @@ import Link from "next/link";
 import Container from "../components/Container";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Aarna Infra Developers",
+  title: "Privacy Policy",
   description:
     "Read the Aarna Infra Developers Privacy Policy to understand how we handle property enquiries, contact information, website usage and personal data.",
   alternates: {

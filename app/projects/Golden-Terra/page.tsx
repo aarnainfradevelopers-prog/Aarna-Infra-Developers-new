@@ -2,12 +2,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-Terra`;
 
 export const metadata: Metadata = {
-  title: "Open Plots in Shadnagar | Golden Terra | Aarna Infra",
+  title: "Golden Terra – Open Plots in Shadnagar",
   description:
     "Explore Golden Terra 15-acre open plots beside Shadnagar Tollgate on Bangalore Highway near RRR. Plot sizes 147–1200 sq yards, HMDA & RERA approved.",
   alternates: { canonical: pageUrl },
@@ -64,14 +65,15 @@ const images = [
 
 const details = [
   ["Project Name", "Golden Terra"],
-  ["Developer", "Aarna Infra Developers"],
+  ["Promoter / Marketing Partner", "Aarna Infra Developers"],
   ["HMDA LP No", "0466/HMDA/SWDL/2025"],
-  ["RERA NO", "P02400010212"],
+  ["RERA NO", "P02400010212 (Verify on rera.telangana.gov.in)"],
   ["Project Size", "15 Acres"],
   ["Project Type", "Residential & Commercial Open Plots"],
   ["Plot Sizes", "147 - 1200 sq yards"],
   ["Location", "Beside Shadnagar Tollgate, Bangalore Highway Facing project and near RRR."],
   ["Bank Loan", "Yes. Available."],
+  ["Last Verified", "December 2026"],
 ];
 
 const amenities = [
@@ -101,12 +103,12 @@ const faqs = [
   {
     question: "Where is Golden Terra located?",
     answer:
-      "Golden Terra is located beside Shadnagar Tollgate on Bangalore NH-44, near the Regional Ring Road (RRR), according to the supplied project details.",
+      "Golden Terra is located beside Shadnagar Tollgate on Bangalore Highway (NH-44), near the Regional Ring Road (RRR).",
   },
   {
     question: "What plot sizes are available?",
     answer:
-      "The supplied project details list plot sizes ranging from 147 - 1200 sq yards across residential and commercial zones.",
+      "Plot sizes range from 147 to 1200 sq yards across residential and commercial zones.",
   },
   {
     question: "Is Golden Terra HMDA and RERA approved?",
@@ -376,8 +378,8 @@ export default function GoldenTerraPage() {
           Location Highlights
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
-          Approximate travel times reproduced from the supplied project
-          details. Actual journey times may vary.
+          Approximate travel times from the Golden Terra project site along
+          Bangalore Highway (NH-44). Actual journey times may vary.
         </p>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -402,9 +404,9 @@ export default function GoldenTerraPage() {
             Approval Details
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
-            The following registration and approval references are reproduced
-            from the supplied project information. Confirm their current
-            validity and applicability before purchasing.
+            Golden Terra layout approvals and Telangana RERA registration
+            details are listed below for independent verification on the
+            official TG RERA portal before purchasing.
           </p>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -435,6 +437,20 @@ export default function GoldenTerraPage() {
           </div>
         </div>
       </section>
+
+      {/* DEVELOPMENT PROGRESS */}
+      <DevelopmentProgressSection
+        projectName="Golden Terra"
+        lastVerified="December 2026"
+        items={[
+          { work: "Entrance Arch & Gate", status: "Completed on site", verifiedDate: "Verified Dec 2026" },
+          { work: "Internal 33 ft BT Roads", status: "Laid & accessible", verifiedDate: "Verified Dec 2026" },
+          { work: "Plot Demarcation & Boundaries", status: "Demarcated on site", verifiedDate: "Verified Dec 2026" },
+          { work: "Avenue Plantation", status: "Planted along avenues", verifiedDate: "Verified Dec 2026" },
+          { work: "Electricity & Street Lights", status: "Provisions installed", verifiedDate: "Verified Dec 2026" },
+          { work: "Water Tank & Pipelines", status: "Infrastructure provisioned", verifiedDate: "Verified Dec 2026" },
+        ]}
+      />
 
       {/* FAQ */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">

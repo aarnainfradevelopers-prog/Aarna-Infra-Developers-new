@@ -6,8 +6,7 @@ const pageUrl = `${siteUrl}/career`;
 const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
 
 export const metadata: Metadata = {
-  title:
-    "Careers at Aarna Infra Developers | Real Estate Jobs in Hyderabad",
+  title: "Real Estate Jobs in Hyderabad & Careers",
   description:
     "Explore career opportunities at Aarna Infra Developers — real estate jobs in Hyderabad for sales, marketing, site coordination, channel partnerships and operations. Apply online and grow with our team.",
   keywords: [

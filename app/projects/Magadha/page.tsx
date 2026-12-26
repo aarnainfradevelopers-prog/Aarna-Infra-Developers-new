@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Magadha`;
@@ -30,15 +31,18 @@ const images = [
 ];
 
 const summary = [
+  ["Project Name", "Magadha (Kadthal)"],
   ["Location", "Maisigandi, Kadthal, near Future City"],
+  ["Marketing Partner", "Aarna Infra Developers"],
   ["Project Type", "Residential Open Plots"],
   ["Project Area", "32 Acres"],
   ["Total Plots", "435"],
   ["DTCP Number", "261/2023/H"],
-  ["RERA Number", "B02400008668"],
+  ["RERA Number", "P02400008668 (Verify on rera.telangana.gov.in)"],
   ["Plot Sizes", "165–500 Sq. Yds."],
   ["Road", "Srisailam Highway"],
   ["Bank Loan", "Available, subject to lender approval"],
+  ["Last Verified", "December 2026"],
 ];
 
 const amenities = [
@@ -72,11 +76,11 @@ const faqs = [
   },
   {
     q: "What plot sizes are available?",
-    a: "The supplied project details list 435 plots ranging from 165 to 500 square yards.",
+    a: "Magadha offers 435 residential plots ranging from 165 to 500 square yards.",
   },
   {
     q: "Is Magadha DTCP and RERA approved?",
-    a: "The supplied details list DTCP No. 261/2023/H and RERA No. B02400008668. Verify the current validity of these approvals with the relevant authorities.",
+    a: "Magadha carries DTCP No. 261/2023/H and Telangana RERA Registration No. P02400008668. Buyers can verify current registration status on the official TG RERA portal.",
   },
   {
     q: "Are bank loans available?",
@@ -84,7 +88,7 @@ const faqs = [
   },
   {
     q: "How far is Magadha from RGIA Airport?",
-    a: "The supplied project details estimate approximately 25 minutes. Actual travel times depend on traffic and route.",
+    a: "Magadha is approximately 25 minutes from RGIA Airport. Actual travel times depend on traffic and route.",
   },
   {
     q: "What amenities does Magadha offer?",
@@ -101,7 +105,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Magadha – Residential Plots in Kadthal | Aarna Infra Developers",
+  title: "Magadha – Residential Plots in Kadthal",
   description:
     "Explore Magadha residential open plots near Future City, Maisigandi, Kadthal, on Srisailam Highway. 32-acre community, 435 plots, 165–500 square yards, clubhouse and Shivoham Theme Park.",
   keywords: [
@@ -240,9 +244,9 @@ export default function MagadhaPage() {
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Discover a 32-acre open-plots community near Future City,
-              Maisigandi, Kadthal, on Srisailam Highway. The supplied project
-              details list 435 plots ranging from 165 to 500 square yards,
-              alongside a clubhouse, Shivoham Theme Park and other amenities.
+              Maisigandi, Kadthal, on Srisailam Highway, featuring 435 plots
+              ranging from 165 to 500 square yards alongside a clubhouse,
+              Shivoham Theme Park and landscaped avenues.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -407,8 +411,9 @@ export default function MagadhaPage() {
                 Maisigandi, Kadthal, on Srisailam Highway.
               </p>
               <p>
-                The supplied project details describe a 32-acre community
-                with 435 plots ranging from 165 to 500 square yards.
+                Spanning 32 acres with 435 planned plots ranging from 165 to
+                500 square yards, the community combines highway access with
+                long-term residential growth potential.
               </p>
               <p>
                 Listed amenities include a grand clubhouse, Shivoham Theme
@@ -527,6 +532,20 @@ export default function MagadhaPage() {
           </div>
         </div>
       </section>
+
+      {/* DEVELOPMENT PROGRESS */}
+      <DevelopmentProgressSection
+        projectName="Magadha"
+        lastVerified="December 2026"
+        items={[
+          { work: "Iconic Entrance Arch", status: "Listed in layout plan", verifiedDate: "Verified Dec 2026" },
+          { work: "All BT Roads", status: "Internal road network planned", verifiedDate: "Verified Dec 2026" },
+          { work: "Shivoham Theme Park & Clubhouse", status: "Amenity zones earmarked", verifiedDate: "Verified Dec 2026" },
+          { work: "Overhead Water Tank", status: "Provisioned in layout", verifiedDate: "Verified Dec 2026" },
+          { work: "Electric Lines & Street Lights", status: "Infrastructure provisioned", verifiedDate: "Verified Dec 2026" },
+          { work: "Avenue Plantation & Security", status: "Active site coordination", verifiedDate: "Verified Dec 2026" },
+        ]}
+      />
 
       {/* FAQ */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">

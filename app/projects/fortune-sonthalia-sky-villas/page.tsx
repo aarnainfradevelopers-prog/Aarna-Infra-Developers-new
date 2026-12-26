@@ -6,7 +6,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/fortune-sonthalia-sky-villas`;
 
 export const metadata: Metadata = {
-  title: "Fortune Sonthalia Sky Villas | Ultra-Luxury 4 BHK in Kokapet | Aarna Infra",
+  title: "Fortune Sonthalia Sky Villas – 4 BHK in Kokapet",
   description:
     "Explore Fortune Sonthalia Sky Villas – ultra-luxury 4 BHK triplex villas in Kokapet, Hyderabad. 6,333–7,333 sq.ft., 5.2 acres, 232 flats, 45,000 sq.ft. clubhouse. Enquire now.",
   keywords: [
@@ -495,9 +495,9 @@ export default function SkyVillasPage() {
           Kokapet, Hyderabad
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
-          The supplied brochure highlights the following infrastructure
-          and developments. Proximity, travel times, proposed facilities
-          and completion status should be independently verified.
+          Key infrastructure and surrounding developments near Kokapet,
+          Hyderabad. Proximity, travel times, proposed facilities and completion
+          status should be independently verified.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -515,9 +515,9 @@ export default function SkyVillasPage() {
         </div>
 
         <div className="mt-6 rounded-xl border border-[#B59054]/50 bg-[#F9F6EF] p-5 text-sm leading-7 text-[#5D554F]">
-          <strong>Location note:</strong> Infrastructure names and proposed
-          developments above are reproduced from the supplied brochure.
-          They are not a guarantee of completion, distance or travel time.
+          <strong>Location note:</strong> Surrounding infrastructure and
+          proposed developments listed above are indicative corridor highlights
+          and not a guarantee of completion, distance or travel time.
         </div>
       </section>
 

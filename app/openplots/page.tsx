@@ -6,7 +6,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const canonicalUrl = `${siteUrl}/openplots`;
 
 export const metadata: Metadata = {
-  title: "Real Estate Projects in Hyderabad | Aarna Infra Developers",
+  title: "Open Plots for Sale Near Hyderabad",
   description:
     "Explore premium real estate projects in Hyderabad by Aarna Infra Developers. Open plots, luxury apartments, farm lands, and villas in prime locations including Shadnagar, Attapur, Kokapet, and more.",
   keywords: [
@@ -119,10 +119,10 @@ const structuredData = {
       telephone: "+91-9959354255",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Premnagar, Khairtabad",
+        streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
         addressLocality: "Hyderabad",
         addressRegion: "Telangana",
-        postalCode: "500004",
+        postalCode: "500081",
         addressCountry: "IN",
       },
       geo: {

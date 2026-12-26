@@ -5,8 +5,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/farmlands`;
 
 export const metadata: Metadata = {
-  title:
-    "Farm Land for Sale Near Hyderabad | Farm Plots & Agricultural Land — Aarna Infra",
+  title: "Farm Land for Sale Near Hyderabad",
   description:
     "Explore farm land for sale near Hyderabad with Aarna Infra Developers. View Oxy Flora near Nednur and Pharma City, and Golden Farm near Kallepally and Bangalore Highway. Enquire about project details, agricultural land buying guide and site visits.",
   keywords: [
@@ -236,10 +235,10 @@ export default function FarmLandsPage() {
     telephone: "+91-9959354255",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
-      postalCode: "500004",
+      postalCode: "500081",
       addressCountry: "IN",
     },
     contactPoint: {

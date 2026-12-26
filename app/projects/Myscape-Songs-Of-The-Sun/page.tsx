@@ -7,7 +7,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Myscape-Songs-Of-The-Sun`;
 
 export const metadata: Metadata = {
-  title: "Myscape Songs Of The Sun | Luxury Apartments in Kokapet | Aarna Infra",
+  title: "Myscape Songs Of The Sun – Luxury Apartments in Kokapet",
   description:
     "Explore Myscape Songs Of The Sun luxury apartments in Kokapet near Financial District. 3 BHK & 4 BHK, 6 acres, 592 residences, HMDA & RERA listed with clubhouse and terrace pool.",
   keywords: [
@@ -75,7 +75,7 @@ const summary = [
   ["Total Units", "592 Residences"],
   ["Towers", "4 Towers"],
   ["Floors", "37 Floors per tower"],
-  ["Units per Floor", "4, as stated in supplied details"],
+  ["Units per Floor", "4"],
   ["Approvals", "HMDA and RERA listed"],
   ["RERA Number", "P02400008721"],
   ["Bank Loan", "Available, subject to lender approval"],
@@ -118,32 +118,32 @@ const faqs = [
   {
     question: "Where is Myscape Songs Of The Sun located?",
     answer:
-      "The supplied project information places Myscape Songs Of The Sun on ISB Road, Kokapet, near the Financial District of Hyderabad, Telangana.",
+      "Myscape Songs Of The Sun is located on ISB Road, Kokapet, near the Financial District of Hyderabad, Telangana.",
   },
   {
     question: "What apartment configurations are available?",
     answer:
-      "The supplied details list 3 BHK apartments measuring 2,900 sq. ft. and 4 BHK apartments measuring 3,300 sq. ft. Confirm current availability with the project team.",
+      "Available configurations include 3 BHK apartments measuring 2,900 sq. ft. and 4 BHK apartments measuring 3,300 sq. ft. Confirm current availability with our team.",
   },
   {
     question: "What is the project size?",
     answer:
-      "The project is described as covering 6 acres, with 592 residences across four towers, each stated to have 37 floors.",
+      "The community spans 6 acres with 592 residences across four towers of 37 floors each.",
   },
   {
     question: "What is the RERA registration number?",
     answer:
-      "The supplied source lists RERA registration number P02400008721. Verify the registration and current project status with Telangana RERA.",
+      "The project carries RERA registration number P02400008721. Verify current registration details on the Telangana RERA portal.",
   },
   {
     question: "What amenities are listed?",
     answer:
-      "The listed amenities include a business lounge, café, indoor games, children's play area, guest rooms, clubhouse, terrace swimming pool and multipurpose hall.",
+      "Community amenities include a business lounge, café, indoor games, children's play area, guest rooms, clubhouse, terrace swimming pool and multipurpose hall.",
   },
   {
     question: "Are bank loans available?",
     answer:
-      "The supplied project details state that bank loans are available. Eligibility and approval depend on the lending institution.",
+      "Bank loans are available subject to lender eligibility and approval.",
   },
   {
     question: "How can I arrange a site visit?",
@@ -162,10 +162,10 @@ const schemas = [
     logo: `${siteUrl}/assets/img/Logo.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
-      postalCode: "500004",
+      postalCode: "500081",
       addressCountry: "IN",
     },
   },
@@ -200,7 +200,7 @@ const schemas = [
     name: "Myscape Songs Of The Sun",
     url: pageUrl,
     description:
-      "Apartment project described in the supplied details as a 6-acre development in Kokapet, Hyderabad, with 3 BHK and 4 BHK configurations.",
+      "A 6-acre residential apartment development in Kokapet, Hyderabad, offering 3 BHK and 4 BHK residences.",
     image: images.map((image) => `${siteUrl}${image.src}`),
     numberOfAccommodationUnits: 592,
     address: {
@@ -276,10 +276,9 @@ export default function MyscapeSongsOfTheSunPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
-              Explore a residential project on ISB Road, Kokapet, near
-              Hyderabad&apos;s Financial District. The supplied project
-              details list 592 residences across four towers, with spacious
-              3 BHK and 4 BHK configurations.
+              Explore a residential community on ISB Road, Kokapet, near
+              Hyderabad&apos;s Financial District, featuring 592 residences across
+              four towers with spacious 3 BHK and 4 BHK configurations.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -464,25 +463,22 @@ export default function MyscapeSongsOfTheSunPage() {
             </h3>
             <div className="mt-4 space-y-4 text-sm leading-7 text-[#5D554F] sm:text-base sm:leading-8">
               <p>
-                Myscape Songs Of The Sun is described in the supplied
-                project information as a luxury residential development on
+                Myscape Songs Of The Sun is a luxury residential development on
                 ISB Road, Kokapet, near the Financial District of Hyderabad.
               </p>
               <p>
-                The project details list a 6-acre site with 592 residences
-                across four towers, each with 37 floors. The listed
-                apartment configurations are 3 BHK at 2,900 sq. ft. and
-                4 BHK at 3,300 sq. ft.
+                Spanning a 6-acre site with 592 residences across four towers of
+                37 floors each, the project offers 3 BHK (2,900 sq. ft.) and
+                4 BHK (3,300 sq. ft.) homes.
               </p>
               <p>
-                The project&apos;s listed amenities include a business
-                lounge, café, indoor games, children&apos;s play area,
-                guest rooms, clubhouse, terrace swimming pool and
-                multipurpose hall.
+                Community amenities include a business lounge, café, indoor games,
+                children&apos;s play area, guest rooms, clubhouse, terrace
+                swimming pool and multipurpose hall.
               </p>
               <p className="font-semibold text-[#780202]">
-                Contact the project team to confirm current pricing,
-                availability, approvals and apartment specifications.
+                Contact our team to confirm current availability, approvals and
+                apartment specifications.
               </p>
             </div>
           </div>
@@ -500,8 +496,7 @@ export default function MyscapeSongsOfTheSunPage() {
               Two Spacious Formats
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#857A70] sm:text-base">
-              Explore the configurations listed in the supplied project
-              information.
+              Explore the available 3 BHK and 4 BHK apartment configurations.
             </p>
           </div>
 
@@ -543,7 +538,7 @@ export default function MyscapeSongsOfTheSunPage() {
           Project Amenities
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#857A70] sm:text-base">
-          The amenities listed in the supplied project information.
+          Lifestyle amenities and community facilities at Myscape Songs Of The Sun.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -7,8 +7,7 @@ const logoUrl = `${siteUrl}/assets/img/Logo.jpg`;
 const projectUrl = `${siteUrl}/projects/SLN-Sundaram-Palm-Villas`;
 
 export const metadata: Metadata = {
-  title:
-    "Villas for Sale in Hyderabad | Luxury Villas & Gated Communities — Aarna Infra",
+  title: "Luxury Villas for Sale in Hyderabad",
   description:
     "Explore villas for sale in Hyderabad with Aarna Infra Developers. View SLN Sundaram Palm Villas in Bonguluru, luxury villas, gated community villas and independent houses across Tellapur, Mokila and Shamshabad. Enquire for project details and site visits.",
   keywords: [
@@ -177,10 +176,10 @@ const structuredData = {
       telephone: "+91-9959354255",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Premnagar, Khairtabad",
+        streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
         addressLocality: "Hyderabad",
         addressRegion: "Telangana",
-        postalCode: "500004",
+        postalCode: "500081",
         addressCountry: "IN",
       },
       geo: {

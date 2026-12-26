@@ -4,7 +4,7 @@ import Link from "next/link";
 const siteUrl = "https://aarnainfradevelopers.com";
 
 export const metadata: Metadata = {
-  title: "Thank You | Aarna Infra Developers",
+  title: "Thank You",
   description:
     "Thank you for contacting Aarna Infra Developers. Our team will reach out to you shortly to assist with your plot, villa or property enquiry.",
   robots: {

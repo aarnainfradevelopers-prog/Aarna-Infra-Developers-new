@@ -5,8 +5,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/apartments`;
 
 export const metadata: Metadata = {
-  title:
-    "Apartments in Hyderabad | Premium Flats & Gated Communities — Aarna Infra",
+  title: "Flats & Apartments in Hyderabad",
   description:
     "Explore apartments in Hyderabad with Aarna Infra Developers. Premium flats and gated community projects in Kokapet, Attapur, Budvel, Rajendra Nagar and near the Financial District. 2 BHK, 3 BHK, luxury and ready-to-move options.",
   keywords: [
@@ -267,10 +266,10 @@ export default function ApartmentsPage() {
     telephone: "+91-9959354255",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
-      postalCode: "500004",
+      postalCode: "500081",
       addressCountry: "IN",
     },
     contactPoint: {

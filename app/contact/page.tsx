@@ -5,7 +5,7 @@ import ContactClient from "./ContactClient";
 const canonicalUrl = "https://aarnainfradevelopers.com/contact";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Aarna Infra Developers - Hyderabad",
+  title: "Contact Us – Madhapur, Hyderabad",
   description:
     "Contact Aarna Infra Developers for premium residential plots, apartments, and real estate projects in Hyderabad. Call 9959354255 or visit our office.",
   keywords: [

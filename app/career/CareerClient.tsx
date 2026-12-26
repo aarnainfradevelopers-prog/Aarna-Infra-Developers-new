@@ -188,7 +188,7 @@ const FAQS = [
   },
   {
     q: "What is the work location?",
-    a: "Our office is at #101, Road No: 10, Kakatiya Hills, Madhapur, Hyderabad – 500081. Some field roles, like Site Coordinator, involve working at project locations in Shadnagar, Kadthal or Kothur. All locations are mentioned against each role.",
+    a: "Our office is at 101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur, Hyderabad, Telangana 500081. Some field roles, like Site Coordinator, involve working at project locations in Shadnagar, Kadthal or Kothur. All locations are mentioned against each role.",
   },
   {
     q: "What is the interview process?",
@@ -404,7 +404,7 @@ export default function CareerClient() {
       "Real estate company in Hyderabad offering residential plots, villas, apartments and farmland.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "#101, Road No: 10, Kakatiya Hills, Madhapur",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
       postalCode: "500081",
@@ -970,8 +970,16 @@ export default function CareerClient() {
                 >
                   info@aarnainfradevelopers.com
                 </a>
-                . Our office is at #101, Road No: 10, Kakatiya Hills,
-                Madhapur, Hyderabad – 500081.
+                . Our office is at 101, Road No. 10, Kakatiya Hills,
+                Guttala_Begumpet, Jayakesav Avenue, Madhapur, Hyderabad,
+                Telangana 500081 (Phone:{" "}
+                <a
+                  href="tel:+919959354255"
+                  className="font-bold text-[#780202] underline underline-offset-4"
+                >
+                  099593 54255
+                </a>
+                ).
               </p>
             </div>
           </div>

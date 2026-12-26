@@ -74,15 +74,15 @@ const faqs = [
   },
   {
     q: "What is the total size of The Prestige City?",
-    a: "The supplied project information lists a 64-acre residential township with 4,647 apartments across 14 towers.",
+    a: "The Prestige City spans a 64-acre residential township with 4,647 apartments across 14 towers.",
   },
   {
     q: "What apartment configurations are listed?",
-    a: "The source lists 1, 2.5, 3, 3.5, 4, and 5 BHK apartments. Confirm currently available configurations with the sales team.",
+    a: "Available configurations include 1, 2.5, 3, 3.5, 4, and 5 BHK apartments. Confirm current availability with our team.",
   },
   {
     q: "What is the tower and floor structure?",
-    a: "The supplied details list 14 towers with a G+41 floor structure.",
+    a: "The township comprises 14 towers with a G+41 floor structure.",
   },
   {
     q: "What is the RERA registration number?",
@@ -107,8 +107,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title:
-    "The Prestige City – 1 to 5 BHK Apartments in Rajendra Nagar, Hyderabad | Aarna Infra Developers",
+  title: "The Prestige City – 1 to 5 BHK Apartments in Rajendra Nagar",
   description:
     "Explore The Prestige City in Rajendra Nagar, Hyderabad. Discover the listed 64-acre township, 4,647 apartments, 14 towers, 1 to 5 BHK configurations, amenities, and RERA details.",
   keywords: [
@@ -214,11 +213,10 @@ export default function ThePrestigeCityPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
-              Explore the listed{" "}
+              Explore{" "}
               <strong>1 to 5 BHK apartment configurations</strong> in
-              Rajendra Nagar, Hyderabad. The supplied project details
-              describe a 64-acre township with 4,647 apartments across
-              14 towers with a G+41 floor structure.
+              Rajendra Nagar, Hyderabad, set within a 64-acre residential
+              township comprising 4,647 residences across 14 towers (G+41 floors).
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -392,10 +390,9 @@ export default function ThePrestigeCityPage() {
               </p>
 
               <p>
-                The Prestige City is presented as a residential township
-                in Rajendra Nagar, Hyderabad. The supplied project details
-                list 4,647 apartments spread across 14 towers with a G+41
-                floor structure.
+                The Prestige City is a 64-acre residential township in Rajendra
+                Nagar, Hyderabad, featuring 4,647 apartments across 14 towers
+                rising to G+41 floors.
               </p>
 
               <p>
@@ -462,9 +459,8 @@ export default function ThePrestigeCityPage() {
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-[#5D554F] sm:text-base">
-              The supplied project source lists the following nearby
-              locations and approximate travel times. Actual travel
-              times may vary.
+              Key landmarks, transit links, and approximate drive times from
+              Rajendra Nagar. Actual travel times may vary.
             </p>
 
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">

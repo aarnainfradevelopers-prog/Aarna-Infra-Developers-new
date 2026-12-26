@@ -6,7 +6,7 @@ const imageUrl =
   "/img/aarna-infra-developers-real-estate-services.png";
 
 export const metadata: Metadata = {
-  title: "Real Estate Services in Hyderabad | Aarna Infra Developers",
+  title: "Real Estate Services in Hyderabad",
   description:
     "Explore property appraisal, project guidance, documentation support, loan coordination, site visits, and property services in Hyderabad.",
   keywords: [

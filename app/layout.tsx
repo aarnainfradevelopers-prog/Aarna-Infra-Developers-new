@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aarnainfradevelopers.com"),
 
   title: {
-    default: "Open Plots for Sale in Hyderabad | HMDA & RERA Approved | Aarna Infra Developers",
-    template: "%s | Aarna Infra Developers",
+    default: "Open Plots, Villas & Apartments in Hyderabad | Aarna Infra",
+    template: "%s | Aarna Infra",
   },
 
   description:
@@ -133,9 +133,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Open Plots for Sale in Hyderabad | HMDA & RERA Approved",
+    title: "Aarna Infra Developers – Building Dreams. Delivering Excellence.",
     description:
-      "Explore HMDA & RERA approved open plots for sale in Hyderabad. Secure investment & residential plots by Aarna Infra Developers in prime growth corridors with 15+ years experience. ✓ Clear Titles ✓ Documentation Support ✓ High ROI",
+      "Discover real estate opportunities across Hyderabad, Shadnagar, Kadthal, Sadashivpet and emerging growth corridors.",
     url: "https://aarnainfradevelopers.com/",
     siteName: "Aarna Infra Developers",
     images: [
@@ -152,9 +152,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Open Plots for Sale in Hyderabad | HMDA & RERA Approved",
+    title: "Open Plots, Villas & Apartments in Hyderabad | Aarna Infra",
     description:
-      "Buy HMDA & RERA approved open plots in Hyderabad. Trusted real estate developer offering high-growth investment locations. 15+ Years Experience.",
+      "Explore open plots, luxury villas, apartments and farmland near Hyderabad with Aarna Infra Developers.",
     images: ["/img/Logo.jpg"],
     creator: "@aarnainfra",
     site: "@aarnainfra",
@@ -216,9 +216,15 @@ export default function RootLayout({
     "description": "HMDA & RERA approved open plots, villas, farmlands & apartments in Hyderabad. 15+ years trusted real estate developer.",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "#101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur",
       "addressLocality": "Hyderabad",
       "addressRegion": "Telangana",
+      "postalCode": "500081",
       "addressCountry": "IN"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Arjun Kommalapati"
     },
     "geo": {
       "@type": "GeoCoordinates",
@@ -254,11 +260,6 @@ export default function RootLayout({
     "@type": "WebSite",
     "name": "Aarna Infra Developers",
     "url": "https://aarnainfradevelopers.com",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://aarnainfradevelopers.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
   };
 
   const breadcrumbSchema = {

@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found | Aarna Infra Developers",
+      title: "Article Not Found",
       robots: { index: false, follow: false },
     };
   }
@@ -32,7 +32,7 @@ export async function generateMetadata({
   const canonicalUrl = `${siteUrl}/blogs/${article.slug}`;
 
   return {
-    title: `${article.title} | Aarna Infra Developers`,
+    title: article.title,
     description: article.description,
     keywords: [
       article.title,
@@ -94,10 +94,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
           "@id": canonicalUrl,
         },
         author: {
-          "@type": "Organization",
-          name: "Aarna Infra Developers",
-          url: siteUrl,
+          "@type": "Person",
+          name: "Arjun Kommalapati",
+          jobTitle: "Founder & CEO, Aarna Infra Developers",
+          url: `${siteUrl}/about`,
         },
+        dateModified: "2026-12-26",
         publisher: {
           "@type": "Organization",
           name: "Aarna Infra Developers",
@@ -186,6 +188,13 @@ export default async function BlogArticlePage({ params }: PageProps) {
             >
               {article.title}
             </h1>
+            <p className="mb-4 text-[13px] font-semibold text-[#405448]">
+              Editorial Guide · Reviewed by{" "}
+              <Link href="/about" className="underline underline-offset-4 hover:text-[#751d32]">
+                Arjun Kommalapati
+              </Link>{" "}
+              (Founder &amp; CEO, Aarna Infra Developers) · Updated December 2026
+            </p>
             <p style={{ fontSize: 17, lineHeight: 1.8 }}>{article.lead}</p>
           </header>
 

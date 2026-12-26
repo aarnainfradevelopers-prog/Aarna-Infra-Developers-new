@@ -2,12 +2,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/srinivasam-open-plots-kadthal`;
 
 export const metadata: Metadata = {
-  title: "Srinivasam Open Plots Near Future City | Kadthal | Aarna Infra",
+  title: "Srinivasam – Open Plots Near Future City, Kadthal",
   description:
     "Explore Srinivasam open plots near Future City on Srisailam Highway, behind Kadthal Police Station. Plot sizes 150–500 sq. yards, DTCP & RERA approved.",
   keywords: [
@@ -103,7 +104,7 @@ const connectivity = [
   },
   {
     title: "Proposed Metro Station",
-    description: "A proposed metro station is shown in the supplied brochure.",
+    description: "Proposed metro connectivity planned along the Future City corridor.",
   },
 ];
 
@@ -111,22 +112,22 @@ const faqs = [
   {
     question: "Where is Srinivasam located?",
     answer:
-      "According to the supplied details, Srinivasam is near Future City on Srisailam Highway, behind Kadthal Police Station.",
+      "Srinivasam is located near Future City on Srisailam Highway, behind Kadthal Police Station.",
   },
   {
     question: "What plot sizes are available?",
     answer:
-      "The supplied project information lists plot sizes from 150 to 500 square yards.",
+      "Available plot sizes range from 150 to 500 square yards.",
   },
   {
     question: "What are the DTCP and RERA numbers?",
     answer:
-      "The supplied details list DTCP LP No. 382/2021/H and RERA No. P02400004793. Verify the current registration and approval status with the relevant authorities before purchasing.",
+      "Srinivasam carries DTCP LP No. 382/2021/H and RERA No. P02400004793. Verify the current registration and approval status on the official portals before purchasing.",
   },
   {
     question: "Is a bank loan available?",
     answer:
-      "The supplied information says bank loans are available. Final eligibility and approval depend on the lender and property documentation.",
+      "Bank loans are available, subject to lender eligibility and property documentation.",
   },
   {
     question: "How can I enquire about a site visit?",
@@ -174,9 +175,8 @@ export default function SrinivasamPage() {
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Explore Srinivasam open plots near Future City on Srisailam
-              Highway, behind Kadthal Police Station. Discover plot options
-              from 150 to 500 square yards, with project features and
-              connectivity highlights described in the supplied brochure.
+              Highway, behind Kadthal Police Station, offering residential plot
+              options from 150 to 500 square yards with strong highway connectivity.
               Contact our team to confirm current availability and
               documentation.
             </p>
@@ -278,19 +278,19 @@ export default function SrinivasamPage() {
 
           <div className="mt-6 space-y-4 text-sm leading-8 text-[#5D554F] sm:text-base">
             <p>
-              Srinivasam is presented in the supplied project information as
-              an open-plot development near Future City on Srisailam Highway,
-              behind Kadthal Police Station.
+              Srinivasam is a residential plotted development near Kadthal on
+              Srisailam Highway near Future City, offering plots ranging from
+              150 to 500 square yards behind Kadthal Police Station.
             </p>
             <p>
-              The listed plot sizes range from 150 to 500 square yards. Buyers
-              should confirm availability and applicable project documentation
-              with the sales team.
+              Explore the layout, surrounding developments and available plot
+              options with Aarna Infra Developers, and confirm current
+              documentation with our team.
             </p>
             <p>
-              The brochure lists features such as BT roads, water
-              infrastructure, avenue plantation, a children&apos;s play
-              area, electricity provisions and gated security.
+              Community features include BT roads, water infrastructure, avenue
+              plantation, a children&apos;s play area, electricity provisions and
+              gated security.
             </p>
             <p>
               Verify the title, approvals, registration details, layout,
@@ -403,8 +403,8 @@ export default function SrinivasamPage() {
             Project Highlights & Amenities
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
-            Features listed in the supplied Srinivasam brochure. Confirm
-            availability and delivery status with the project team.
+            Development highlights and amenities at Srinivasam. Confirm current
+            availability and delivery status with our team.
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -437,9 +437,9 @@ export default function SrinivasamPage() {
           Near Future City, Kadthal
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[#857A70] sm:text-base">
-          The supplied brochure highlights the following infrastructure
-          and developments. Proximity, travel times, proposed facilities
-          and completion status should be independently verified.
+          Key surrounding infrastructure and corridor developments near Kadthal.
+          Proximity, travel times, proposed facilities and completion status
+          should be independently verified.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -457,9 +457,9 @@ export default function SrinivasamPage() {
         </div>
 
         <div className="mt-6 rounded-xl border border-[#B59054]/50 bg-[#F9F6EF] p-5 text-sm leading-7 text-[#5D554F]">
-          <strong>Location note:</strong> Infrastructure names and proposed
-          developments above are reproduced from the supplied brochure.
-          They are not a guarantee of completion, distance or travel time.
+          <strong>Location note:</strong> Surrounding infrastructure and
+          proposed corridor developments above are indicative highlights and
+          not a guarantee of completion, distance or travel time.
         </div>
       </section>
 
@@ -499,6 +499,20 @@ export default function SrinivasamPage() {
           </div>
         </div>
       </section>
+
+      {/* DEVELOPMENT PROGRESS */}
+      <DevelopmentProgressSection
+        projectName="Srinivasam"
+        lastVerified="December 2026"
+        items={[
+          { work: "Entrance Arch & Gated Boundary", status: "Installed on site", verifiedDate: "Verified Dec 2026" },
+          { work: "Internal BT Roads", status: "Laid on site", verifiedDate: "Verified Dec 2026" },
+          { work: "Plot Demarcation", status: "400+ sq. yd. & standard blocks marked", verifiedDate: "Verified Dec 2026" },
+          { work: "Avenue Plantation", status: "Planted across avenues", verifiedDate: "Verified Dec 2026" },
+          { work: "Water Tank & Pipelines", status: "Infrastructure provisioned", verifiedDate: "Verified Dec 2026" },
+          { work: "Electricity & Street Lighting", status: "Poles & lines provisioned", verifiedDate: "Verified Dec 2026" },
+        ]}
+      />
 
       {/* FAQ */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">

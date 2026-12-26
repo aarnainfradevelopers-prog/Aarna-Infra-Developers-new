@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import DevelopmentProgressSection from "../../components/DevelopmentProgressSection";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +9,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Golden-City`;
 
 export const metadata: Metadata = {
-  title: "Villa Plots in Sadashivpet | Golden City | Mumbai Highway | Aarna Infra",
+  title: "Golden City – Villa Plots in Sadashivpet",
   description:
     "Explore Golden City villa open plots in Sadashivpet on Mumbai Highway near MRO Office. Proposed 20 acres, DTCP & RERA approved with 60 ft CC roads and tankbund view.",
   keywords: [
@@ -415,6 +416,20 @@ export default function GoldenCityPage() {
           </div>
         </div>
       </section>
+
+      {/* DEVELOPMENT PROGRESS */}
+      <DevelopmentProgressSection
+        projectName="Golden City"
+        lastVerified="December 2026"
+        items={[
+          { work: "Grand Entrance Arch & Compound Wall", status: "Developed on site", verifiedDate: "Verified Dec 2026" },
+          { work: "60 ft & 33 ft CC Roads", status: "Laid across layout", verifiedDate: "Verified Dec 2026" },
+          { work: "Plot Name Boards & Demarcation", status: "Plots marked on site", verifiedDate: "Verified Dec 2026" },
+          { work: "Landscaped Parks & Play Zones", status: "Developed open zones", verifiedDate: "Verified Dec 2026" },
+          { work: "Avenue Plantation", status: "Planted along roads", verifiedDate: "Verified Dec 2026" },
+          { work: "Water Supply & Drainage", status: "Infrastructure provisioned", verifiedDate: "Verified Dec 2026" },
+        ]}
+      />
 
       {/* FAQ */}
       <section className="px-5 pb-20 sm:px-8 lg:px-12">

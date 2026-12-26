@@ -6,7 +6,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/projects/Oxy-Flora`;
 
 export const metadata: Metadata = {
-  title: "Farm Lands in Nednur | Oxy Flora | Near Pharma City | Aarna Infra",
+  title: "Oxy Flora – Farm Lands in Nednur Near Pharma City",
   description:
     "Explore Oxy Flora managed farm lands in Nednur near Pharma City on Srisailam Highway. 2–5 Guntas plots with fruit plantation, security and weekend cottage options.",
   keywords: [
@@ -439,10 +439,9 @@ export default function OxyFloraPage() {
             </h2>
 
             <p className="mt-5 leading-8 text-[#5D554F]">
-              Oxy Flora is located at Nednur on Srisailam Highway.
-              The following approximate travel times are listed in
-              the supplied project information. Actual travel times
-              may vary depending on the route and traffic.
+              Oxy Flora is located at Nednur on Srisailam Highway, with strong
+              connectivity to major Hyderabad landmarks. Approximate travel times
+              are listed below and may vary depending on route and traffic.
             </p>
 
             <div className="mt-7 overflow-hidden rounded-2xl border border-black/10 bg-white">

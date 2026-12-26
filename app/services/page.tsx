@@ -6,7 +6,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/services`;
 
 export const metadata: Metadata = {
-  title: "Real Estate Services in Hyderabad | Property Valuation & Documentation — Aarna Infra",
+  title: "Real Estate Services in Hyderabad | Property Valuation & Documentation",
   description:
     "Explore real estate services by Aarna Infra Developers. Property appraisal, documentation assistance, site visits, home loan coordination, NRI property services and maintenance support for plots, villas and apartments in Hyderabad.",
   keywords: [

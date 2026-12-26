@@ -16,7 +16,7 @@ const HIGHLIGHTS = [
 const FAQS = [
   {
     q: "How can I contact Aarna Infra Developers?",
-    a: "You can call +91 99593 54255 or +91 73373 17289, email info@aarnainfradevelopers.com, or visit our office at #101, Road No: 10, Kakatiya Hills, Madhapur, Hyderabad – 500081. You can also message us on WhatsApp using the floating button on this page.",
+    a: "You can call +91 99593 54255 or +91 73373 17289, email info@aarnainfradevelopers.com, or visit our office at 101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur, Hyderabad, Telangana 500081. You can also message us on WhatsApp using the floating button on this page.",
   },
   {
     q: "What are your office hours?",
@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "Where is your office located in Hyderabad?",
-    a: "Our office is at #101, Road No: 10, Kakatiya Hills, Madhapur, Hyderabad – 500081, Telangana. You can view the location on the Google Map embedded on this page for directions.",
+    a: "Our office is at 101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur, Hyderabad, Telangana 500081. You can view the location on the Google Map embedded on this page for directions.",
   },
   {
     q: "How quickly will I get a response to my enquiry?",
@@ -83,7 +83,7 @@ export default function ContactClient() {
     email: "info@aarnainfradevelopers.com",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "#101, Road No: 10, Kakatiya Hills, Madhapur",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
       postalCode: "500081",
@@ -346,12 +346,29 @@ export default function ContactClient() {
                 ⌖
               </div>
               <h3 className="mt-4 text-lg font-extrabold text-[#292321]">
-                Our Address
+                Address
               </h3>
               <p className="mt-2 text-sm leading-6 text-[#5D554F]">
-                #101, Road No: 10, Kakatiya Hills, Madhapur, Hyderabad –
-                500081, Telangana
+                #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur,
+                Hyderabad, Telangana 500081.
               </p>
+              <p className="mt-2 text-sm font-semibold text-[#5D554F]">
+                Phone:{" "}
+                <a
+                  href="tel:+919959354255"
+                  className="text-[#780202] hover:underline"
+                >
+                  099593 54255
+                </a>
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=101+Road+No.+10+Jaya+Kesav+Avenue+Kakatiya+Hills+Madhapur+Hyderabad+Telangana+500081"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-xs font-bold text-[#405448] hover:underline"
+              >
+                Get Directions ↗
+              </a>
             </article>
 
             <article className="group rounded-2xl border border-black/10 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl">
@@ -387,7 +404,7 @@ export default function ContactClient() {
                   href="tel:+919959354255"
                   className="block text-[#5D554F] hover:text-[#780202]"
                 >
-                  9959354255
+                  099593 54255
                 </a>
               </div>
             </article>
@@ -523,8 +540,9 @@ export default function ContactClient() {
               </h3>
 
               <p>
-                Our office is located at #101, Road No: 10, Kakatiya Hills,
-                Madhapur, Hyderabad – 500081, Telangana. Madhapur is part of
+                Our office is located at 101, Road No. 10, Kakatiya Hills,
+                Guttala_Begumpet, Jayakesav Avenue, Madhapur, Hyderabad,
+                Telangana 500081. Madhapur is part of
                 Hyderabad&apos;s IT and business corridor, making it convenient
                 to visit us from Gachibowli, HITEC City, Kondapur, Jubilee
                 Hills, Banjara Hills and other parts of the city.

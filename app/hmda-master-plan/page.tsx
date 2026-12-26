@@ -150,10 +150,10 @@ const organizationSchema = {
   telephone: "+91-9959354255",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Premnagar, Khairtabad",
+    streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
     addressLocality: "Hyderabad",
     addressRegion: "Telangana",
-    postalCode: "500004",
+    postalCode: "500081",
     addressCountry: "IN",
   },
   contactPoint: {

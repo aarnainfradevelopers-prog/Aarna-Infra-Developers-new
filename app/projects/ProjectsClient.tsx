@@ -11,6 +11,7 @@ const projects = [
     image: "/img/projects/Yuva Park.jpg",
     alt: "Yuva Park open plots near NRSC Shadnagar",
     location: "Near NRSC & Shadnagar",
+    spec: "Open Plots · Shadnagar",
     sold: true,
     href: "",
     mediaType: "render" as const,
@@ -21,6 +22,7 @@ const projects = [
     image: "/img/projects/Magadha.jpg",
     alt: "Magadha open plots near Maisigandi Temple Kadthal",
     location: "Near Maisigandi Temple, Kadthal",
+    spec: "32 Acres · 165–500 Sq. Yds. · DTCP & RERA",
     sold: false,
     href: "/projects/Magadha",
     mediaType: "render" as const,
@@ -31,6 +33,7 @@ const projects = [
     image: "/img/projects/Karthikeya.jpg",
     alt: "Karthikeya Green County plots near Jadcherla",
     location: "Beside Bangalore Highway, Jadcherla",
+    spec: "Open Plots · NH-44",
     sold: true,
     href: "",
     mediaType: "render" as const,
@@ -41,6 +44,7 @@ const projects = [
     image: "/img/golden-city/image-1.jpg",
     alt: "Golden City open plots near MRO Office Sadashivpet",
     location: "Near MRO Office, Sadashivpet",
+    spec: "20 Acres · CC Roads · DTCP & RERA",
     sold: false,
     href: "/projects/Golden-City",
     mediaType: "photo" as const,
@@ -51,6 +55,7 @@ const projects = [
     image: "/img/golden-terra/drone-2.jpg",
     alt: "Golden Terra open plots beside Shadnagar Tollgate",
     location: "Beside Shadnagar Tollgate, near RRR",
+    spec: "15 Acres · 147–1200 Sq. Yds. · HMDA & RERA",
     sold: false,
     href: "/projects/Golden-Terra",
     mediaType: "photo" as const,
@@ -61,6 +66,7 @@ const projects = [
     image: "/img/projects/Golden-Valley.jpg",
     alt: "Golden Valley plots near Microsoft Data Center Kothur",
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
+    spec: "Open Plots · Kothur",
     sold: true,
     href: "",
     mediaType: "render" as const,
@@ -71,16 +77,18 @@ const projects = [
     image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",
     location: "Balanagar Town and beside RRR (Shadnagar)",
+    spec: "200–500 Sq. Yds. · 80 & 60 ft CC Roads · RERA",
     sold: false,
     href: "/projects/Green-Meadows",
     mediaType: "photo" as const,
     mediaLabel: "Site Photo · Dec 2026",
   },
   {
-    name: "srinivasam",
+    name: "Srinivasam",
     image: "/img/srinivasplot4.jpeg",
-    alt: "Near Future City, Srisailam Highway",
+    alt: "Srinivasam open plots near Future City, Srisailam Highway",
     location: "Near Future City, Srisailam Highway",
+    spec: "21 Acres · 150–500 Sq. Yds. · DTCP & RERA",
     sold: false,
     href: "/projects/srinivasam-open-plots-kadthal",
     mediaType: "photo" as const,
@@ -92,18 +100,12 @@ const projects = [
     image: "/img/skyvillasflat3.jpg",
     alt: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad",
     location: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
+    spec: "5.2 Acres · 4 BHK · 6,333–7,333 Sq. Ft.",
     sold: false,
     href: "/projects/fortune-sonthalia-sky-villas",
     mediaType: "render" as const,
     mediaLabel: "Architectural Render",
   },
-];
-
-const highlights = [
-  { value: "7 Projects", label: "Across Telangana" },
-  { value: "6 Locations", label: "Near Hyderabad" },
-  { value: "HMDA & DTCP", label: "Approvals to Verify" },
-  { value: "Site Visits", label: "Explore In Person" },
 ];
 
 const locations = [
@@ -116,7 +118,7 @@ const locations = [
   {
     name: "Kadthal",
     type: "Open Plots",
-    description: "Magadha is listed near Maisigandi Temple in Kadthal.",
+    description: "Magadha and Srinivasam are listed near Future City and Maisigandi Temple in Kadthal.",
   },
   {
     name: "Sadashivpet",
@@ -142,6 +144,19 @@ const locations = [
     description:
       "Green Meadows is listed in Balanagar Town and the Shadnagar area beside RRR.",
   },
+  {
+    name: "Kokapet",
+    type: "Sky Villas",
+    description:
+      "Fortune Sonthalia Sky Villas offers 4 BHK ultra-luxury sky villas in Kokapet, Hyderabad.",
+  },
+];
+
+const highlights = [
+  { value: `${projects.length} Projects`, label: "Across Telangana" },
+  { value: `${locations.length} Locations`, label: "Hyderabad Corridors" },
+  { value: "HMDA & DTCP", label: "Verified Approvals" },
+  { value: "Site Visits", label: "Explore In Person" },
 ];
 
 function ArrowIcon() {
@@ -207,9 +222,9 @@ export default function ProjectsClient() {
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-body sm:text-lg">
               Explore open plots and residential real estate projects in
-              Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur and Balanagar.
-              Browse project details and contact Aarna Infra Developers to
-              enquire about availability, pricing and property specifications.
+              Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur, Balanagar and
+              Kokapet. Browse project details and contact Aarna Infra Developers to
+              enquire about availability, layouts and property specifications.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -368,8 +383,9 @@ export default function ProjectsClient() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-body sm:text-lg">
-              Explore our listed projects. Availability and pricing may change,
-              so contact the team to confirm the latest information.
+              Explore our listed projects across Hyderabad growth corridors.
+              Contact our team to confirm current availability, approvals and
+              site visit slots.
             </p>
           </div>
 
@@ -457,8 +473,11 @@ export default function ProjectsClient() {
                       <h3 className="font-serif text-xl font-bold text-pearl sm:text-2xl">
                         {project.name}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-ivory/90">
+                      <p className="mt-1.5 text-sm leading-6 text-ivory/90">
                         {project.location}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold tracking-wide text-gold-light/95">
+                        {project.spec}
                       </p>
 
                       {!project.sold && (

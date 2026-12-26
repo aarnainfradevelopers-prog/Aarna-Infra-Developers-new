@@ -112,27 +112,27 @@ const faqs = [
   {
     question: "Where is SLN Sundaram Palm Villas located?",
     answer:
-      "The supplied project details list the location as Padmavathi Nagar, near Bongloor ORR Exit No. 12, Hyderabad, close to TCS Adibatla and Kallem Jaga Reddy Function Hall.",
+      "SLN Sundaram Palm Villas is located in Padmavathi Nagar, near Bongloor ORR Exit No. 12, Hyderabad, close to TCS Adibatla and Kallem Jaga Reddy Function Hall.",
   },
   {
     question: "What type of villas are available?",
     answer:
-      "The project source describes the villas as 4 BHK ultra-premium villas.",
+      "The community offers 4 BHK ultra-premium villas.",
   },
   {
     question: "How many villas are listed in the project?",
     answer:
-      "The supplied HTML lists a total of 40 villas.",
+      "The gated villa community comprises 40 villas.",
   },
   {
     question: "What are the plot sizes?",
     answer:
-      "The source lists plot sizes ranging from 150 to 300 square yards.",
+      "Plot sizes range from 150 to 300 square yards.",
   },
   {
     question: "What is the construction size?",
     answer:
-      "The supplied project details list construction sizes ranging from 2,595 to 4,335 square feet.",
+      "Construction sizes range from 2,595 to 4,335 square feet.",
   },
   {
     question: "What amenities are listed?",
@@ -226,10 +226,9 @@ export default function SLNSundaramPage() {
 
             <p className="mt-5 max-w-xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Discover spacious villa living in Padmavathi Nagar, near
-              Bongloor ORR Exit No. 12, Hyderabad. The supplied project
-              details list 40 villas, plot sizes from 150 to 300 square
-              yards, and construction sizes from 2,595 to 4,335 square
-              feet.
+              Bongloor ORR Exit No. 12, Hyderabad, featuring 40 villas with plot
+              sizes from 150 to 300 square yards and built-up areas from 2,595 to
+              4,335 square feet.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

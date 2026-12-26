@@ -4,7 +4,7 @@ import Link from "next/link";
 import Container from "../components/Container";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Aarna Infra Developers",
+  title: "Terms of Service",
   description:
     "Read the Terms of Service for using the Aarna Infra Developers website, exploring real estate projects and submitting property enquiries.",
   alternates: {

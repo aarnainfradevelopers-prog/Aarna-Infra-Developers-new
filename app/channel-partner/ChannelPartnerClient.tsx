@@ -248,10 +248,10 @@ export default function ChannelPartnerClient() {
     telephone: "+91-9959354255",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Premnagar, Khairtabad",
+      streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
-      postalCode: "500004",
+      postalCode: "500081",
       addressCountry: "IN",
     },
     contactPoint: {
@@ -512,9 +512,19 @@ export default function ChannelPartnerClient() {
                   </a>
                 </div>
                 <div>
-                  <p className="text-sm text-[#857A70]">Office</p>
+                  <p className="text-sm text-[#857A70]">Address</p>
                   <p className="mt-1 font-semibold text-[#292321]">
-                    Premnagar, Khairtabad, Hyderabad, Telangana 500004
+                    101, Road No. 10, Kakatiya Hills, Guttala_Begumpet,
+                    Jayakesav Avenue, Madhapur, Hyderabad, Telangana 500081
+                  </p>
+                  <p className="mt-2 text-sm text-[#5D554F]">
+                    Phone:{" "}
+                    <a
+                      href="tel:+919959354255"
+                      className="font-bold text-[#780202] hover:underline"
+                    >
+                      099593 54255
+                    </a>
                   </p>
                 </div>
               </div>
@@ -999,8 +1009,9 @@ export default function ChannelPartnerClient() {
                 >
                   info@aarnainfradevelopers.com
                 </a>
-                . Our office is at Premnagar, Khairtabad, Hyderabad, Telangana
-                500004.
+                . Our office is at 101, Road No. 10, Kakatiya Hills,
+                Guttala_Begumpet, Jayakesav Avenue, Madhapur, Hyderabad,
+                Telangana 500081.
               </p>
             </div>
           </div>

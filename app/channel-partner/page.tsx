@@ -6,7 +6,7 @@ const canonicalUrl = `${siteUrl}/channel-partner`;
 const logo = `${siteUrl}/assets/img/Logo.jpg`;
 
 export const metadata: Metadata = {
-  title: "Channel Partner Program | Aarna Infra Developers",
+  title: "Real Estate Channel Partner Program",
   description:
     "Join Aarna Infra Developers as a Channel Partner in Hyderabad. Earn attractive commissions by promoting premium real estate projects. Register now for exclusive partnership benefits.",
   keywords: [
@@ -52,10 +52,10 @@ const organizationSchema = {
   telephone: "+91-9959354255",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Premnagar, Khairtabad",
+    streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
     addressLocality: "Hyderabad",
     addressRegion: "Telangana",
-    postalCode: "500004",
+    postalCode: "500081",
     addressCountry: "IN",
   },
   contactPoint: {
