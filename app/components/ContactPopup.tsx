@@ -51,8 +51,8 @@ export default function ContactPopup() {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-olive-dark/60 backdrop-blur-sm"
-          onMouseDown={(event) => {
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-olive-dark/60 p-4 backdrop-blur-sm sm:items-end sm:justify-end sm:p-6"
+          onClick={(event) => {
             if (event.target === event.currentTarget) {
               handleClose();
             }
@@ -62,7 +62,7 @@ export default function ContactPopup() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-popup-title"
-            className="fixed bottom-24 right-4 z-50 w-[calc(100%-2rem)] max-w-[400px] overflow-hidden rounded-2xl border border-gold/40 bg-pearl shadow-2xl animate-slide-in-right sm:bottom-24 sm:right-6"
+            className="relative w-full max-w-[400px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-gold/40 bg-pearl shadow-2xl animate-slide-in-right sm:mb-16"
           >
             <div className="relative border-b border-gold/35 bg-[#1E5238] px-5 py-4">
               <button

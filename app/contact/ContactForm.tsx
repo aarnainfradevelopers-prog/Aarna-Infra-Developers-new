@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 
 const projectOptions = [
@@ -13,6 +13,7 @@ const projectOptions = [
 ];
 
 export default function ContactForm() {
+  const formId = useId();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{
     type: "success" | "error";
@@ -44,7 +45,13 @@ export default function ContactForm() {
     event.preventDefault();
     setStatus(null);
 
-    const phone = formData.phone.replace(/\D/g, "");
+    const rawDigits = formData.phone.replace(/\D/g, "");
+    const phone =
+      rawDigits.length === 12 && rawDigits.startsWith("91")
+        ? rawDigits.slice(2)
+        : rawDigits.length === 11 && rawDigits.startsWith("0")
+          ? rawDigits.slice(1)
+          : rawDigits;
 
     if (formData.name.trim().length < 2) {
       setStatus({
@@ -74,15 +81,6 @@ export default function ContactForm() {
     const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-    if (!serviceId || !templateId || !publicKey) {
-      setStatus({
-        type: "error",
-        message:
-          "Email service is not configured. Please contact the website administrator.",
-      });
-      return;
-    }
-
     setLoading(true);
 
     try {
@@ -90,40 +88,60 @@ export default function ContactForm() {
       const trimmedEmail = formData.email.trim();
       const trimmedMessage = formData.message.trim();
 
-      const emailPromise = emailjs.send(
-        serviceId,
-        templateId,
-        {
-          from_name: trimmedName,
-          phone: phone,
-          from_email: trimmedEmail,
-          project: formData.project,
-          message: trimmedMessage,
-          submitted_at: new Date().toLocaleString("en-IN"),
-        },
-        { publicKey }
-      );
+      const emailPromise =
+        serviceId && templateId && publicKey
+          ? emailjs.send(
+              serviceId,
+              templateId,
+              {
+                from_name: trimmedName,
+                phone: phone,
+                from_email: trimmedEmail,
+                project: formData.project,
+                message: trimmedMessage,
+                submitted_at: new Date().toLocaleString("en-IN"),
+              },
+              { publicKey }
+            )
+          : Promise.reject(new Error("EmailJS is not configured."));
 
-      const crmPromise = fetch("/api/crm-lead", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: trimmedName,
-          phone,
-          email: trimmedEmail,
-          project: formData.project,
-          message: trimmedMessage,
-          source: "Website Contact Form",
-          pageUrl: typeof window !== "undefined" ? window.location.href : "",
-        }),
-        keepalive: true,
-      }).then((res) => {
-        if (!res.ok) {
-          throw new Error(`CRM webhook returned ${res.status}`);
+      const postCrmLead = async () => {
+        const crmEndpoint =
+          typeof window !== "undefined"
+            ? `${window.location.origin}/api/crm-lead`
+            : "/api/crm-lead";
+
+        const sendOnce = async () => {
+          const res = await fetch(crmEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            cache: "no-store",
+            body: JSON.stringify({
+              name: trimmedName,
+              phone,
+              email: trimmedEmail,
+              project: formData.project,
+              message: trimmedMessage,
+              source: "Website Contact Form",
+              pageUrl: typeof window !== "undefined" ? window.location.href : "",
+            }),
+          });
+          if (!res.ok) {
+            throw new Error(`CRM webhook returned ${res.status}`);
+          }
+        };
+
+        try {
+          await sendOnce();
+        } catch {
+          await sendOnce();
         }
-      });
+      };
+
+      const crmPromise = postCrmLead();
 
       const [emailResult, crmResult] = await Promise.allSettled([
         emailPromise,
@@ -135,6 +153,13 @@ export default function ContactForm() {
       }
 
       if (emailResult.status === "rejected") {
+        console.error("EmailJS submission failed:", emailResult.reason);
+      }
+
+      if (
+        emailResult.status === "rejected" &&
+        crmResult.status === "rejected"
+      ) {
         throw emailResult.reason;
       }
 
@@ -173,7 +198,7 @@ export default function ContactForm() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <input
-              id="contact-name"
+              id={`${formId}-name`}
               name="name"
               type="text"
               autoComplete="name"
@@ -189,7 +214,7 @@ export default function ContactForm() {
 
           <div>
             <input
-              id="contact-email"
+              id={`${formId}-email`}
               name="email"
               type="email"
               autoComplete="email"
@@ -204,7 +229,7 @@ export default function ContactForm() {
 
         <div>
           <input
-            id="contact-phone"
+            id={`${formId}-phone`}
             name="phone"
             type="tel"
             inputMode="numeric"
@@ -213,14 +238,14 @@ export default function ContactForm() {
             value={formData.phone}
             onChange={handleChange}
             className={inputClasses}
-            maxLength={15}
+            maxLength={20}
             required
           />
         </div>
 
         <div>
           <select
-            id="contact-service"
+            id={`${formId}-service`}
             name="project"
             value={formData.project}
             onChange={handleChange}
@@ -241,7 +266,7 @@ export default function ContactForm() {
 
         <div>
           <textarea
-            id="contact-message"
+            id={`${formId}-message`}
             name="message"
             rows={3}
             placeholder="Business Requirements *"
