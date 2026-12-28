@@ -86,19 +86,57 @@ export default function ContactForm() {
     setLoading(true);
 
     try {
-      await emailjs.send(
+      const trimmedName = formData.name.trim();
+      const trimmedEmail = formData.email.trim();
+      const trimmedMessage = formData.message.trim();
+
+      const emailPromise = emailjs.send(
         serviceId,
         templateId,
         {
-          from_name: formData.name.trim(),
+          from_name: trimmedName,
           phone: phone,
-          from_email: formData.email.trim(),
+          from_email: trimmedEmail,
           project: formData.project,
-          message: formData.message.trim(),
+          message: trimmedMessage,
           submitted_at: new Date().toLocaleString("en-IN"),
         },
         { publicKey }
       );
+
+      const crmPromise = fetch("/api/crm-lead", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone,
+          email: trimmedEmail,
+          project: formData.project,
+          message: trimmedMessage,
+          source: "Website Contact Form",
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+        keepalive: true,
+      }).then((res) => {
+        if (!res.ok) {
+          throw new Error(`CRM webhook returned ${res.status}`);
+        }
+      });
+
+      const [emailResult, crmResult] = await Promise.allSettled([
+        emailPromise,
+        crmPromise,
+      ]);
+
+      if (crmResult.status === "rejected") {
+        console.error("CRM submission failed:", crmResult.reason);
+      }
+
+      if (emailResult.status === "rejected") {
+        throw emailResult.reason;
+      }
 
       setStatus({
         type: "success",

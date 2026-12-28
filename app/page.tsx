@@ -141,6 +141,33 @@ const guideItems = [
   },
 ];
 
+const corridorGuides = [
+  {
+    location: "Shadnagar - NH-44",
+    status: "Operational",
+    title: "Bangalore Highway & Rail Access",
+    description: "Operational NH-44 highway frontage beside Shadnagar Tollgate and nearby Shadnagar Railway Station; RRR southern stretch remains proposed.",
+    linkText: "Shadnagar Corridor Guide",
+    href: "/projects/Golden-Terra",
+  },
+  {
+    location: "Kadthal - Srisailam Hwy",
+    status: "Proposed/Operational Mix",
+    title: "Future City & Srisailam Corridor",
+    description: "Operational Srisailam Highway (NH-765) access via ORR Exit 14; Future City master planning remains in phased governmental planning.",
+    linkText: "Kadthal Corridor Guide",
+    href: "/projects/Magadha",
+  },
+  {
+    location: "Sadashivpet - NH-65",
+    status: "Officially Approved RRR Belt",
+    title: "Mumbai Highway Town Expansion",
+    description: "Established NH-65 highway corridor near Sangareddy and Sadashivpet MRO Office alongside approved northern Regional Ring Road alignment.",
+    linkText: "Sadashivpet Corridor Guide",
+    href: "/projects/Golden-City",
+  },
+];
+
 const faqs = [
   {
     q: "Which real estate categories can I compare on Aarna Infra Developers?",
@@ -684,6 +711,32 @@ export default function Home() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Corridor Guides */}
+        <section className="aa-section aa-wrap">
+          <div className="aa-heading">
+            <div>
+              <div className="aa-kicker">Growth corridor guides</div>
+              <h2>Explore Hyderabad&apos;s key corridors.</h2>
+              <p>
+                Detailed insights on connectivity, infrastructure status, and investment potential across strategic highway locations.
+              </p>
+            </div>
+          </div>
+          <div className="aa-guide-grid">
+            {corridorGuides.map((guide) => (
+              <article className="aa-card" key={guide.location}>
+                <h3>{guide.title}</h3>
+                <p className="text-xs text-[#5c6860] mb-1">{guide.location}</p>
+                <span className="aa-label inline-block mb-4">{guide.status}</span>
+                <p className="text-sm mb-4">{guide.description}</p>
+                <Link className="aa-text-link" href={guide.href}>
+                  {guide.linkText} ↗
+                </Link>
+              </article>
+            ))}
           </div>
         </section>
 
