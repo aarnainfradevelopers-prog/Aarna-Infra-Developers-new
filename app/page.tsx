@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import HeroProjectSlider from "./components/HeroProjectSlider";
+import VideoStoriesSection from "./components/VideoStoriesSection";
 
 export const metadata: Metadata = {
   title: {
@@ -762,6 +763,9 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/* Video Stories */}
+        <VideoStoriesSection />
 
         {/* Client Reviews */}
         <section id="reviews" className="aa-section aa-guide">
