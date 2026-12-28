@@ -172,7 +172,7 @@ export default function SkyVillasPage() {
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section className="relative isolate overflow-hidden px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
         <div
           aria-hidden="true"
           className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96"
@@ -309,7 +309,7 @@ export default function SkyVillasPage() {
       </section>
 
       {/* OVERVIEW AND DETAILS */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-24">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
@@ -369,7 +369,7 @@ export default function SkyVillasPage() {
 {/* FORTUNE SONTHALIA SKY VILLAS PROJECT GALLERY */}
 <section
   id="gallery"
-  className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
+  className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
 >
   <div className="mx-auto max-w-7xl">
     <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -452,7 +452,7 @@ export default function SkyVillasPage() {
 
 
       {/* PROJECT HIGHLIGHTS */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Development Features
@@ -487,7 +487,7 @@ export default function SkyVillasPage() {
       </section>
 
       {/* LOCATION HIGHLIGHTS */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Location & Connectivity
         </p>
@@ -522,7 +522,7 @@ export default function SkyVillasPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-center text-3xl font-extrabold sm:text-4xl">
             Frequently Asked Questions
@@ -554,8 +554,8 @@ export default function SkyVillasPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96"

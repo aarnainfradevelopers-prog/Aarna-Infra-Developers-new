@@ -318,7 +318,7 @@ export default function FloatingContact() {
           {/* Messages */}
           <div
             ref={feedRef}
-            className="flex-1 space-y-3 overflow-y-auto bg-ivory/75 p-4"
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-ivory/75 p-4"
           >
             {messages.map((msg) => (
               <div

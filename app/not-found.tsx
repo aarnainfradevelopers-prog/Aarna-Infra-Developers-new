@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-16 text-body">
+    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-8 text-body">
       <section className="mx-auto w-full max-w-3xl rounded-3xl border border-gold/35 bg-pearl p-8 text-center shadow-lg sm:p-12">
         {/* Company branding */}
         <Link

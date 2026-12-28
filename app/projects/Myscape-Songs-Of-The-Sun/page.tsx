@@ -257,7 +257,7 @@ export default function MyscapeSongsOfTheSunPage() {
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -bottom-10 -left-20 -z-10 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-12">
           <div>
             <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -392,7 +392,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* GALLERY AND SUMMARY */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-24">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Gallery
@@ -486,7 +486,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* APARTMENT TYPES */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -530,7 +530,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Facilities
         </p>
@@ -559,7 +559,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* LOCATION */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Connectivity
@@ -590,7 +590,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* VIDEO, MASTER PLAN AND MAP */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Explore
@@ -623,7 +623,7 @@ export default function MyscapeSongsOfTheSunPage() {
             </div>
             <div className="relative h-[300px] w-full sm:h-[420px]">
               <Image
-                src="/assets/img/layouts/Myscape-Songs-of-the-Sun Layout.jpg"
+                src="/assets/img/layouts/Myscape-Songs-of-the-Sun%20Layout.jpg"
                 alt="Myscape Songs Of The Sun master plan"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -651,7 +651,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -685,8 +685,8 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
+      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/15 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -726,7 +726,7 @@ export default function MyscapeSongsOfTheSunPage() {
       {/* PROPERTY CATEGORY LINKS */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 lg:px-12"
+        className="px-5 pb-8 sm:px-8 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <span

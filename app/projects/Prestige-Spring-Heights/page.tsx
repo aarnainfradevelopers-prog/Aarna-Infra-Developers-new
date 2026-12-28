@@ -144,11 +144,11 @@ export default function PrestigeSpringHeightsPage() {
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
+      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-12">
           <div>
             <span className="inline-flex rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               Aarna Infra Developers
@@ -270,7 +270,7 @@ export default function PrestigeSpringHeightsPage() {
       </section>
 
       {/* GALLERY AND SUMMARY */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12">
         <div>
           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth">
             {images.map((img) => (
@@ -347,7 +347,7 @@ export default function PrestigeSpringHeightsPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
             Lifestyle
@@ -377,7 +377,7 @@ export default function PrestigeSpringHeightsPage() {
       </section>
 
       {/* LOCATION */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
@@ -429,7 +429,7 @@ export default function PrestigeSpringHeightsPage() {
       </section>
 
       {/* VIDEO AND MASTER PLAN */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
@@ -462,7 +462,7 @@ export default function PrestigeSpringHeightsPage() {
                 Master Plan
               </div>
               <img
-                src="/assets/img/layouts/Prestige-Spring-Heights Layout.jpg"
+                src="/assets/img/layouts/Prestige-Spring-Heights%20Layout.jpg"
                 alt="Prestige Spring Heights master plan"
                 loading="lazy"
                 className="max-h-[460px] min-h-[280px] w-full object-contain"
@@ -473,7 +473,7 @@ export default function PrestigeSpringHeightsPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
@@ -507,8 +507,8 @@ export default function PrestigeSpringHeightsPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
@@ -549,7 +549,7 @@ export default function PrestigeSpringHeightsPage() {
       {/* CATEGORY NAVIGATION */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 lg:px-12"
+        className="px-5 pb-8 sm:px-8 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <span

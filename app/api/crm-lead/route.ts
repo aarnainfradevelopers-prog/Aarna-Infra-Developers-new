@@ -22,6 +22,15 @@ type LeadBody = {
   message?: string;
   source?: string;
   pageUrl?: string;
+  role?: string;
+  department?: string;
+  experience?: string;
+  resumeLink?: string;
+  resumeFileName?: string;
+  resumeFileSize?: string;
+  resumeMimeType?: string;
+  resumeBase64?: string;
+  applicationType?: string;
 };
 
 export async function OPTIONS() {
@@ -44,6 +53,15 @@ export async function POST(request: NextRequest) {
     const message = String(body.message || "").trim();
     const source = String(body.source || "Website Contact Form").trim();
     const pageUrl = String(body.pageUrl || "").trim();
+    const role = String(body.role || "").trim();
+    const department = String(body.department || "").trim();
+    const experience = String(body.experience || "").trim();
+    const resumeLink = String(body.resumeLink || "").trim();
+    const resumeFileName = String(body.resumeFileName || "").trim();
+    const resumeFileSize = String(body.resumeFileSize || "").trim();
+    const resumeMimeType = String(body.resumeMimeType || "").trim();
+    const resumeBase64 = String(body.resumeBase64 || "").trim();
+    const applicationType = String(body.applicationType || "").trim();
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -52,7 +70,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const crmPayload = {
+    const crmPayload: Record<string, string> = {
       name,
       phone,
       email,
@@ -63,44 +81,72 @@ export async function POST(request: NextRequest) {
       submittedAt: new Date().toISOString(),
     };
 
-    const crmResponse = await fetch(CRM_WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(crmPayload),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10000),
-    });
+    if (role) crmPayload.role = role;
+    if (department) crmPayload.department = department;
+    if (experience) crmPayload.experience = experience;
+    if (resumeLink) crmPayload.resumeLink = resumeLink;
+    if (resumeFileName) crmPayload.resumeFileName = resumeFileName;
+    if (resumeFileSize) crmPayload.resumeFileSize = resumeFileSize;
+    if (resumeMimeType) crmPayload.resumeMimeType = resumeMimeType;
+    if (applicationType) crmPayload.applicationType = applicationType;
 
-    const responseText = await crmResponse.text().catch(() => "");
-    let crmData: { ok?: boolean; success?: boolean; message?: string } | null =
-      null;
-    if (responseText) {
-      try {
-        crmData = JSON.parse(responseText) as {
-          ok?: boolean;
-          success?: boolean;
-          message?: string;
-        };
-      } catch {
-        crmData = null;
+    const forwardToCrm = async (payload: Record<string, string>) => {
+      const crmResponse = await fetch(CRM_WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000),
+      });
+
+      const responseText = await crmResponse.text().catch(() => "");
+      let crmData: {
+        ok?: boolean;
+        success?: boolean;
+        message?: string;
+      } | null = null;
+      if (responseText) {
+        try {
+          crmData = JSON.parse(responseText) as {
+            ok?: boolean;
+            success?: boolean;
+            message?: string;
+          };
+        } catch {
+          crmData = null;
+        }
       }
+
+      const ok =
+        crmResponse.ok &&
+        crmData?.ok !== false &&
+        crmData?.success !== false;
+
+      return { ok, status: crmResponse.status, responseText };
+    };
+
+    const payloadWithFile = resumeBase64
+      ? { ...crmPayload, resumeBase64 }
+      : crmPayload;
+
+    let result = await forwardToCrm(payloadWithFile);
+
+    // If the webhook rejects a large base64 attachment, retry once with metadata only
+    if (!result.ok && resumeBase64) {
+      result = await forwardToCrm(crmPayload);
     }
 
-    if (
-      !crmResponse.ok ||
-      crmData?.ok === false ||
-      crmData?.success === false
-    ) {
+    if (!result.ok) {
       console.error(
         "CRM webhook responded with error:",
-        crmResponse.status,
-        responseText
+        result.status,
+        result.responseText
       );
       return NextResponse.json(
-        { success: false, status: crmResponse.status },
+        { success: false, status: result.status },
         { status: 502, headers: CORS_HEADERS }
       );
     }

@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
+import { postCrmLead } from "../lib/crmLead";
 
 const projectOptions = [
   "Open Plots",
@@ -105,43 +106,14 @@ export default function ContactForm() {
             )
           : Promise.reject(new Error("EmailJS is not configured."));
 
-      const postCrmLead = async () => {
-        const crmEndpoint =
-          typeof window !== "undefined"
-            ? `${window.location.origin}/api/crm-lead`
-            : "/api/crm-lead";
-
-        const sendOnce = async () => {
-          const res = await fetch(crmEndpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            cache: "no-store",
-            body: JSON.stringify({
-              name: trimmedName,
-              phone,
-              email: trimmedEmail,
-              project: formData.project,
-              message: trimmedMessage,
-              source: "Website Contact Form",
-              pageUrl: typeof window !== "undefined" ? window.location.href : "",
-            }),
-          });
-          if (!res.ok) {
-            throw new Error(`CRM webhook returned ${res.status}`);
-          }
-        };
-
-        try {
-          await sendOnce();
-        } catch {
-          await sendOnce();
-        }
-      };
-
-      const crmPromise = postCrmLead();
+      const crmPromise = postCrmLead({
+        name: trimmedName,
+        phone,
+        email: trimmedEmail,
+        project: formData.project,
+        message: trimmedMessage,
+        source: "Website Contact Form",
+      });
 
       const [emailResult, crmResult] = await Promise.allSettled([
         emailPromise,
@@ -190,11 +162,11 @@ export default function ContactForm() {
   }
 
   const inputClasses =
-    "w-full rounded-xl border border-gold/35 bg-pearl px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted focus:border-maroon focus:ring-2 focus:ring-gold/30";
+    "w-full rounded-xl border border-gold/35 bg-pearl px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted focus:border-maroon focus:ring-2 focus:ring-gold/30";
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-2.5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <input
@@ -202,7 +174,8 @@ export default function ContactForm() {
               name="name"
               type="text"
               autoComplete="name"
-              placeholder="Enter Full Name"
+              placeholder="Full Name *"
+              aria-label="Full Name"
               value={formData.name}
               onChange={handleChange}
               className={inputClasses}
@@ -219,6 +192,7 @@ export default function ContactForm() {
               type="email"
               autoComplete="email"
               placeholder="Email"
+              aria-label="Email"
               value={formData.email}
               onChange={handleChange}
               className={inputClasses}
@@ -234,7 +208,8 @@ export default function ContactForm() {
             type="tel"
             inputMode="numeric"
             autoComplete="tel"
-            placeholder="Phone Number"
+            placeholder="Mobile Number (10-digit) *"
+            aria-label="Mobile Number"
             value={formData.phone}
             onChange={handleChange}
             className={inputClasses}
@@ -250,6 +225,7 @@ export default function ContactForm() {
             value={formData.project}
             onChange={handleChange}
             className={`${inputClasses} ${!formData.project ? "text-muted" : ""}`}
+            aria-label="Interested Service"
             required
           >
             <option value="" disabled>
@@ -268,8 +244,9 @@ export default function ContactForm() {
           <textarea
             id={`${formId}-message`}
             name="message"
-            rows={3}
-            placeholder="Business Requirements *"
+            rows={2}
+            placeholder="Business Requirements"
+            aria-label="Business Requirements"
             value={formData.message}
             onChange={handleChange}
             className={`${inputClasses} resize-none`}

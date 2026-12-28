@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import emailjs from "@emailjs/browser";
+import { postCrmLead } from "../lib/crmLead";
 
 const siteUrl = "https://aarnainfradevelopers.com";
 const pageUrl = `${siteUrl}/career.html`;
@@ -223,9 +225,7 @@ const FAQS = [
 type PopupType = "apply" | "callback" | null;
 
 const inputClass =
-  "mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-sm text-[#292321] outline-none transition placeholder:text-[#292321]/40 focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10";
-
-const labelClass = "block text-sm font-semibold text-[#292321]";
+  "w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-[#292321] outline-none transition placeholder:text-[#292321]/55 focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10";
 
 function ArrowIcon() {
   return (
@@ -246,6 +246,28 @@ function ArrowIcon() {
   );
 }
 
+const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+const MAX_INLINE_BASE64_BYTES = 2.5 * 1024 * 1024;
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      const commaIndex = result.indexOf(",");
+      resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
+    };
+    reader.onerror = () => reject(reader.error ?? new Error("Failed to read PDF."));
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function CareerClient() {
   const [popup, setPopup] = useState<PopupType>(null);
   const [loading, setLoading] = useState(false);
@@ -253,9 +275,11 @@ export default function CareerClient() {
   const [success, setSuccess] = useState(false);
   const [activeDept, setActiveDept] = useState("All");
   const [selectedRole, setSelectedRole] = useState("");
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const startedAtRef = useRef<number>(0);
   const formRef = useRef<HTMLFormElement>(null);
+  const resumeInputRef = useRef<HTMLInputElement>(null);
 
   // State to hold dates after mount, avoiding new Date() during prerender.
   const [postedDate, setPostedDate] = useState<string>("");
@@ -282,6 +306,27 @@ export default function CareerClient() {
     return () => window.clearTimeout(timerId);
   }, []);
 
+  useEffect(() => {
+    if (!popup) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !loading) {
+        setPopup(null);
+        setMessage("");
+        setSuccess(false);
+        setResumeFile(null);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [popup, loading]);
+
   const filteredJobs = useMemo(() => {
     if (activeDept === "All") return JOBS;
     return JOBS.filter((j) => j.department === activeDept);
@@ -292,12 +337,14 @@ export default function CareerClient() {
     setPopup("apply");
     setMessage("");
     setSuccess(false);
+    setResumeFile(null);
   }
 
   function openCallback() {
     setPopup("callback");
     setMessage("");
     setSuccess(false);
+    setResumeFile(null);
   }
 
   function closePopup() {
@@ -305,6 +352,37 @@ export default function CareerClient() {
     setPopup(null);
     setMessage("");
     setSuccess(false);
+    setResumeFile(null);
+  }
+
+  function handleResumeChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0] ?? null;
+    if (!file) {
+      setResumeFile(null);
+      return;
+    }
+
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
+      setMessage("Please upload your résumé as a PDF file (.pdf) only.");
+      setSuccess(false);
+      setResumeFile(null);
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_RESUME_BYTES) {
+      setMessage("PDF résumé must be 5 MB or smaller.");
+      setSuccess(false);
+      setResumeFile(null);
+      event.target.value = "";
+      return;
+    }
+
+    setMessage("");
+    setResumeFile(file);
   }
 
   async function submitApplication(event: FormEvent<HTMLFormElement>) {
@@ -314,10 +392,33 @@ export default function CareerClient() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    const phone = String(data.get("phone") || "").trim();
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const rawDigits = String(data.get("phone") || "").replace(/\D/g, "");
+    const phone =
+      rawDigits.length === 12 && rawDigits.startsWith("91")
+        ? rawDigits.slice(2)
+        : rawDigits.length === 11 && rawDigits.startsWith("0")
+          ? rawDigits.slice(1)
+          : rawDigits;
+    const role = String(data.get("role") || selectedRole || "").trim();
+    const experience = String(data.get("experience") || "").trim();
+    const coverMessage = String(data.get("message") || "").trim();
+
+    if (name.length < 2) {
+      setMessage("Please enter your full name.");
+      setSuccess(false);
+      return;
+    }
 
     if (!/^[6-9]\d{9}$/.test(phone)) {
       setMessage("Enter a valid 10-digit Indian mobile number.");
+      setSuccess(false);
+      return;
+    }
+
+    if (popup === "apply" && !resumeFile) {
+      setMessage("Please upload your résumé in PDF format.");
       setSuccess(false);
       return;
     }
@@ -328,51 +429,167 @@ export default function CareerClient() {
       return;
     }
 
+    const serviceId =
+      process.env.NEXT_PUBLIC_EMAILJS_CAREER_SERVICE_ID ||
+      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId =
+      process.env.NEXT_PUBLIC_EMAILJS_CAREER_TEMPLATE_ID ||
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey =
+      process.env.NEXT_PUBLIC_EMAILJS_CAREER_PUBLIC_KEY ||
+      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
     setLoading(true);
     setMessage("");
 
-    const endpoint =
-      popup === "apply" ? "/forms/career.php" : "/forms/request.php";
+    const appliedRole =
+      popup === "apply"
+        ? role || "General Application"
+        : "HR Callback Request";
+    const matchedJob =
+      popup === "apply" ? JOBS.find((job) => job.title === appliedRole) : undefined;
+    const department =
+      matchedJob?.department ?? (popup === "apply" ? "General" : "HR");
+    const jobLocation = matchedJob?.location ?? "Madhapur, Hyderabad";
+    const jobType =
+      matchedJob?.type ?? (popup === "apply" ? "Full-Time" : "Callback");
+    const requiredExperience = matchedJob?.experience ?? "Open";
+    const applicantExperience = experience || "Not specified";
+    const jobSkills = matchedJob?.skills.join(", ") ?? "General";
+    const applicationType =
+      popup === "apply" ? "Job Application" : "HR Callback Request";
+    const emailSubject =
+      popup === "apply"
+        ? `Career Application — ${appliedRole} (${department}) | ${name}`
+        : `HR Callback Request | ${name}`;
+
+    const subjectProject =
+      popup === "apply"
+        ? `Career [${department}] — ${appliedRole}`
+        : "HR Callback Request";
+
+    const resumeFileSize = resumeFile ? formatFileSize(resumeFile.size) : "";
+    const resumeSummary = resumeFile
+      ? `${resumeFile.name} (${resumeFileSize})`
+      : "";
+
+    const formattedMessage =
+      popup === "apply"
+        ? [
+            `Application Type: ${applicationType}`,
+            `Role Applied For: ${appliedRole}`,
+            `Department: ${department}`,
+            `Job Location: ${jobLocation} (${jobType})`,
+            `Role Requirement: ${requiredExperience} | Key Skills: ${jobSkills}`,
+            `Applicant Experience: ${applicantExperience}`,
+            `Résumé PDF: ${resumeSummary}`,
+            "",
+            "Cover Note:",
+            coverMessage,
+          ].join("\n")
+        : [
+            `Application Type: ${applicationType}`,
+            `Department: ${department}`,
+            "",
+            "Message:",
+            coverMessage,
+          ].join("\n");
 
     try {
-      data.set("form_start_time", String(startedAtRef.current));
-      data.set("website", honeypot);
+      const resumeBase64 =
+        popup === "apply" &&
+        resumeFile &&
+        resumeFile.size <= MAX_INLINE_BASE64_BYTES
+          ? await fileToBase64(resumeFile)
+          : undefined;
 
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: data,
-        headers: { "X-Requested-With": "XMLHttpRequest" },
+      const emailPromise =
+        serviceId && templateId && publicKey
+          ? emailjs.send(
+              serviceId,
+              templateId,
+              {
+                from_name: name,
+                phone,
+                from_email: email,
+                role: appliedRole,
+                department,
+                job_location: jobLocation,
+                job_type: jobType,
+                required_experience: requiredExperience,
+                applicant_experience: applicantExperience,
+                experience: applicantExperience,
+                job_skills: jobSkills,
+                resume_file_name: resumeFile?.name || "",
+                resume_file_size: resumeFileSize,
+                resume_link: resumeSummary
+                  ? `PDF Uploaded: ${resumeSummary}`
+                  : "",
+                cover_note: coverMessage,
+                application_type: applicationType,
+                email_subject: emailSubject,
+                project: subjectProject,
+                message: formattedMessage,
+                submitted_at: new Date().toLocaleString("en-IN"),
+              },
+              { publicKey }
+            )
+          : Promise.reject(new Error("EmailJS is not configured."));
+
+      const crmPromise = postCrmLead({
+        name,
+        phone,
+        email,
+        project: subjectProject,
+        message: formattedMessage,
+        source:
+          popup === "apply"
+            ? "Careers Portal Form"
+            : "Careers HR Callback Form",
+        role: appliedRole,
+        department,
+        experience: applicantExperience,
+        resumeLink: resumeSummary
+          ? `PDF Uploaded: ${resumeSummary}`
+          : undefined,
+        resumeFileName: resumeFile?.name,
+        resumeFileSize: resumeFileSize || undefined,
+        resumeMimeType: resumeFile ? "application/pdf" : undefined,
+        resumeBase64,
+        applicationType,
       });
 
-      const contentType = response.headers.get("content-type") || "";
-      let result: { success?: boolean; message?: string } | null = null;
+      const [emailResult, crmResult] = await Promise.allSettled([
+        emailPromise,
+        crmPromise,
+      ]);
 
-      if (contentType.includes("application/json")) {
-        result = await response.json();
-      } else {
-        const text = await response.text();
-        if (text.trim()) {
-          try {
-            result = JSON.parse(text);
-          } catch {
-            result = null;
-          }
-        }
+      if (crmResult.status === "rejected") {
+        console.error("Careers CRM submission failed:", crmResult.reason);
       }
 
-      if (!response.ok || result?.success !== true) {
-        throw new Error(
-          result?.message ||
-            "We couldn't submit your application. Please try again or email us."
-        );
+      if (emailResult.status === "rejected") {
+        console.error("Career EmailJS submission failed:", emailResult.reason);
+      }
+
+      if (
+        emailResult.status === "rejected" &&
+        crmResult.status === "rejected"
+      ) {
+        throw emailResult.reason;
       }
 
       setSuccess(true);
       setMessage(
-        result.message ||
-          "Thank you! Your application has been submitted. Our HR team will review it and contact you if there's a match."
+        popup === "apply"
+          ? "Thank you! Your application has been submitted. Our HR team will review it and contact you if there's a match."
+          : "Thank you! Your callback request has been received. Our HR team will reach out soon."
       );
       form.reset();
+      setResumeFile(null);
+      if (resumeInputRef.current) {
+        resumeInputRef.current.value = "";
+      }
 
       if (typeof window !== "undefined" && "gtag" in window) {
         (
@@ -382,11 +599,10 @@ export default function CareerClient() {
         });
       }
     } catch (error) {
+      console.error("Career application submission failed:", error);
       setSuccess(false);
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please email info@aarnainfradevelopers.com."
+        "We couldn't submit your application right now. Please try again or email info@aarnainfradevelopers.com."
       );
     } finally {
       setLoading(false);
@@ -519,11 +735,11 @@ export default function CareerClient() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
+      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
           <div>
             <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -610,9 +826,9 @@ export default function CareerClient() {
       </section>
 
       {/* WHY JOIN */}
-      <section className="px-5 pb-20 pt-16 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 pt-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Why Work With Us
             </p>
@@ -651,10 +867,10 @@ export default function CareerClient() {
       {/* OPEN POSITIONS */}
       <section
         id="openings"
-        className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
+        className="scroll-mt-24 px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-6">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Open Positions
             </p>
@@ -774,9 +990,9 @@ export default function CareerClient() {
       </section>
 
       {/* HIRING PROCESS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               How It Works
             </p>
@@ -813,7 +1029,7 @@ export default function CareerClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -987,9 +1203,9 @@ export default function CareerClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
@@ -1026,8 +1242,8 @@ export default function CareerClient() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16 lg:py-10">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
@@ -1070,11 +1286,11 @@ export default function CareerClient() {
      
     
 
-      {/* POPUP */}
+      {/* SIDE DRAWER POPUP */}
       {popup && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
-          onMouseDown={(event) => {
+          className="fixed inset-0 z-[100] flex items-end justify-end bg-black/60 p-3 backdrop-blur-[2px] sm:p-6"
+          onClick={(event) => {
             if (event.target === event.currentTarget) closePopup();
           }}
         >
@@ -1082,26 +1298,26 @@ export default function CareerClient() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="career-modal-title"
-            className="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#B59054]/30 bg-white p-5 shadow-2xl sm:max-w-xl sm:max-h-[calc(100dvh-3rem)] sm:p-6"
           >
             <button
               type="button"
               onClick={closePopup}
               disabled={loading}
               aria-label="Close"
-              className="absolute right-4 top-3 text-3xl text-[#857A70] hover:text-[#292321] disabled:opacity-40"
+              className="absolute right-4 top-3.5 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-[#857A70] transition hover:bg-black/5 hover:text-[#292321] disabled:opacity-40"
             >
               &times;
             </button>
 
             <h2
               id="career-modal-title"
-              className="pr-8 text-2xl font-extrabold text-[#292321]"
+              className="pr-10 text-xl font-extrabold text-[#292321] sm:text-2xl"
             >
               {popup === "apply" ? "Apply for a Role" : "Talk to Our HR Team"}
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#857A70]">
+            <p className="mt-1 text-xs leading-5 text-[#857A70] sm:text-sm">
               {popup === "apply"
                 ? "Submit your application and our HR team will review it."
                 : "Share your details and we'll call you back."}
@@ -1110,7 +1326,7 @@ export default function CareerClient() {
             <form
               ref={formRef}
               onSubmit={submitApplication}
-              className="mt-6 space-y-4"
+              className="mt-4 space-y-3"
             >
               <div
                 aria-hidden="true"
@@ -1127,140 +1343,162 @@ export default function CareerClient() {
                 />
               </div>
 
-              <div>
-                <label className={labelClass} htmlFor="career-name">
-                  Full Name *
-                </label>
+              <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   id="career-name"
                   name="name"
                   type="text"
-                  placeholder="Enter your full name"
+                  aria-label="Full Name"
+                  placeholder="Full Name *"
                   autoComplete="name"
                   required
                   maxLength={100}
                   className={inputClass}
                 />
+                <input
+                  id="career-phone"
+                  name="phone"
+                  type="tel"
+                  aria-label="Mobile Number"
+                  placeholder="Mobile Number (10-digit) *"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  minLength={10}
+                  maxLength={20}
+                  required
+                  className={inputClass}
+                />
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className={labelClass} htmlFor="career-email">
-                    Email *
-                  </label>
+              <div className={popup === "apply" ? "grid gap-3 sm:grid-cols-2" : ""}>
+                <input
+                  id="career-email"
+                  name="email"
+                  type="email"
+                  aria-label="Email"
+                  placeholder="Email *"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                  className={inputClass}
+                />
+
+                {popup === "apply" && (
                   <input
-                    id="career-email"
-                    name="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    autoComplete="email"
-                    required
-                    maxLength={254}
+                    id="career-exp"
+                    name="experience"
+                    type="text"
+                    aria-label="Years of Experience"
+                    placeholder="Years of Experience (e.g. 2 years)"
+                    maxLength={50}
                     className={inputClass}
                   />
-                </div>
-                <div>
-                  <label className={labelClass} htmlFor="career-phone">
-                    Mobile *
-                  </label>
-                  <input
-                    id="career-phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="10-digit mobile"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    pattern="[6-9][0-9]{9}"
-                    minLength={10}
-                    maxLength={10}
-                    required
-                    className={inputClass}
-                  />
-                </div>
+                )}
               </div>
 
               {popup === "apply" && (
                 <>
-                  <div>
-                    <label className={labelClass} htmlFor="career-role">
+                  <select
+                    id="career-role"
+                    name="role"
+                    aria-label="Role Applying For"
+                    required
+                    defaultValue={selectedRole}
+                    className={inputClass}
+                  >
+                    <option value="" disabled>
                       Role Applying For *
-                    </label>
-                    <select
-                      id="career-role"
-                      name="role"
-                      required
-                      defaultValue={selectedRole}
-                      className={inputClass}
-                    >
-                      <option value="" disabled>
-                        Select a role
+                    </option>
+                    {selectedRole === "General Application" && (
+                      <option value="General Application">
+                        General Application
                       </option>
-                      {selectedRole === "General Application" && (
-                        <option value="General Application">
-                          General Application
-                        </option>
-                      )}
-                      {JOBS.map((job) => (
-                        <option key={job.id} value={job.title}>
-                          {job.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                    )}
+                    {JOBS.map((job) => (
+                      <option key={job.id} value={job.title}>
+                        {job.title}
+                      </option>
+                    ))}
+                  </select>
 
                   <div>
-                    <label className={labelClass} htmlFor="career-resume">
-                      Résumé Link (Google Drive / Dropbox) *
-                    </label>
                     <input
+                      ref={resumeInputRef}
                       id="career-resume"
-                      name="resumeLink"
-                      type="url"
-                      placeholder="https://drive.google.com/..."
-                      required
-                      maxLength={500}
-                      className={inputClass}
+                      name="resumeFile"
+                      type="file"
+                      aria-label="Upload Résumé PDF"
+                      accept=".pdf,application/pdf"
+                      onChange={handleResumeChange}
+                      className="sr-only"
                     />
-                    <p className="mt-1 text-xs text-[#857A70]">
-                      Share a viewable link to your résumé (PDF preferred).
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className={labelClass} htmlFor="career-exp">
-                      Years of Experience
-                    </label>
-                    <input
-                      id="career-exp"
-                      name="experience"
-                      type="text"
-                      placeholder="e.g. 2 years in real estate sales"
-                      maxLength={50}
-                      className={inputClass}
-                    />
+                    <div className="rounded-xl border border-dashed border-[#780202]/35 bg-[#F9F6EF] px-3.5 py-2.5">
+                      {resumeFile ? (
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-bold text-[#292321]">
+                              {resumeFile.name}
+                            </p>
+                            <p className="text-[11px] text-[#857A70]">
+                              PDF · {formatFileSize(resumeFile.size)}
+                            </p>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => resumeInputRef.current?.click()}
+                              className="rounded-full border border-[#780202]/35 bg-white px-2.5 py-1 text-[11px] font-bold text-[#780202] transition hover:bg-[#780202] hover:text-white"
+                            >
+                              Change
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setResumeFile(null);
+                                if (resumeInputRef.current) {
+                                  resumeInputRef.current.value = "";
+                                }
+                              }}
+                              className="rounded-full border border-black/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5D554F] transition hover:bg-black/5"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => resumeInputRef.current?.click()}
+                          className="flex w-full flex-wrap items-center justify-between gap-2 text-left"
+                        >
+                          <span className="inline-flex items-center gap-2 rounded-full bg-[#780202] px-3.5 py-1.5 text-xs font-bold text-white">
+                            Upload Résumé (PDF) *
+                          </span>
+                          <span className="text-[11px] text-[#857A70]">
+                            PDF only · Max 5 MB
+                          </span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </>
               )}
 
-              <div>
-                <label className={labelClass} htmlFor="career-message">
-                  Message / Cover Note *
-                </label>
-                <textarea
-                  id="career-message"
-                  name="message"
-                  rows={4}
-                  placeholder="Briefly tell us why you're a good fit"
-                  required
-                  maxLength={2000}
-                  className={`${inputClass} resize-y`}
-                />
-              </div>
+              <textarea
+                id="career-message"
+                name="message"
+                aria-label="Message or Cover Note"
+                rows={2}
+                placeholder="Message / Cover Note *"
+                required
+                maxLength={2000}
+                className={`${inputClass} resize-none`}
+              />
 
               {message && (
                 <p
                   role="status"
-                  className={`rounded-lg p-3 text-sm ${
+                  className={`rounded-lg p-2.5 text-xs ${
                     success
                       ? "bg-green-50 text-green-800"
                       : "bg-red-50 text-red-700"
@@ -1274,7 +1512,7 @@ export default function CareerClient() {
                 <button
                   type="button"
                   onClick={closePopup}
-                  className="w-full rounded-full bg-[#780202] px-5 py-3 font-bold text-white transition hover:bg-[#780202]"
+                  className="w-full rounded-full bg-[#780202] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#521220]"
                 >
                   Close
                 </button>
@@ -1282,7 +1520,7 @@ export default function CareerClient() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-full bg-[#780202] px-5 py-3 font-bold text-white transition hover:bg-[#780202] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-full bg-[#780202] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#521220] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? "Submitting..." : "Submit Application"}
                 </button>

@@ -206,7 +206,7 @@ export default function SLNSundaramPage() {
         <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#780202]/10 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 -z-10 h-72 w-72 rounded-full bg-[#EFF3EF]/70 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-14 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-12">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -333,7 +333,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Overview */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-12">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
@@ -401,7 +401,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Amenities */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -433,7 +433,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Location */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -508,7 +508,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Site Visit */}
-      <section id="site-visit" className="bg-white py-20 sm:py-24">
+      <section id="site-visit" className="bg-white py-8 sm:py-12">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -590,7 +590,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
+      <section className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12">
         <div className="text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Need to Know
@@ -622,8 +622,8 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Contact CTA */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/15 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -663,7 +663,7 @@ export default function SLNSundaramPage() {
       {/* Other project categories */}
       <nav
         aria-label="Other property categories"
-        className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12"
+        className="mx-auto max-w-7xl px-5 pb-8 sm:px-8 lg:px-12"
       >
         <div className="flex flex-wrap justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link

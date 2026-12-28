@@ -629,7 +629,7 @@ export default function Home() {
                 ].map((item) => (
                   <article className="aa-card flex flex-col justify-between" key={item.corridor}>
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-col items-start gap-2">
                         <span className="aa-label">{item.corridor}</span>
                         <span
                           className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${item.badgeClass}`}

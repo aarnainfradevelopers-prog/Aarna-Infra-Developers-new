@@ -8,7 +8,7 @@ import { projectFaqs } from "./projectFaqs";
 const projects = [
   {
     name: "Yuva Park",
-    image: "/img/projects/Yuva Park.jpg",
+    image: "/img/projects/Yuva%20Park.jpg",
     alt: "Yuva Park open plots near NRSC Shadnagar",
     location: "Near NRSC & Shadnagar",
     spec: "Open Plots · Shadnagar",
@@ -198,11 +198,11 @@ export default function ProjectsClient() {
   return (
     <div className="overflow-hidden bg-ivory text-ink">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-12 sm:pt-16 lg:pt-20">
+      <section className="relative isolate overflow-hidden pt-12 sm:pt-8 lg:pt-10">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-gold/25 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-gold-soft/60 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
           <div>
             <div className="royal-eyebrow mb-6">
               <span className="h-2 w-2 rotate-45 bg-gold" />
@@ -312,7 +312,7 @@ export default function ProjectsClient() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-28">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-12">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
             Explore Our Portfolio
@@ -370,10 +370,10 @@ export default function ProjectsClient() {
       {/* PROJECT CARDS */}
       <section
         id="projects"
-        className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28"
+        className="scroll-mt-24 px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-6">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Our Property Portfolio
             </p>
@@ -537,9 +537,9 @@ export default function ProjectsClient() {
       </section>
 
       {/* LOCATIONS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Where We Operate
             </p>
@@ -571,7 +571,7 @@ export default function ProjectsClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
           <article className="mx-auto max-w-4xl rounded-3xl border border-gold/35 bg-pearl p-6 shadow-md sm:p-10 lg:p-14">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark sm:text-sm">
@@ -657,9 +657,9 @@ export default function ProjectsClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Answers
             </p>
@@ -695,8 +695,8 @@ export default function ProjectsClient() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-gold/45 bg-pearl px-6 py-12 text-ink shadow-xl sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-gold/45 bg-pearl px-6 py-12 text-ink shadow-xl sm:px-10 sm:py-10 lg:px-16 lg:py-10">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-gold/20 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
 
@@ -737,7 +737,7 @@ export default function ProjectsClient() {
       {/* PROPERTY CATEGORIES */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12"
+        className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-gold/35 bg-pearl p-5 shadow-sm sm:p-6">
           <Link

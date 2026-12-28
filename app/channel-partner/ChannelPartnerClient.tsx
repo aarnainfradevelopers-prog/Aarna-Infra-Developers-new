@@ -342,11 +342,11 @@ export default function ChannelPartnerClient() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-16 sm:pt-20 lg:pt-24">
+      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-24">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
           <div>
             <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -453,10 +453,10 @@ export default function ChannelPartnerClient() {
       {/* REGISTRATION SECTION */}
       <section
         id="registration"
-        className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+        className="scroll-mt-24 px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-12"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Register Now
             </p>
@@ -759,9 +759,9 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* BENEFITS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Why Partner With Us
             </p>
@@ -800,7 +800,7 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* ELIGIBILITY + STEPS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-10">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
@@ -857,7 +857,7 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -1019,9 +1019,9 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
@@ -1058,8 +1058,8 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16 lg:py-10">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
@@ -1110,8 +1110,8 @@ export default function ChannelPartnerClient() {
       {/* POPUP DIALOG */}
       {dialog && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4"
-          onMouseDown={(event) => {
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+          onClick={(event) => {
             if (event.target === event.currentTarget) setDialog(null);
           }}
         >
@@ -1119,9 +1119,9 @@ export default function ChannelPartnerClient() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="popup-title"
-            className="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+            className="w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
           >
-            <div className="mb-5 flex items-start justify-between gap-4 border-b border-black/10 pb-4">
+            <div className="mb-4 flex items-start justify-between gap-4 border-b border-black/10 pb-3">
               <div>
                 <h2
                   id="popup-title"
@@ -1188,7 +1188,7 @@ export default function ChannelPartnerClient() {
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
   }}
-  className="space-y-4"
+  className="space-y-3"
 >
   <input
     className={inputClass}
@@ -1210,53 +1210,55 @@ export default function ChannelPartnerClient() {
     }}
   />
 
-  <input
-    className={inputClass}
-    name="email"
-    type="email"
-    aria-label="Email"
-    placeholder="Email"
-    required
-    value={
-      dialog === "callback"
-        ? callbackFields.email
-        : enquiryFields.email
-    }
-    onChange={(e) => {
-      const value = e.target.value;
-
-      if (dialog === "callback") {
-        setCallbackFields((old) => ({ ...old, email: value }));
-      } else {
-        setEnquiryFields((old) => ({ ...old, email: value }));
+  <div className="grid gap-3 sm:grid-cols-2">
+    <input
+      className={inputClass}
+      name="email"
+      type="email"
+      aria-label="Email"
+      placeholder="Email"
+      required
+      value={
+        dialog === "callback"
+          ? callbackFields.email
+          : enquiryFields.email
       }
-    }}
-  />
+      onChange={(e) => {
+        const value = e.target.value;
 
-  <input
-    className={inputClass}
-    name="phone"
-    type="tel"
-    inputMode="numeric"
-    aria-label="Mobile number"
-    placeholder="10-digit Mobile Number"
-    maxLength={10}
-    required
-    value={
-      dialog === "callback"
-        ? callbackFields.phone
-        : enquiryFields.phone
-    }
-    onChange={(e) => {
-      const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+        if (dialog === "callback") {
+          setCallbackFields((old) => ({ ...old, email: value }));
+        } else {
+          setEnquiryFields((old) => ({ ...old, email: value }));
+        }
+      }}
+    />
 
-      if (dialog === "callback") {
-        setCallbackFields((old) => ({ ...old, phone: value }));
-      } else {
-        setEnquiryFields((old) => ({ ...old, phone: value }));
+    <input
+      className={inputClass}
+      name="phone"
+      type="tel"
+      inputMode="numeric"
+      aria-label="Mobile number"
+      placeholder="10-digit Mobile Number"
+      maxLength={10}
+      required
+      value={
+        dialog === "callback"
+          ? callbackFields.phone
+          : enquiryFields.phone
       }
-    }}
-  />
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+
+        if (dialog === "callback") {
+          setCallbackFields((old) => ({ ...old, phone: value }));
+        } else {
+          setEnquiryFields((old) => ({ ...old, phone: value }));
+        }
+      }}
+    />
+  </div>
 
   {dialog === "enquiry" && (
     <select
@@ -1281,7 +1283,7 @@ export default function ChannelPartnerClient() {
     name="message"
     aria-label="Your message"
     placeholder="Your Message"
-    rows={3}
+    rows={2}
     required
     value={
       dialog === "callback"
@@ -1301,7 +1303,7 @@ export default function ChannelPartnerClient() {
 
   <button
     type="submit"
-    className="w-full rounded-full bg-[#780202] px-6 py-3.5 font-bold text-white transition hover:bg-[#780202]"
+    className="w-full rounded-full bg-[#780202] px-6 py-3 font-bold text-white transition hover:bg-[#521220]"
   >
     Send Request via WhatsApp
   </button>

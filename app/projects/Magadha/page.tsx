@@ -221,7 +221,7 @@ export default function MagadhaPage() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:pb-24">
+      <section className="relative isolate overflow-hidden px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:px-12 lg:pb-12">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
@@ -337,7 +337,7 @@ export default function MagadhaPage() {
       </section>
 
       {/* GALLERY AND SUMMARY */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-24">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-12">
         <div>
           <h2 className="text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Explore Magadha
@@ -431,7 +431,7 @@ export default function MagadhaPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Facilities
@@ -459,7 +459,7 @@ export default function MagadhaPage() {
       </section>
 
       {/* LOCATION HIGHLIGHTS */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Connectivity
         </p>
@@ -490,7 +490,7 @@ export default function MagadhaPage() {
       </section>
 
       {/* PROJECT VIDEO, LAYOUT AND MAP */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Project Video, Layout & Location
@@ -506,7 +506,7 @@ export default function MagadhaPage() {
               </div>
               <div className="relative h-[300px] w-full bg-white sm:h-[420px]">
                 <Image
-                  src="/assets/img/layouts/Magadha Layout.jpg"
+                  src="/assets/img/layouts/Magadha%20Layout.jpg"
                   alt="Magadha open plots layout plan in Kadthal"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -549,7 +549,7 @@ export default function MagadhaPage() {
       />
 
       {/* FAQ */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -587,8 +587,8 @@ export default function MagadhaPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-16 lg:px-16">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -637,7 +637,7 @@ export default function MagadhaPage() {
       {/* PROPERTY CATEGORY LINKS */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-20 sm:px-8 lg:px-12"
+        className="px-5 pb-8 sm:px-8 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link

@@ -1,33 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ContactForm from "../contact/ContactForm";
 
 export default function ContactPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const isOpenRef = useRef(false);
+  const lastClosedAtRef = useRef(0);
 
   useEffect(() => {
-    const dismissed =
-      typeof window !== "undefined" &&
-      window.sessionStorage.getItem("aarna_enquiry_popup_dismissed") === "1";
+    lastClosedAtRef.current = Date.now();
 
-    if (dismissed) return;
+    const interval = window.setInterval(() => {
+      if (!isOpenRef.current && Date.now() - lastClosedAtRef.current >= 15000) {
+        setIsOpen(true);
+      }
+    }, 1000);
 
-    const timer = window.setTimeout(() => {
-      setIsOpen(true);
-    }, 60000);
-
-    return () => window.clearTimeout(timer);
+    return () => window.clearInterval(interval);
   }, []);
 
   const handleClose = () => {
+    lastClosedAtRef.current = Date.now();
     setIsOpen(false);
-    if (typeof window !== "undefined") {
-      window.sessionStorage.setItem("aarna_enquiry_popup_dismissed", "1");
-    }
   };
 
   useEffect(() => {
+    isOpenRef.current = isOpen;
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
@@ -51,48 +50,43 @@ export default function ContactPopup() {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-olive-dark/60 p-4 backdrop-blur-sm sm:items-end sm:justify-end sm:p-6"
+          className="fixed inset-0 z-[100] flex items-end justify-end bg-black/60 p-3 backdrop-blur-[2px] sm:p-6"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               handleClose();
             }
           }}
         >
-          <div
+          <section
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-popup-title"
-            className="relative w-full max-w-[400px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-gold/40 bg-pearl shadow-2xl animate-slide-in-right sm:mb-16"
+            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#B59054]/30 bg-white p-5 shadow-2xl sm:max-w-lg sm:max-h-[calc(100dvh-3rem)] sm:p-6"
           >
-            <div className="relative border-b border-gold/35 bg-[#1E5238] px-5 py-4">
-              <button
-                type="button"
-                onClick={handleClose}
-                aria-label="Close contact form"
-                className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full text-xl text-pearl/90 transition hover:bg-pearl/15 hover:text-pearl"
-              >
-                ×
-              </button>
-              <div className="pr-10">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-gold-light">
-                  BUSINESS ENQUIRY
-                </span>
-                <h2
-                  id="contact-popup-title"
-                  className="font-serif mt-1 text-lg font-bold leading-tight text-pearl"
-                >
-                  Tell Us About Your Requirements
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-ivory/85">
-                  Complete the form below
-                </p>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close contact form"
+              className="absolute right-4 top-3.5 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-[#857A70] transition hover:bg-black/5 hover:text-[#292321]"
+            >
+              &times;
+            </button>
 
-            <div className="p-5">
+            <h2
+              id="contact-popup-title"
+              className="pr-10 text-xl font-extrabold text-[#292321] sm:text-2xl"
+            >
+              Tell Us About Your Requirements
+            </h2>
+
+            <p className="mt-1 text-xs leading-5 text-[#857A70] sm:text-sm">
+              Share your property requirements and our team will reach out.
+            </p>
+
+            <div className="mt-4">
               <ContactForm />
             </div>
-          </div>
+          </section>
         </div>
       )}
     </>

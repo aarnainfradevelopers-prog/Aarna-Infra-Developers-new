@@ -112,7 +112,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
       </div>
 
       {/* HERO / CONFIRMATION */}
-      <section className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20">
+      <section className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col items-center justify-center px-5 py-8 text-center sm:px-8 sm:py-10">
         <div className="relative mb-8">
           <div className="absolute inset-0 -z-10 scale-125 rounded-full bg-gold/25 blur-2xl" />
           <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold/50 bg-maroon text-4xl text-pearl shadow-2xl sm:h-28 sm:w-28">
@@ -193,7 +193,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
       </section>
 
       {/* EXPLORE PROJECTS */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-maroon sm:text-sm">

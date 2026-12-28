@@ -75,7 +75,7 @@ const seoSearchColumns = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ivory py-[54px_20px]">
+    <footer className="bg-ivory py-8">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-20">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.05fr_.75fr_.75fr_1.45fr] lg:gap-7">
           {/* Brand */}
@@ -253,7 +253,7 @@ export default function Footer() {
 
         {/* Popular SEO Searches */}
         <div
-          className="mt-10 border-t border-line pt-8"
+          className="mt-6 border-t border-line pt-6"
           aria-label="Popular real estate searches across Hyderabad"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -282,7 +282,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-9 flex flex flex-wrap items-center justify-between gap-3 border-t border-line py-[18px_2px] text-[11px] text-muted">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line py-4 text-[11px] text-muted">
           <span>© Aarna Infra Developers. All rights reserved.</span>
           <nav className="flex flex-wrap gap-2" aria-label="Legal links">
             <Link

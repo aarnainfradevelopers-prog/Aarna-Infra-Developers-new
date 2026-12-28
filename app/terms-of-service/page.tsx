@@ -194,7 +194,7 @@ const terms = [
 export default function TermsOfServicePage() {
   return (
     <main className="min-h-screen bg-[#f7f8f4] text-slate-800">
-      <section className="relative overflow-hidden bg-[#1A1617] py-16 text-white sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-[#1A1617] py-8 text-white sm:py-10 lg:py-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#B59054]/10 blur-3xl"
@@ -231,7 +231,7 @@ export default function TermsOfServicePage() {
         </Container>
       </section>
 
-      <Container className="py-10 sm:py-14 lg:py-16">
+      <Container className="py-10 sm:py-8 lg:py-8">
         <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
           <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
             <h2 className="font-extrabold text-[#292321]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 const TIMES = [
   "06:00 AM", "06:30 AM", "07:00 AM", "07:30 AM", "08:00 AM", "08:30 AM",
@@ -18,6 +18,14 @@ export default function SiteVisitWhatsAppForm() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [minDate, setMinDate] = useState("");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setMinDate(new Date().toLocaleDateString("en-CA"));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -114,7 +122,7 @@ export default function SiteVisitWhatsAppForm() {
           name="date"
           type="date"
           required
-          min={new Date().toLocaleDateString("en-CA")}
+          min={minDate || undefined}
           value={date}
           onChange={(e) => setDate(e.target.value)}
           className="min-h-12 w-full rounded-xl border border-black/15 bg-white px-4 outline-none transition focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10"
