@@ -342,13 +342,13 @@ export default function ChannelPartnerClient() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
+      <section className="relative isolate overflow-hidden pt-5 sm:pt-6 lg:pt-8">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-5 sm:px-8 sm:pb-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:pb-8">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+            <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Partner with Aarna
             </div>
@@ -388,7 +388,7 @@ export default function ChannelPartnerClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
               <Link href="/" className="transition hover:text-[#780202]">
                 Home
@@ -430,12 +430,12 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {HIGHLIGHTS.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-6 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
@@ -453,10 +453,10 @@ export default function ChannelPartnerClient() {
       {/* REGISTRATION SECTION */}
       <section
         id="registration"
-        className="scroll-mt-24 px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-12"
+        className="scroll-mt-24 px-5 py-5 sm:px-8 sm:py-7 lg:px-12 lg:py-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Register Now
             </p>
@@ -471,7 +471,7 @@ export default function ChannelPartnerClient() {
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.5fr] lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.5fr] lg:gap-8">
             {/* Sidebar */}
             <aside className="h-fit rounded-2xl border border-black/10 bg-white p-7 sm:p-9">
               <p className="text-sm font-bold uppercase tracking-widest text-[#780202]">
@@ -485,7 +485,7 @@ export default function ChannelPartnerClient() {
                 channel partnership request and contact you.
               </p>
 
-              <div className="mt-8 space-y-5 border-t border-black/10 pt-6">
+              <div className="mt-5 space-y-5 border-t border-black/10 pt-6">
                 <div>
                   <p className="text-sm text-[#857A70]">Phone Support</p>
                   <a
@@ -532,7 +532,7 @@ export default function ChannelPartnerClient() {
 
             {/* Form */}
             <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
-              <div className="mb-8">
+              <div className="mb-4">
                 <h3 className="text-2xl font-extrabold text-[#292321] sm:text-3xl">
                   Registration Details
                 </h3>
@@ -544,7 +544,7 @@ export default function ChannelPartnerClient() {
               {message && (
                 <div
                   role="alert"
-                  className={`mb-6 rounded-lg border p-4 text-sm ${
+                  className={`mb-4 rounded-lg border p-4 text-sm ${
                     message.type === "success"
                       ? "border-green-200 bg-green-50 text-green-800"
                       : "border-red-200 bg-red-50 text-red-800"
@@ -759,9 +759,9 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* BENEFITS */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Why Partner With Us
             </p>
@@ -800,8 +800,8 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* ELIGIBILITY + STEPS */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:gap-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:gap-8">
           <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-10">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Who Can Apply
@@ -857,7 +857,7 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -868,7 +868,7 @@ export default function ChannelPartnerClient() {
               Become a Real Estate Channel Partner in Hyderabad
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
+            <div className="mt-5 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 A real estate channel partner is an individual or business that
                 promotes a developer&apos;s projects and refers interested
@@ -1019,9 +1019,9 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
@@ -1058,8 +1058,8 @@ export default function ChannelPartnerClient() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16 lg:py-10">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-6 sm:px-10 sm:py-6 lg:px-16 lg:py-7">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 

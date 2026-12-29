@@ -75,7 +75,7 @@ const seoSearchColumns = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ivory py-8">
+    <footer className="bg-ivory py-6">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-20">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.05fr_.75fr_.75fr_1.45fr] lg:gap-7">
           {/* Brand */}
@@ -152,7 +152,7 @@ export default function Footer() {
             <h3 className="font-sans text-[13px] font-bold tracking-[0.06em] uppercase text-ink mb-3.5">
               Address
             </h3>
-            <div className="grid gap-3 text-[13px] leading-snug text-muted" aria-label="Address and contact details">
+            <div className="grid gap-3 text-[13px] leading-snug text-muted">
               <div className="flex items-start gap-2.5">
                 <svg className="mt-0.5 h-4 w-4 shrink-0 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
@@ -234,7 +234,7 @@ export default function Footer() {
                 <div>
                   <div className="font-semibold text-ink">Book Consultation</div>
                   <div className="mt-0.5 text-[12.5px] text-muted">
-                    Mon – Sat, 9:00 AM – 7:00 PM IST
+                    Mon – Sat, 9:00 AM – 9:00 PM IST
                   </div>
                 </div>
               </div>
@@ -253,7 +253,8 @@ export default function Footer() {
 
         {/* Popular SEO Searches */}
         <div
-          className="mt-6 border-t border-line pt-6"
+          className="mt-4 border-t border-line pt-4"
+          role="region"
           aria-label="Popular real estate searches across Hyderabad"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -282,7 +283,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line py-4 text-[11px] text-muted">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line py-3 text-[11px] text-muted">
           <span>© Aarna Infra Developers. All rights reserved.</span>
           <nav className="flex flex-wrap gap-2" aria-label="Legal links">
             <Link

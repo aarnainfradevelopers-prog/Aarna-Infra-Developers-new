@@ -232,11 +232,11 @@ export default function GreenMeadowsPage() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:px-12 lg:pb-12">
+      <section className="relative isolate overflow-hidden px-5 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6 lg:px-12 lg:pb-8">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-10">
           <div>
             <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -261,7 +261,7 @@ export default function GreenMeadowsPage() {
               amenities.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
@@ -280,7 +280,7 @@ export default function GreenMeadowsPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
               <Link href="/" className="hover:text-[#780202]">Home</Link>
               <span>/</span>
@@ -326,7 +326,7 @@ export default function GreenMeadowsPage() {
       <div className="h-1 bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
 
       {/* STATS */}
-      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm md:grid-cols-4">
           {[
             ["200–500", "Sq. Yds. Plot Sizes"],
@@ -336,7 +336,7 @@ export default function GreenMeadowsPage() {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-b border-r border-black/10 px-4 py-6 text-center transition last:border-r-0 hover:bg-[#B59054]/20 sm:px-6 sm:py-8 md:border-b-0"
+              className="border-b border-r border-black/10 px-4 py-6 text-center transition last:border-r-0 hover:bg-[#B59054]/20 sm:px-6 sm:py-6 md:border-b-0"
             >
               <p className="text-lg font-black text-[#780202] sm:text-2xl">
                 {value}
@@ -350,7 +350,7 @@ export default function GreenMeadowsPage() {
       </section>
 
       {/* GALLERY AND SUMMARY */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-6 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-8">
         <div>
           <h2 className="text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Explore Green Meadows
@@ -415,7 +415,7 @@ export default function GreenMeadowsPage() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
+          <div className="mt-5 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
             <h3 className="text-xl font-extrabold text-[#292321] sm:text-2xl">
               Project Description
             </h3>
@@ -445,7 +445,7 @@ export default function GreenMeadowsPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Facilities
@@ -457,7 +457,7 @@ export default function GreenMeadowsPage() {
             Planned infrastructure and community amenities at Green Meadows.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {amenities.map((amenity, index) => (
               <div
                 key={amenity}
@@ -476,7 +476,7 @@ export default function GreenMeadowsPage() {
       </section>
 
       {/* LOCATION HIGHLIGHTS */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Connectivity
         </p>
@@ -488,7 +488,7 @@ export default function GreenMeadowsPage() {
           transport connections listed near the project.
         </p>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map(([name, distance]) => (
             <div
               key={name}
@@ -516,7 +516,7 @@ export default function GreenMeadowsPage() {
       </section>
 
       {/* PROJECT LAYOUT AND MAP */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-extrabold text-[#292321] sm:text-4xl">
             Project Layout & Location
@@ -526,7 +526,7 @@ export default function GreenMeadowsPage() {
             Balanagar area on the map.
           </p>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-5 grid gap-6 lg:grid-cols-2">
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#F9F6EF]">
               <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
                 Green Meadows Layout
@@ -576,7 +576,7 @@ export default function GreenMeadowsPage() {
       />
 
       {/* FAQ */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -591,7 +591,7 @@ export default function GreenMeadowsPage() {
             </p>
           </div>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-3">
             {faqs.map((faq, index) => (
               <details
                 key={faq.q}
@@ -614,8 +614,8 @@ export default function GreenMeadowsPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-6 text-white shadow-xl sm:px-10 sm:py-6 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -664,7 +664,7 @@ export default function GreenMeadowsPage() {
       {/* PROPERTY CATEGORY LINKS */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-8 sm:px-8 lg:px-12"
+        className="px-5 pb-5 sm:px-8 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link

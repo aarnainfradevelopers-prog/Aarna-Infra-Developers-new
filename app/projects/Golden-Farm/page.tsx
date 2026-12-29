@@ -154,8 +154,8 @@ export default function GoldenFarmPage() {
         faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))}
       />
       {/* HERO */}
-      <section className="relative bg-white px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <section className="relative bg-white px-5 py-5 sm:px-8 sm:py-7 lg:px-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2">
           <div>
             <span className="inline-flex rounded-full border border-[#780202]/20 bg-[#780202]/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#780202] sm:text-sm">
               Aarna Infra Developers
@@ -179,7 +179,7 @@ export default function GoldenFarmPage() {
               plantations.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
@@ -199,7 +199,7 @@ export default function GoldenFarmPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap gap-3 text-sm text-gray-500"
+              className="mt-5 flex flex-wrap gap-3 text-sm text-gray-500"
             >
               <Link href="/" className="hover:text-[#780202]">
                 Home
@@ -242,7 +242,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* PROJECT STATS */}
-      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm md:grid-cols-4">
           {[
             ["14.16", "Acres Project Area"],
@@ -266,7 +266,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* PROJECT OVERVIEW */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:px-12">
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-5 sm:px-8 sm:py-6 lg:grid-cols-2 lg:px-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
@@ -316,7 +316,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* PLANTATIONS */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Plantation
@@ -328,7 +328,7 @@ export default function GoldenFarmPage() {
             Explore the plantation types listed for the Golden Farm project.
           </p>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {plantations.map((plantation) => (
               <article
                 key={plantation.name}
@@ -350,7 +350,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* REVENUE SHARING */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Managed Plantation Model
@@ -367,7 +367,7 @@ export default function GoldenFarmPage() {
             not guaranteed.
           </p>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {[
               {
                 step: "01",
@@ -403,7 +403,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-black sm:text-4xl">
             Project Amenities
@@ -412,7 +412,7 @@ export default function GoldenFarmPage() {
             Amenities listed in the supplied Golden Farm project details.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {amenities.map((amenity, index) => (
               <div
                 key={amenity}
@@ -429,7 +429,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* LOCATION */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Connectivity
         </p>
@@ -441,7 +441,7 @@ export default function GoldenFarmPage() {
           project information.
         </p>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {locationHighlights.map(([name, time]) => (
             <div
               key={name}
@@ -457,7 +457,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-center text-3xl font-black sm:text-4xl">
             Frequently Asked Questions
@@ -466,7 +466,7 @@ export default function GoldenFarmPage() {
             Common questions about Golden Farm.
           </p>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-3">
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
@@ -489,7 +489,7 @@ export default function GoldenFarmPage() {
       </section>
 
       {/* CONTACT */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-[#B59054]/45 bg-[#3C1817] p-7 text-white shadow-xl sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4B57E]">

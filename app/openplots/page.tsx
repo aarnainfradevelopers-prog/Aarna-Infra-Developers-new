@@ -59,49 +59,15 @@ export const metadata: Metadata = {
   },
 };
 
-const projects = [
-  ["Yuva Park", "Yuvapark.html", "Near NRSC, Shadnagar"],
-  ["Magadha", "Magadha.html", "Near Maisigandi Temple, Kadthal"],
-  [
-    "Karthikeya Green County",
-    "Karthikeya.html",
-    "Beside Bangalore Highway, Jadcherla",
-  ],
-  ["Golden City", "Golden-City.html", "Near MRO Office, Sadashivpet"],
-  ["Golden Terra", "Golden-Terra.html", "Beside Shadnagar Tollgate"],
-  [
-    "Golden Valley",
-    "Golden-Valley.html",
-    "Near Microsoft Data Center, Kothur",
-  ],
-  ["GNR Vasavi Nirvana", "GNR-Vasavi.html", "Attapur"],
-  [
-    "Myscape Songs Of The Sun",
-    "Myscape-Songs-Of-The-Sun.html",
-    "Near Financial District, Hyderabad",
-  ],
-  [
-    "Prestige Spring Heights",
-    "Prestige-Spring-Heights.html",
-    "Budvel, Hyderabad",
-  ],
-  [
-    "Godrej Madison Avenue",
-    "Godrej-Madison-Avenue.html",
-    "Kokapet, Hyderabad",
-  ],
-  ["The Prestige City", "The-Prestige-City.html", "Rajendra Nagar, Hyderabad"],
-  [
-    "SLN Sundaram Palm Villas",
-    "SLN-Sundaram.html",
-    "Padmavathi Nagar, Bonguluru",
-  ],
-  ["Oxy Flora", "Oxy-Flora.html", "Near Pharma City, Nednur, Srisailam Highway"],
-  [
-    "Golden Farm",
-    "Golden-Farm.html",
-    "Balanagar, Bangalore Highway, Kallepally",
-  ],
+const projects: ReadonlyArray<readonly [string, string, string]> = [
+  ["Yuva Park", "", "Near NRSC & Shadnagar"],
+  ["Magadha", "/projects/Magadha", "Near Maisigandi Temple, Kadthal"],
+  ["Karthikeya Green County", "", "Beside Bangalore Highway, Jadcherla"],
+  ["Golden City", "/projects/Golden-City", "Near MRO Office, Sadashivpet"],
+  ["Golden Terra", "/projects/Golden-Terra", "Beside Shadnagar Tollgate, near RRR"],
+  ["Golden Valley", "", "Near Microsoft Data Center, Kothur"],
+  ["Green Meadows", "/projects/Green-Meadows", "Balanagar Town and beside RRR (Shadnagar)"],
+  ["Srinivasam", "/projects/srinivasam-open-plots-kadthal", "Near Future City, Srisailam Highway"],
 ];
 
 const structuredData = {
@@ -164,7 +130,7 @@ const structuredData = {
     },
     {
       "@type": "ItemList",
-      name: "Real Estate Projects in Hyderabad",
+      name: "Open Plot Projects in Hyderabad",
       numberOfItems: projects.length,
       itemListElement: projects.map(([name, path, location], index) => ({
         "@type": "ListItem",
@@ -172,7 +138,7 @@ const structuredData = {
         item: {
           "@type": "Residence",
           name,
-          url: `${siteUrl}/projects/${path}`,
+          ...(path ? { url: `${siteUrl}${path}` } : {}),
           address: {
             "@type": "PostalAddress",
             addressLocality: location,

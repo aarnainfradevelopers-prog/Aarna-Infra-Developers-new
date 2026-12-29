@@ -160,7 +160,7 @@ export default function OxyFloraPage() {
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-12 lg:pt-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6 lg:grid-cols-2 lg:gap-10 lg:px-12 lg:pb-8 lg:pt-8">
           <div>
             <span className="inline-flex rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202]">
               Aarna Infra Developers
@@ -184,7 +184,7 @@ export default function OxyFloraPage() {
               possibilities near Kandukur.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:+919959354255"
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#780202] px-7 py-3 font-bold text-white transition hover:-translate-y-1 hover:bg-[#780202]"
@@ -202,7 +202,7 @@ export default function OxyFloraPage() {
               </a>
             </div>
 
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { value: "8.22", label: "Acres Phase 1" },
                 { value: "2–5", label: "Guntas per Plot" },
@@ -259,7 +259,7 @@ export default function OxyFloraPage() {
       </section>
 
       {/* PROJECT SUMMARY */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -295,8 +295,8 @@ export default function OxyFloraPage() {
       </section>
 
       {/* ABOUT */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-10">
           <div className="relative min-h-[280px] overflow-hidden rounded-3xl sm:min-h-[420px]">
             <Image
               src={images[1].src}
@@ -351,7 +351,7 @@ export default function OxyFloraPage() {
       </section>
 
       {/* GALLERY */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -367,7 +367,7 @@ export default function OxyFloraPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((image, index) => (
               <div
                 key={image.src}
@@ -385,7 +385,7 @@ export default function OxyFloraPage() {
                   />
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 pt-12">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 pt-6">
                   <p className="font-bold text-white">
                     {index === 0
                       ? "Oxy Flora Project"
@@ -399,7 +399,7 @@ export default function OxyFloraPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -435,8 +435,8 @@ export default function OxyFloraPage() {
       </section>
 
       {/* LOCATION ADVANTAGES */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-10">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Connectivity
@@ -497,7 +497,7 @@ export default function OxyFloraPage() {
       </section>
 
       {/* VIDEO AND LAYOUT */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -509,7 +509,7 @@ export default function OxyFloraPage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6">
+          <div className="mt-5 grid gap-6">
             <div className="overflow-hidden rounded-2xl border border-black/10 lg:col-span-2">
               <div className="border-b border-black/10 px-5 py-4">
                 <h3 className="font-bold text-[#292321]">
@@ -532,7 +532,7 @@ export default function OxyFloraPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -573,8 +573,8 @@ export default function OxyFloraPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-6 text-white shadow-xl sm:px-10 sm:py-6 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/20 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -617,7 +617,7 @@ export default function OxyFloraPage() {
       {/* PROPERTY CATEGORY LINKS */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12"
+        className="px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link

@@ -7,7 +7,7 @@ import emailjs from "@emailjs/browser";
 import { postCrmLead } from "../lib/crmLead";
 
 const siteUrl = "https://aarnainfradevelopers.com";
-const pageUrl = `${siteUrl}/career.html`;
+const pageUrl = `${siteUrl}/career`;
 
 const JOBS = [
   {
@@ -735,13 +735,13 @@ export default function CareerClient() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
+      <section className="relative isolate overflow-hidden pt-5 sm:pt-6 lg:pt-8">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-5 sm:px-8 sm:pb-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:pb-8">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+            <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Join Our Team
             </div>
@@ -784,7 +784,7 @@ export default function CareerClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
               <Link href="/" className="transition hover:text-[#780202]">
                 Home
@@ -826,9 +826,9 @@ export default function CareerClient() {
       </section>
 
       {/* WHY JOIN */}
-      <section className="px-5 pb-8 pt-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 pt-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Why Work With Us
             </p>
@@ -867,10 +867,10 @@ export default function CareerClient() {
       {/* OPEN POSITIONS */}
       <section
         id="openings"
-        className="scroll-mt-24 px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12"
+        className="scroll-mt-24 px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-6">
+          <div className="mx-auto mb-5 max-w-3xl text-center sm:mb-4">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Open Positions
             </p>
@@ -885,7 +885,7 @@ export default function CareerClient() {
             </p>
           </div>
 
-          <div className="mb-8 flex flex-wrap justify-center gap-2">
+          <div className="mb-4 flex flex-wrap justify-center gap-2">
             {DEPARTMENTS.map((dept) => (
               <button
                 key={dept}
@@ -969,7 +969,7 @@ export default function CareerClient() {
           </div>
 
           {filteredJobs.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-black/20 bg-white px-5 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-black/20 bg-white px-5 py-6 text-center">
               <h3 className="text-lg font-extrabold text-[#292321]">
                 No openings in this department
               </h3>
@@ -990,9 +990,9 @@ export default function CareerClient() {
       </section>
 
       {/* HIRING PROCESS */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               How It Works
             </p>
@@ -1029,7 +1029,7 @@ export default function CareerClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -1040,7 +1040,7 @@ export default function CareerClient() {
               Real Estate Jobs in Hyderabad at Aarna Infra Developers
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
+            <div className="mt-5 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 Aarna Infra Developers is a Hyderabad-based real estate
                 company working on open plots, villas, apartments and farmland
@@ -1203,9 +1203,9 @@ export default function CareerClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
@@ -1242,8 +1242,8 @@ export default function CareerClient() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16 lg:py-10">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-6 sm:px-10 sm:py-6 lg:px-16 lg:py-7">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 

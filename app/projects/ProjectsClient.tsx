@@ -198,13 +198,13 @@ export default function ProjectsClient() {
   return (
     <div className="overflow-hidden bg-ivory text-ink">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-12 sm:pt-8 lg:pt-10">
+      <section className="relative isolate overflow-hidden pt-6 sm:pt-5 lg:pt-6">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-gold/25 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-gold-soft/60 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-5 sm:px-8 sm:pb-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:pb-8">
           <div>
-            <div className="royal-eyebrow mb-6">
+            <div className="royal-eyebrow mb-4">
               <span className="h-2 w-2 rotate-45 bg-gold" />
               Aarna Infra Developers
             </div>
@@ -244,7 +244,7 @@ export default function ProjectsClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted"
             >
               <Link href="/" className="transition hover:text-maroon">
                 Home
@@ -291,12 +291,12 @@ export default function ProjectsClient() {
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-gold/35 bg-pearl shadow-lg md:grid-cols-4">
           {highlights.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-ivory sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-ivory sm:px-6 sm:py-6 ${
                 index !== 0 ? "border-l border-gold/25" : ""
               }`}
             >
@@ -312,7 +312,7 @@ export default function ProjectsClient() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-7 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:py-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
             Explore Our Portfolio
@@ -338,7 +338,7 @@ export default function ProjectsClient() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 border-t border-gold/25 pt-7 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col gap-4 border-t border-gold/25 pt-7 sm:flex-row sm:items-center">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-forest-border bg-forest-soft text-2xl font-bold text-forest shadow-xs">
               ⌂
             </div>
@@ -370,10 +370,10 @@ export default function ProjectsClient() {
       {/* PROJECT CARDS */}
       <section
         id="projects"
-        className="scroll-mt-24 px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12"
+        className="scroll-mt-24 px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-6">
+          <div className="mx-auto mb-5 max-w-3xl text-center sm:mb-4">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Our Property Portfolio
             </p>
@@ -390,7 +390,7 @@ export default function ProjectsClient() {
           </div>
 
           {/* Filters */}
-          <div className="mb-8 flex flex-wrap justify-center gap-2.5">
+          <div className="mb-4 flex flex-wrap justify-center gap-2.5">
             {(
               [
                 ["all", `All Projects (${projects.length})`],
@@ -501,13 +501,7 @@ export default function ProjectsClient() {
                       {card}
                     </Link>
                   ) : (
-                    <div
-                      aria-label={
-                        project.sold
-                          ? `${project.name} - Sold Out`
-                          : project.name
-                      }
-                    >
+                    <div>
                       {card}
                     </div>
                   )}
@@ -517,7 +511,7 @@ export default function ProjectsClient() {
           </div>
 
           {filteredProjects.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-gold/50 bg-pearl px-5 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-gold/50 bg-pearl px-5 py-6 text-center">
               <h3 className="font-serif text-lg font-bold text-maroon">
                 No projects found
               </h3>
@@ -537,9 +531,9 @@ export default function ProjectsClient() {
       </section>
 
       {/* LOCATIONS */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Where We Operate
             </p>
@@ -571,7 +565,7 @@ export default function ProjectsClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
           <article className="mx-auto max-w-4xl rounded-3xl border border-gold/35 bg-pearl p-6 shadow-md sm:p-10 lg:p-14">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark sm:text-sm">
@@ -582,7 +576,7 @@ export default function ProjectsClient() {
               Corridor &amp; Document Checklist for Hyderabad Buyers
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-body">
+            <div className="mt-5 space-y-6 text-base leading-8 text-body">
               <h3 className="font-serif pt-2 text-xl font-bold text-ink sm:text-2xl">
                 Open Plots for Sale in Shadnagar
               </h3>
@@ -657,9 +651,9 @@ export default function ProjectsClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Answers
             </p>
@@ -695,8 +689,8 @@ export default function ProjectsClient() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-gold/45 bg-pearl px-6 py-12 text-ink shadow-xl sm:px-10 sm:py-10 lg:px-16 lg:py-10">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-gold/45 bg-pearl px-6 py-6 text-ink shadow-xl sm:px-10 sm:py-6 lg:px-16 lg:py-7">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-gold/20 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
 
@@ -737,7 +731,7 @@ export default function ProjectsClient() {
       {/* PROPERTY CATEGORIES */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12"
+        className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-gold/35 bg-pearl p-5 shadow-sm sm:p-6">
           <Link

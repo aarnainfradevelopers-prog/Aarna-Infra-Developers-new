@@ -66,7 +66,8 @@ export default function VideoStoriesSection() {
       </div>
 
       <div
-        className="aa-videos-marquee mt-4"
+        className="aa-videos-marquee mt-2"
+        role="region"
         aria-label="Investor video stories scrolling carousel"
       >
         <div
@@ -142,6 +143,7 @@ export default function VideoStoriesSection() {
                   <div>
                     <div
                       className="flex items-center gap-0.5 text-[#aa8961]"
+                      role="img"
                       aria-label="5 out of 5 stars"
                     >
                       {Array.from({ length: 5 }).map((_, i) => (

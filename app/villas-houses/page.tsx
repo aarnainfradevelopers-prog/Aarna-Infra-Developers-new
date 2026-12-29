@@ -246,7 +246,7 @@ const structuredData = {
           "@type": "ListItem",
           position: 2,
           name: "Projects",
-          item: `${siteUrl}/projects.html`,
+          item: `${siteUrl}/projects`,
         },
         {
           "@type": "ListItem",

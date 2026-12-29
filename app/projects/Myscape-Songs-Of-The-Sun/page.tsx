@@ -257,7 +257,7 @@ export default function MyscapeSongsOfTheSunPage() {
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -bottom-10 -left-20 -z-10 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6 lg:grid-cols-2 lg:gap-10 lg:px-12 lg:pb-8">
           <div>
             <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -281,7 +281,7 @@ export default function MyscapeSongsOfTheSunPage() {
               four towers with spacious 3 BHK and 4 BHK configurations.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
@@ -300,7 +300,7 @@ export default function MyscapeSongsOfTheSunPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
               <Link href="/" className="hover:text-[#780202]">
                 Home
@@ -368,7 +368,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* PROJECT STATS */}
-      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-lg md:grid-cols-4">
           {[
             ["6 Acres", "Project Area"],
@@ -378,7 +378,7 @@ export default function MyscapeSongsOfTheSunPage() {
           ].map(([value, label]) => (
             <div
               key={label}
-              className="border-b border-r border-black/10 px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 md:border-b-0"
+              className="border-b border-r border-black/10 px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-6 md:border-b-0"
             >
               <p className="text-xl font-black text-[#780202] sm:text-2xl">
                 {value}
@@ -392,7 +392,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* GALLERY AND SUMMARY */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-12 lg:py-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-6 lg:grid-cols-2 lg:items-start lg:gap-10 lg:px-12 lg:py-8">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Gallery
@@ -457,7 +457,7 @@ export default function MyscapeSongsOfTheSunPage() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
+          <div className="mt-5 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
             <h3 className="text-xl font-extrabold text-[#292321] sm:text-2xl">
               Project Description
             </h3>
@@ -486,7 +486,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* APARTMENT TYPES */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -500,7 +500,7 @@ export default function MyscapeSongsOfTheSunPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
             {unitTypes.map((unit) => (
               <article
                 key={unit.name}
@@ -530,7 +530,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Facilities
         </p>
@@ -541,7 +541,7 @@ export default function MyscapeSongsOfTheSunPage() {
           Lifestyle amenities and community facilities at Myscape Songs Of The Sun.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {amenities.map(([icon, name]) => (
             <div
               key={name}
@@ -559,7 +559,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* LOCATION */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Connectivity
@@ -573,7 +573,7 @@ export default function MyscapeSongsOfTheSunPage() {
             times before making a purchase decision.
           </p>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {locationHighlights.map(([icon, label]) => (
               <div
                 key={label}
@@ -590,7 +590,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* VIDEO, MASTER PLAN AND MAP */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Explore
@@ -600,7 +600,7 @@ export default function MyscapeSongsOfTheSunPage() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-5 grid gap-6 lg:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-black/10 bg-white">
             <div className="border-b border-[#B59054]/30 px-5 py-4 font-bold text-[#292321]">
               Project Video
@@ -651,7 +651,7 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -662,7 +662,7 @@ export default function MyscapeSongsOfTheSunPage() {
             </h2>
           </div>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-3">
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
@@ -685,8 +685,8 @@ export default function MyscapeSongsOfTheSunPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-6 text-white shadow-xl sm:px-10 sm:py-6 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/15 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -726,7 +726,7 @@ export default function MyscapeSongsOfTheSunPage() {
       {/* PROPERTY CATEGORY LINKS */}
       <nav
         aria-label="Property categories"
-        className="px-5 pb-8 sm:px-8 lg:px-12"
+        className="px-5 pb-5 sm:px-8 lg:px-12"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <span

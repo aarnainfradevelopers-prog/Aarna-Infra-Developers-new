@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-8 text-body">
+    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-5 text-body">
       <section className="mx-auto w-full max-w-3xl rounded-3xl border border-gold/35 bg-pearl p-8 text-center shadow-lg sm:p-12">
         {/* Company branding */}
         <Link
@@ -48,7 +48,7 @@ export default function NotFound() {
           The page you are looking for does not exist or has been moved.
         </p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+        <div className="mt-5 flex flex-wrap justify-center gap-3.5">
           <Link href="/" className="btn-royal-primary">
             Go Back to Home
           </Link>
@@ -66,7 +66,7 @@ export default function NotFound() {
         </div>
 
         {/* Contact details */}
-        <div className="mt-10 border-t border-gold/25 pt-6">
+        <div className="mt-5 border-t border-gold/25 pt-6">
           <p className="font-serif font-bold text-ink">Need assistance?</p>
 
           <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">

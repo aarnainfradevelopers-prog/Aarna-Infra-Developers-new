@@ -89,7 +89,7 @@ export function CorridorRelatedLinks({
   links: readonly RelatedLink[];
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:px-12">
+    <section className="mx-auto max-w-7xl px-5 pb-6 sm:px-8 lg:px-12">
       <div className="rounded-2xl border border-black/10 bg-white p-6">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#405448]">
           Corridor Guides &amp; Related Projects

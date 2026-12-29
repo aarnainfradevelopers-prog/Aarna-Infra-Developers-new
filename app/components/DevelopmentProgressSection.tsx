@@ -16,7 +16,7 @@ export default function DevelopmentProgressSection({
   items,
 }: DevelopmentProgressSectionProps) {
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-8 pt-6 sm:px-8 lg:px-12">
+    <section className="mx-auto max-w-7xl px-5 pb-5 pt-6 sm:px-8 lg:px-12">
       <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
         <div className="border-b border-black/10 bg-[#EFF3EF]/70 px-6 py-5 sm:flex sm:items-center sm:justify-between">
           <div>

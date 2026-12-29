@@ -206,7 +206,7 @@ export default function SLNSundaramPage() {
         <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#780202]/10 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 -z-10 h-72 w-72 rounded-full bg-[#EFF3EF]/70 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-14 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-5 pt-6 sm:px-8 sm:pb-6 sm:pt-8 lg:grid-cols-2 lg:gap-10 lg:px-12 lg:pb-8">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -231,7 +231,7 @@ export default function SLNSundaramPage() {
               4,335 square feet.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
@@ -251,7 +251,7 @@ export default function SLNSundaramPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-2 text-sm text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-2 text-sm text-[#857A70]"
             >
               <Link href="/" className="hover:text-[#780202]">
                 Home
@@ -317,7 +317,7 @@ export default function SLNSundaramPage() {
           ].map(([value, label], index) => (
             <div
               key={label}
-              className={`px-3 py-6 text-center sm:px-5 sm:py-8 ${
+              className={`px-3 py-6 text-center sm:px-5 sm:py-6 ${
                 index > 0 ? "border-l border-black/10" : ""
               }`}
             >
@@ -333,7 +333,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Overview */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-7 lg:grid-cols-2 lg:gap-10 lg:px-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
@@ -349,7 +349,7 @@ export default function SLNSundaramPage() {
             of residential amenities.
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-black/10 bg-white">
             {projectDetails.map(([label, value]) => (
               <div
                 key={label}
@@ -401,7 +401,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Amenities */}
-      <section className="bg-white py-8 sm:py-12">
+      <section className="bg-white py-5 sm:py-7">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -416,7 +416,7 @@ export default function SLNSundaramPage() {
             </p>
           </div>
 
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {amenities.map((item) => (
               <li
                 key={item.title}
@@ -433,8 +433,8 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Location */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-7 lg:px-12">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-10">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Connectivity
@@ -508,8 +508,8 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Site Visit */}
-      <section id="site-visit" className="bg-white py-8 sm:py-12">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
+      <section id="site-visit" className="bg-white py-5 sm:py-7">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10 lg:px-12">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
               Visit the Project
@@ -523,7 +523,7 @@ export default function SLNSundaramPage() {
               pricing, and a convenient time for a site visit.
             </p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-5 space-y-4">
               <a
                 href="tel:+919959354255"
                 className="flex items-center gap-4 rounded-xl border border-black/10 p-4 transition hover:border-[#780202]/40"
@@ -590,7 +590,7 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12">
+      <section className="mx-auto max-w-4xl px-5 py-5 sm:px-8 sm:py-7">
         <div className="text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Need to Know
@@ -600,7 +600,7 @@ export default function SLNSundaramPage() {
           </h2>
         </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-5 space-y-3">
           {faqs.map((faq, index) => (
             <details
               key={faq.question}
@@ -622,8 +622,8 @@ export default function SLNSundaramPage() {
       </section>
 
       {/* Contact CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-6 text-white shadow-xl sm:px-10 sm:py-6 lg:px-16">
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/15 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -663,7 +663,7 @@ export default function SLNSundaramPage() {
       {/* Other project categories */}
       <nav
         aria-label="Other property categories"
-        className="mx-auto max-w-7xl px-5 pb-8 sm:px-8 lg:px-12"
+        className="mx-auto max-w-7xl px-5 pb-5 sm:px-8 lg:px-12"
       >
         <div className="flex flex-wrap justify-center gap-3 rounded-2xl border border-black/10 bg-white p-5">
           <Link

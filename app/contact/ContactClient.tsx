@@ -8,7 +8,7 @@ const pageUrl = `${siteUrl}/contact`;
 
 const HIGHLIGHTS = [
   { value: "24–48 Hrs", label: "Response Time" },
-  { value: "Mon–Sat", label: "9 AM – 7 PM" },
+  { value: "Mon–Sat", label: "9 AM – 9 PM" },
   { value: "Madhapur", label: "Office Location" },
   { value: "Site Visits", label: "By Appointment" },
 ];
@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "What are your office hours?",
-    a: "Our team is generally available Monday to Saturday, 9 AM to 7 PM. Site visits can be scheduled by appointment on these days. For urgent enquiries outside these hours, WhatsApp is usually the fastest way to reach us.",
+    a: "Our team is generally available Monday to Saturday, 9 AM to 9 PM. Site visits can be scheduled by appointment on these days. For urgent enquiries outside these hours, WhatsApp is usually the fastest way to reach us.",
   },
   {
     q: "Do you charge for site visits?",
@@ -106,7 +106,7 @@ export default function ContactClient() {
           "Saturday",
         ],
         opens: "09:00",
-        closes: "19:00",
+        closes: "21:00",
       },
     ],
     contactPoint: [
@@ -208,13 +208,13 @@ export default function ContactClient() {
       ))}
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
+      <section className="relative isolate overflow-hidden pt-5 sm:pt-6 lg:pt-8">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-5 sm:px-8 sm:pb-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:pb-8">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+            <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </div>
@@ -258,7 +258,7 @@ export default function ContactClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
               <Link href="/" className="transition hover:text-[#780202]">
                 Home
@@ -302,12 +302,12 @@ export default function ContactClient() {
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {HIGHLIGHTS.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-6 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
@@ -323,9 +323,9 @@ export default function ContactClient() {
       </section>
 
       {/* CONTACT CARDS */}
-      <section className="px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-7 lg:px-12 lg:py-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Get in Touch
             </p>
@@ -433,7 +433,7 @@ export default function ContactClient() {
       </section>
 
       {/* MAP + FORM */}
-     <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+     <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
   <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
     {/* Google Maps */}
     <div className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
@@ -487,7 +487,7 @@ export default function ContactClient() {
 
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -498,7 +498,7 @@ export default function ContactClient() {
               Contact Aarna Infra Developers in Hyderabad
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
+            <div className="mt-5 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 If you are looking for residential open plots, villas,
                 apartments or farmland in Hyderabad and nearby areas, our team
@@ -531,7 +531,7 @@ export default function ContactClient() {
                   info@aarnainfradevelopers.com
                 </a>
                 , or visit our office in Madhapur. Our team is available
-                Monday to Saturday, 9 AM to 7 PM, and responds to most
+                Monday to Saturday, 9 AM to 9 PM, and responds to most
                 enquiries within 24–48 hours.
               </p>
 
@@ -631,9 +631,9 @@ export default function ContactClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
@@ -670,8 +670,8 @@ export default function ContactClient() {
       </section>
 
       {/* CTA */}
-     <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
-  <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16 lg:py-10">
+     <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12">
+  <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-6 sm:px-10 sm:py-6 lg:px-16 lg:py-7">
     <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
     <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 

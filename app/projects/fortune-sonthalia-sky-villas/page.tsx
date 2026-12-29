@@ -172,7 +172,7 @@ export default function SkyVillasPage() {
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+      <section className="relative isolate overflow-hidden px-5 py-5 sm:px-8 sm:py-6 lg:px-12 lg:py-8">
         <div
           aria-hidden="true"
           className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96"
@@ -182,7 +182,7 @@ export default function SkyVillasPage() {
           className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl"
         />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-10">
           <div>
             <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -243,7 +243,7 @@ export default function SkyVillasPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
               <Link href="/" className="hover:text-[#780202]">
                 Home
@@ -281,7 +281,7 @@ export default function SkyVillasPage() {
       <div className="h-1 bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
 
       {/* PROJECT STATS */}
-      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm md:grid-cols-4">
           {[
             ["5.2 Acres", "Land Area"],
@@ -291,7 +291,7 @@ export default function SkyVillasPage() {
           ].map(([value, label], index) => (
             <div
               key={label}
-              className={`px-3 py-6 text-center transition hover:bg-[#F9F6EF] sm:px-6 sm:py-8 ${
+              className={`px-3 py-6 text-center transition hover:bg-[#F9F6EF] sm:px-6 sm:py-6 ${
                 index % 2 === 1 ? "border-l border-black/10" : ""
               } ${index > 1 ? "border-t border-black/10 md:border-t-0" : ""} ${
                 index === 2 ? "md:border-l" : ""
@@ -309,7 +309,7 @@ export default function SkyVillasPage() {
       </section>
 
       {/* OVERVIEW AND DETAILS */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-6 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-8">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
@@ -369,7 +369,7 @@ export default function SkyVillasPage() {
 {/* FORTUNE SONTHALIA SKY VILLAS PROJECT GALLERY */}
 <section
   id="gallery"
-  className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12"
+  className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12"
 >
   <div className="mx-auto max-w-7xl">
     <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -390,7 +390,7 @@ export default function SkyVillasPage() {
       Images are displayed using object-contain so the complete
       image remains visible without cropping.
     */}
-    <div className="mt-8 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="mt-5 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {[
         {
           src: "/img/skyvillasflat5.jpg",
@@ -452,7 +452,7 @@ export default function SkyVillasPage() {
 
 
       {/* PROJECT HIGHLIGHTS */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Development Features
@@ -465,7 +465,7 @@ export default function SkyVillasPage() {
             Confirm availability and delivery status with the project team.
           </p>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {highlights.map((highlight) => (
               <div
                 key={highlight}
@@ -487,7 +487,7 @@ export default function SkyVillasPage() {
       </section>
 
       {/* LOCATION HIGHLIGHTS */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Location & Connectivity
         </p>
@@ -500,7 +500,7 @@ export default function SkyVillasPage() {
           status should be independently verified.
         </p>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {connectivity.map((item) => (
             <div
               key={item.title}
@@ -522,7 +522,7 @@ export default function SkyVillasPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-center text-3xl font-extrabold sm:text-4xl">
             Frequently Asked Questions
@@ -531,7 +531,7 @@ export default function SkyVillasPage() {
             Common questions about Fortune Sonthalia Sky Villas.
           </p>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-3">
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
@@ -554,8 +554,8 @@ export default function SkyVillasPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-6 text-white shadow-xl sm:px-10 sm:py-6 lg:px-16">
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96"

@@ -112,8 +112,8 @@ export default async function ThankYouPage({ searchParams }: Props) {
       </div>
 
       {/* HERO / CONFIRMATION */}
-      <section className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col items-center justify-center px-5 py-8 text-center sm:px-8 sm:py-10">
-        <div className="relative mb-8">
+      <section className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-3xl flex-col items-center justify-center px-5 py-5 text-center sm:px-8 sm:py-6">
+        <div className="relative mb-4">
           <div className="absolute inset-0 -z-10 scale-125 rounded-full bg-gold/25 blur-2xl" />
           <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold/50 bg-maroon text-4xl text-pearl shadow-2xl sm:h-28 sm:w-28">
             <span aria-hidden>{msg.icon}</span>
@@ -136,7 +136,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
           {msg.subtext}
         </p>
 
-        <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <div className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <a href="tel:+919959354255" className="btn-royal-primary px-8">
             ☎ Call Our Team
           </a>
@@ -150,7 +150,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
           </a>
         </div>
 
-        <div className="mt-10 flex w-full max-w-md items-center gap-4">
+        <div className="mt-5 flex w-full max-w-md items-center gap-4">
           <div className="h-px flex-1 bg-gold/30" />
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">
             What Happens Next
@@ -193,9 +193,9 @@ export default async function ThankYouPage({ searchParams }: Props) {
       </section>
 
       {/* EXPLORE PROJECTS */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
+          <div className="mx-auto mb-5 max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-maroon sm:text-sm">
               Explore
             </p>
@@ -231,7 +231,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link href="/projects" className="btn-royal-outline">
               View All Projects
             </Link>

@@ -186,7 +186,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 2,
       name: "Services",
-      item: `${siteUrl}/services.html`,
+      item: `${siteUrl}/services`,
     },
     {
       "@type": "ListItem",

@@ -25,7 +25,7 @@ COMPANY INFORMATION:
 - Office Address: #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad, Telangana 500081
 - Experience: 15+ years (Founded 2008)
 - Happy Customers: 5000+ families
-- Office Hours: Monday–Saturday 9:00 AM – 7:00 PM, Sunday 9:00 AM – 9:00 PM
+- Office Hours: Monday–Saturday 9:00 AM – 9:00 PM, Sunday 9:00 AM – 9:00 PM
 - Response Time: 24–48 hours on business days
 - Languages Supported by Team: English, Hindi, Telugu
 

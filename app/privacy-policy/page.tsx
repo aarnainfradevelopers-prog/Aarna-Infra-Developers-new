@@ -167,7 +167,7 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-[#f7f8f4] text-slate-800">
-      <section className="relative overflow-hidden bg-[#1A1617] py-8 text-white sm:py-10 lg:py-12">
+      <section className="relative overflow-hidden bg-[#1A1617] py-5 text-white sm:py-6 lg:py-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#B59054]/10 blur-3xl"
@@ -176,7 +176,7 @@ export default function PrivacyPolicyPage() {
         <Container className="relative">
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 text-sm text-white/65"
+            className="mb-4 text-sm text-white/65"
           >
             <Link href="/" className="hover:text-[#B59054]">
               Home
@@ -204,8 +204,8 @@ export default function PrivacyPolicyPage() {
         </Container>
       </section>
 
-      <Container className="py-10 sm:py-8 lg:py-8">
-        <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
+      <Container className="py-6 sm:py-6 lg:py-5">
+        <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
           <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
             <h2 className="font-extrabold text-[#292321]">
               On this page
@@ -238,12 +238,12 @@ export default function PrivacyPolicyPage() {
               questions about this policy.
             </p>
 
-            <div className="mt-8 space-y-9">
+            <div className="mt-5 space-y-9">
               {sections.map((section, index) => (
                 <section
                   key={section.title}
                   id={`privacy-${index + 1}`}
-                  className="scroll-mt-24 border-b border-slate-100 pb-8 last:border-0"
+                  className="scroll-mt-24 border-b border-slate-100 pb-5 last:border-0"
                 >
                   <h2 className="text-lg font-extrabold leading-snug text-[#292321] sm:text-xl">
                     {section.title}
@@ -285,7 +285,7 @@ export default function PrivacyPolicyPage() {
               </div>
             </section>
 
-            <p className="mt-8 text-xs leading-6 text-slate-500">
+            <p className="mt-5 text-xs leading-6 text-slate-500">
               This page provides general privacy information and is not
               a substitute for legal advice.
             </p>

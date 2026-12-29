@@ -144,11 +144,11 @@ export default function GoldenTerraPage() {
         faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))}
       />
       {/* HERO */}
-      <section className="relative isolate overflow-hidden px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:px-12 lg:pb-12">
+      <section className="relative isolate overflow-hidden px-5 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6 lg:px-12 lg:pb-8">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-10">
           <div>
             <span className="inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
@@ -172,7 +172,7 @@ export default function GoldenTerraPage() {
               featuring plots from 147 - 1200 sq yards.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a
                 href="https://wa.me/919959354255"
                 target="_blank"
@@ -192,7 +192,7 @@ export default function GoldenTerraPage() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#857A70]"
             >
               <Link href="/" className="hover:text-[#780202]">Home</Link>
               <span>/</span>
@@ -238,7 +238,7 @@ export default function GoldenTerraPage() {
       <div className="h-1 bg-gradient-to-r from-[#780202] via-[#B59054] to-[#780202]" />
 
       {/* STATS */}
-      <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm md:grid-cols-4">
           {[
             ["15 Acres", "Total Project Size"],
@@ -248,7 +248,7 @@ export default function GoldenTerraPage() {
           ].map(([value, label], index) => (
             <div
               key={label}
-              className={`px-4 py-6 text-center transition hover:bg-[#F9F6EF] sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#F9F6EF] sm:px-6 sm:py-6 ${
                 index % 2 === 1 ? "border-l border-black/10" : ""
               } ${index > 1 ? "border-t border-black/10 md:border-t-0" : ""} ${
                 index === 2 ? "md:border-l" : ""
@@ -266,7 +266,7 @@ export default function GoldenTerraPage() {
       </section>
 
       {/* OVERVIEW AND DETAILS */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-6 lg:grid-cols-2 lg:items-start lg:px-12 lg:py-8">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Project Overview
@@ -316,7 +316,7 @@ export default function GoldenTerraPage() {
       </section>
 
       {/* IMAGE GALLERY */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-extrabold sm:text-4xl">
             Explore Golden Terra
@@ -325,7 +325,7 @@ export default function GoldenTerraPage() {
             Project images and layout views.
           </p>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((img) => (
               <figure
                 key={img.src}
@@ -350,7 +350,7 @@ export default function GoldenTerraPage() {
       </section>
 
       {/* AMENITIES */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
             Facilities
@@ -359,7 +359,7 @@ export default function GoldenTerraPage() {
             Project Amenities
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {amenities.map((amenity) => (
               <div
                 key={amenity.name}
@@ -378,7 +378,7 @@ export default function GoldenTerraPage() {
       </section>
 
       {/* LOCATION */}
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
           Connectivity
         </p>
@@ -390,7 +390,7 @@ export default function GoldenTerraPage() {
           Bangalore Highway (NH-44). Actual journey times may vary.
         </p>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {locations.map(([name, distance]) => (
             <div
               key={name}
@@ -406,7 +406,7 @@ export default function GoldenTerraPage() {
       </section>
 
       {/* APPROVAL DETAILS */}
-      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="bg-white px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-extrabold sm:text-4xl">
             Approval Details
@@ -416,7 +416,7 @@ export default function GoldenTerraPage() {
             below for your records.
           </p>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
             {[
               {
                 title: "HMDA LP Number",
@@ -460,7 +460,7 @@ export default function GoldenTerraPage() {
       />
 
       {/* FAQ */}
-      <section className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
+      <section className="px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-center text-3xl font-extrabold sm:text-4xl">
             Frequently Asked Questions
@@ -469,7 +469,7 @@ export default function GoldenTerraPage() {
             Common questions about Golden Terra plots.
           </p>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-3">
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
@@ -492,8 +492,8 @@ export default function GoldenTerraPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-12 text-white shadow-xl sm:px-10 sm:py-10 lg:px-16">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#B59054]/45 bg-[#3C1817] px-6 py-6 text-white shadow-xl sm:px-10 sm:py-6 lg:px-16">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10 sm:h-96 sm:w-96" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">

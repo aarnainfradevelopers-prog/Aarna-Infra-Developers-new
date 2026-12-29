@@ -139,6 +139,7 @@ export default function FloatingContact() {
     <>
       {/* Mobile: Call and WhatsApp on the left */}
       <div
+        role="region"
         aria-label="Mobile quick contact shortcuts"
         className="fixed bottom-4 left-3 z-[90] flex flex-col gap-3 md:hidden"
         style={{ bottom: "max(4rem, env(safe-area-inset-bottom))" }}
@@ -207,6 +208,7 @@ export default function FloatingContact() {
 
       {/* Desktop: Contact & WhatsApp on Bottom-Left */}
       <div
+        role="region"
         aria-label="Quick contact shortcuts"
         className="fixed bottom-6 left-6 z-[90] hidden flex-col gap-3 md:flex"
       >

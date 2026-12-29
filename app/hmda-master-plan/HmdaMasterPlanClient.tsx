@@ -117,13 +117,13 @@ export default function HmdaMasterPlanClient() {
   return (
     <main className="overflow-hidden bg-[#F9F6EF] text-[#292321]">
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden pt-8 sm:pt-10 lg:pt-12">
+      <section className="relative isolate overflow-hidden pt-5 sm:pt-6 lg:pt-8">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
         <div className="absolute -left-20 bottom-0 -z-10 h-56 w-56 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 pb-8 sm:px-8 sm:pb-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-12 lg:pb-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 pb-5 sm:px-8 sm:pb-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:pb-8">
           <div>
-            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
+            <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#780202]/20 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#780202] sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#780202]" />
               Aarna Infra Developers
             </div>
@@ -164,7 +164,7 @@ export default function HmdaMasterPlanClient() {
 
             <nav
               aria-label="Breadcrumb"
-              className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#857A70]"
             >
               <Link href="/" className="transition hover:text-[#780202]">
                 Home
@@ -207,12 +207,12 @@ export default function HmdaMasterPlanClient() {
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+      <section className="relative z-10 mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl shadow-black/5 md:grid-cols-4">
           {highlights.map((item, index) => (
             <div
               key={item.value}
-              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-8 ${
+              className={`px-4 py-6 text-center transition hover:bg-[#B59054]/20 sm:px-6 sm:py-6 ${
                 index !== 0 ? "border-l border-black/10" : ""
               }`}
             >
@@ -228,7 +228,7 @@ export default function HmdaMasterPlanClient() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-12">
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-5 sm:px-8 sm:py-7 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-12 lg:py-8">
         <div className="relative">
           <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
             <img
@@ -266,7 +266,7 @@ export default function HmdaMasterPlanClient() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-7 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col gap-4 border-t border-black/10 pt-7 sm:flex-row sm:items-center">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#B59054]/40 bg-[#F4ECDD] text-2xl font-black text-[#780202]">
               ✓
             </div>
@@ -286,10 +286,10 @@ export default function HmdaMasterPlanClient() {
       {/* MAP DIRECTORY */}
       <section
         id="map-directory"
-        className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12"
+        className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Map Directory
             </p>
@@ -304,7 +304,7 @@ export default function HmdaMasterPlanClient() {
             </p>
           </div>
 
-          <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="mb-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="w-full md:max-w-sm">
               <label
                 htmlFor="map-search"
@@ -375,7 +375,7 @@ export default function HmdaMasterPlanClient() {
           </div>
 
           {filteredMaps.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-black/20 bg-white px-5 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-black/20 bg-white px-5 py-6 text-center">
               <h3 className="text-lg font-extrabold text-[#292321]">
                 No matching areas found
               </h3>
@@ -395,7 +395,7 @@ export default function HmdaMasterPlanClient() {
       </section>
 
       {/* SEO CONTENT */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-14">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
@@ -406,7 +406,7 @@ export default function HmdaMasterPlanClient() {
               HMDA Master Plan 2031 Hyderabad — Maps, Areas and Land Use
             </h2>
 
-            <div className="mt-8 space-y-6 text-base leading-8 text-[#5D554F]">
+            <div className="mt-5 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 The HMDA Master Plan 2031 is one of the most referenced
                 planning documents for anyone exploring property in the
@@ -628,9 +628,9 @@ export default function HmdaMasterPlanClient() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12 lg:pb-12">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
               Answers
             </p>
@@ -667,8 +667,8 @@ export default function HmdaMasterPlanClient() {
       </section>
 
       {/* CALL TO ACTION */}
-      <section className="px-5 pb-8 sm:px-8 sm:pb-12 lg:px-12">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-12 sm:px-10 sm:py-10 lg:px-16 lg:py-10">
+      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black/10 bg-white px-6 py-6 sm:px-10 sm:py-6 lg:px-16 lg:py-7">
           <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border border-[#780202]/10 sm:h-96 sm:w-96" />
           <div className="absolute -bottom-28 right-24 h-64 w-64 rounded-full bg-[#EFF3EF]/80 blur-3xl" />
 

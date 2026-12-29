@@ -5,7 +5,7 @@ import Link from "next/link";
 const siteUrl = "https://aarnainfradevelopers.com";
 
 export const metadata: Metadata = {
-  title: "About Aarna Infra Developers – Hyderabad Real Estate",
+  title: { absolute: "About Aarna Infra Developers – Hyderabad Real Estate" },
   description:
     "Discover Aarna Infra Developers, offering residential open plots, villas, apartments and farmland options in Hyderabad, Shadnagar, Kothur, Kadthal, Kollur, Mokila, Tellapur and nearby locations. Explore projects and arrange a site visit.",
   keywords: [

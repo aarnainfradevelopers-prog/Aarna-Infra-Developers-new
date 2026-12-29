@@ -200,7 +200,7 @@ const faqs = [
   },
   {
     q: "How do I schedule a guided property site visit or consultation?",
-    a: "Book through our Contact page, message our advisory team via the WhatsApp button, or call 099593 54255 / +91 73373 17289 during office hours (Mon–Sat, 9:00 AM–7:00 PM IST).",
+    a: "Book through our Contact page, message our advisory team via the WhatsApp button, or call 099593 54255 / +91 73373 17289 during office hours (Mon–Sat, 9:00 AM–9:00 PM IST).",
   },
   {
     q: "Can NRI and outstation buyers review layouts and documentation remotely?",
@@ -578,7 +578,7 @@ export default function Home() {
             </div>
 
             {/* Aarna Market Intelligence */}
-            <div id="market-intelligence" className="mt-14 border-t border-[#ddd8ce] pt-12">
+            <div id="market-intelligence" className="mt-14 border-t border-[#ddd8ce] pt-6">
               <div className="aa-heading">
                 <div>
                   <div className="aa-kicker">Aarna Market Intelligence</div>
@@ -780,7 +780,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="inline-flex items-center gap-2 border border-[#ddd8ce] bg-[#fffdfa] px-4 py-2 text-xs font-semibold text-[#28332d]">
-                <span className="flex items-center gap-0.5 text-[#aa8961]" aria-label="5 out of 5 stars">
+                <span className="flex items-center gap-0.5 text-[#aa8961]" role="img" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <svg key={i} className="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20" aria-hidden="true">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.06 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.289-3.957z" />
@@ -792,7 +792,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="aa-reviews-marquee mt-10" aria-label="Client testimonials scrolling carousel">
+          <div className="aa-reviews-marquee mt-3" role="region" aria-label="Client testimonials scrolling carousel">
             <div className="aa-reviews-track">
               {[...clientReviews, ...clientReviews].map((review, index) => {
                 const isDuplicate = index >= clientReviews.length;
@@ -825,7 +825,7 @@ export default function Home() {
                       </div>
 
                       <div className="mt-2 flex items-center gap-1.5">
-                        <span className="flex items-center gap-0.5 text-[#aa8961]" aria-label="5 out of 5 stars">
+                        <span className="flex items-center gap-0.5 text-[#aa8961]" role="img" aria-label="5 out of 5 stars">
                           {Array.from({ length: 5 }).map((_, i) => (
                             <svg key={i} className="h-3 w-3 fill-current" viewBox="0 0 20 20" aria-hidden="true">
                               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.06 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.289-3.957z" />
