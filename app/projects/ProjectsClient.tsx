@@ -11,7 +11,7 @@ const projects = [
     image: "/img/projects/Yuva%20Park.jpg",
     alt: "Yuva Park open plots near NRSC Shadnagar",
     location: "Near NRSC & Shadnagar",
-    spec: "Open Plots · Shadnagar",
+    spec: "20 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
     mediaType: "render" as const,
@@ -20,9 +20,10 @@ const projects = [
   {
     name: "Magadha",
     image: "/img/projects/Magadha.jpg",
+    imageClass: "object-top",
     alt: "Magadha open plots near Maisigandi Temple Kadthal",
     location: "Near Maisigandi Temple, Kadthal",
-    spec: "32 Acres · 165–500 Sq. Yds.",
+    spec: "32 Acres · 167–500 Sq. Yds.",
     sold: false,
     href: "/projects/Magadha",
     mediaType: "render" as const,
@@ -33,7 +34,7 @@ const projects = [
     image: "/img/projects/Karthikeya.jpg",
     alt: "Karthikeya Green County plots near Jadcherla",
     location: "Beside Bangalore Highway, Jadcherla",
-    spec: "Open Plots · NH-44",
+    spec: "100 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
     mediaType: "render" as const,
@@ -44,7 +45,7 @@ const projects = [
     image: "/img/golden-city/image-1.jpg",
     alt: "Golden City open plots near MRO Office Sadashivpet",
     location: "Near MRO Office, Sadashivpet",
-    spec: "20 Acres · 60 & 33 ft CC Roads",
+    spec: "7 Acres · 150–500 Sq. Yds.",
     sold: false,
     href: "/projects/Golden-City",
     mediaType: "photo" as const,
@@ -66,7 +67,7 @@ const projects = [
     image: "/img/projects/Golden-Valley.jpg",
     alt: "Golden Valley plots near Microsoft Data Center Kothur",
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
-    spec: "Open Plots · Kothur",
+    spec: "7 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
     mediaType: "render" as const,
@@ -77,7 +78,7 @@ const projects = [
     image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",
     location: "Balanagar Town and beside RRR (Shadnagar)",
-    spec: "200–500 Sq. Yds. · 80 & 60 ft CC Roads",
+    spec: "60 Acres · 150–1000 Sq. Yds.",
     sold: false,
     href: "/projects/Green-Meadows",
     mediaType: "photo" as const,
@@ -86,6 +87,7 @@ const projects = [
   {
     name: "Srinivasam",
     image: "/img/srinivasplot4.jpeg",
+    imageClass: "object-top",
     alt: "Srinivasam open plots near Future City, Srisailam Highway",
     location: "Near Future City, Srisailam Highway",
     spec: "21 Acres · 150–500 Sq. Yds.",
@@ -355,14 +357,14 @@ export default function ProjectsClient() {
 
         <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-pearl shadow-2xl">
           <img
-            src="/img/projects/Projects-Near-Hyderabad.png"
-            alt="Open plot projects near Hyderabad by Aarna Infra Developers (Architectural Render)"
+            src="/img/golden-terra/drone-1.jpg"
+            alt="Aerial site photograph of Golden Terra plotted layout beside NH-44 Shadnagar Tollgate"
             className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
             loading="lazy"
           />
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-pearl/25 bg-ink/75 px-3 py-1 text-[11px] font-semibold text-pearl backdrop-blur-sm">
-            <Layers aria-hidden="true" className="h-3.5 w-3.5 text-gold-light" />
-            Architectural Render
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-pearl/25 bg-ink/80 px-3 py-1 text-[11px] font-semibold text-pearl backdrop-blur-sm">
+            <Camera aria-hidden="true" className="h-3.5 w-3.5 text-emerald-300" />
+            Site Photo · Dec 2026
           </span>
         </div>
       </section>
@@ -424,25 +426,29 @@ export default function ProjectsClient() {
             ))}
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-3">
             {filteredProjects.map((project, index) => {
               const card = (
                 <article
-                  className={`royal-card group relative h-full overflow-hidden ${
+                  className={`royal-card group flex h-full flex-col overflow-hidden bg-white ${
                     project.sold ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ivory-dark">
+                  <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-ivory-dark">
                     <img
                       src={project.image}
                       alt={`${project.alt} (${project.mediaLabel})`}
                       loading={index === 0 ? "eager" : "lazy"}
                       className={`h-full w-full object-cover transition duration-700 ${
-                        project.sold ? "brightness-75" : "group-hover:scale-110"
+                        "imageClass" in project && project.imageClass
+                          ? project.imageClass
+                          : ""
+                      } ${
+                        project.sold ? "brightness-75" : "group-hover:scale-105"
                       }`}
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1617]/90 via-black/25 to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
 
                     <span className="absolute left-4 top-4 rounded-full border border-gold/50 bg-pearl/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink shadow-xs">
                       {"category" in project && project.category
@@ -450,7 +456,7 @@ export default function ProjectsClient() {
                         : "Open Plots"}
                     </span>
 
-                    <span className="absolute left-4 top-13 inline-flex items-center gap-1 rounded-full border border-pearl/25 bg-ink/75 px-2.5 py-1 text-[10px] font-semibold text-pearl backdrop-blur-sm">
+                    <span className="absolute left-4 top-13 inline-flex items-center gap-1 rounded-full border border-pearl/25 bg-ink/80 px-2.5 py-1 text-[10px] font-semibold text-pearl backdrop-blur-sm">
                       {project.mediaType === "photo" ? (
                         <Camera aria-hidden="true" className="h-3 w-3 text-emerald-300" />
                       ) : (
@@ -468,30 +474,32 @@ export default function ProjectsClient() {
                         Available
                       </span>
                     )}
+                  </div>
 
-                    <div className="absolute inset-x-0 bottom-0 p-5 text-pearl sm:p-6">
-                      <h3 className="font-serif text-xl font-bold text-pearl sm:text-2xl">
+                  <div className="flex flex-1 flex-col justify-between border-t border-black/10 bg-white p-5">
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-[#28332d] sm:text-[22px]">
                         {project.name}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-6 text-ivory/90">
+                      <p className="mt-1.5 text-sm leading-6 text-[#5c6860]">
                         {project.location}
                       </p>
-                      <p className="mt-1 text-xs font-semibold tracking-wide text-gold-light/95">
+                      <p className="mt-1.5 text-xs font-bold tracking-wide text-[#405448]">
                         {project.spec}
                       </p>
-
-                      {!project.sold && (
-                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gold-light">
-                          View Project <ArrowIcon />
-                        </span>
-                      )}
                     </div>
+
+                    {!project.sold && (
+                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#751d32]">
+                        View Project <ArrowIcon />
+                      </span>
+                    )}
                   </div>
                 </article>
               );
 
               return (
-                <div key={project.name}>
+                <div key={project.name} className="h-full">
                   {project.href && !project.sold ? (
                     <Link
                       href={project.href}
@@ -501,7 +509,7 @@ export default function ProjectsClient() {
                       {card}
                     </Link>
                   ) : (
-                    <div>
+                    <div className="h-full">
                       {card}
                     </div>
                   )}

@@ -9,14 +9,17 @@ const projects = [
     image: "/img/projects/Yuva%20Park.jpg",
     alt: "Yuva Park open plots near NRSC Shadnagar",
     location: "Near NRSC & Shadnagar",
+    spec: "20 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
   },
   {
     name: "Magadha",
     image: "/img/projects/Magadha.jpg",
+    imageClass: "object-top",
     alt: "Magadha open plots near Maisigandi Temple Kadthal",
     location: "Near Maisigandi Temple, Kadthal",
+    spec: "32 Acres · 167–500 Sq. Yds.",
     sold: false,
     href: "/projects/Magadha",
   },
@@ -25,6 +28,7 @@ const projects = [
     image: "/img/projects/Karthikeya.jpg",
     alt: "Karthikeya Green County plots near Jadcherla",
     location: "Beside Bangalore Highway, Jadcherla",
+    spec: "100 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
   },
@@ -33,6 +37,7 @@ const projects = [
     image: "/img/golden-city/image-1.jpg",
     alt: "Golden City open plots near MRO Office Sadashivpet",
     location: "Near MRO Office, Sadashivpet",
+    spec: "7 Acres · 150–500 Sq. Yds.",
     sold: false,
     href: "/projects/Golden-City",
   },
@@ -41,6 +46,7 @@ const projects = [
     image: "/img/golden-terra/drone-2.jpg",
     alt: "Golden Terra open plots beside Shadnagar Tollgate",
     location: "Beside Shadnagar Tollgate, near RRR",
+    spec: "15 Acres · 147–1200 Sq. Yds.",
     sold: false,
     href: "/projects/Golden-Terra",
   },
@@ -49,6 +55,7 @@ const projects = [
     image: "/img/projects/Golden-Valley.jpg",
     alt: "Golden Valley plots near Microsoft Data Center Kothur",
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
+    spec: "7 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
   },
@@ -57,6 +64,7 @@ const projects = [
     image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",
     location: "Balanagar Town and beside RRR (Shadnagar)",
+    spec: "60 Acres · 150–1000 Sq. Yds.",
     sold: false,
     href: "/projects/Green-Meadows",
   },
@@ -64,8 +72,10 @@ const projects = [
   {
     name: "Srinivasam",
     image: "/img/srinivasplot4.jpeg",
+    imageClass: "object-top",
     alt: "Srinivasam open plots near Future City on Srisailam Highway",
     location: "Near Future City, Srisailam Highway",
+    spec: "21 Acres · 150–500 Sq. Yds.",
     sold: false,
     href: "/projects/srinivasam-open-plots-kadthal",
   }
@@ -540,27 +550,31 @@ export default function OpenPlotsPage() {
             </button>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-3">
             {filteredProjects.map((project, index) => {
               const card = (
                 <article
-                  className={`group relative h-full overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl ${
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl ${
                     project.sold ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
+                  <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-gray-200">
                     <img
                       src={project.image}
                       alt={project.alt}
                       loading={index === 0 ? "eager" : "lazy"}
                       className={`h-full w-full object-cover transition duration-700 ${
+                        "imageClass" in project && project.imageClass
+                          ? project.imageClass
+                          : ""
+                      } ${
                         project.sold
                           ? "brightness-75"
-                          : "group-hover:scale-110"
+                          : "group-hover:scale-105"
                       }`}
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" />
 
                     <span className="absolute left-4 top-4 rounded-full bg-[#F4ECDD] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#780202]">
                       Open Plots
@@ -571,27 +585,32 @@ export default function OpenPlotsPage() {
                         SOLD
                       </span>
                     )}
+                  </div>
 
-                    <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                      <h3 className="!text-white text-xl font-extrabold sm:text-2xl">
+                  <div className="flex flex-1 flex-col justify-between border-t border-black/10 bg-white p-5">
+                    <div>
+                      <h3 className="font-serif text-xl font-extrabold text-[#28332d] sm:text-2xl">
                         {project.name}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-white/90">
+                      <p className="mt-1.5 text-sm leading-6 text-[#5c6860]">
                         {project.location}
                       </p>
-
-                      {!project.sold && (
-                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#B59054]">
-                          View Project ↗
-                        </span>
-                      )}
+                      <p className="mt-1.5 text-xs font-bold tracking-wide text-[#405448]">
+                        {project.spec}
+                      </p>
                     </div>
+
+                    {!project.sold && (
+                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#751d32]">
+                        View Project ↗
+                      </span>
+                    )}
                   </div>
                 </article>
               );
 
               return (
-                <div key={project.name}>
+                <div key={project.name} className="h-full">
                   {project.href && !project.sold ? (
                     <Link
                       href={project.href}
@@ -601,7 +620,7 @@ export default function OpenPlotsPage() {
                       {card}
                     </Link>
                   ) : (
-                    <div>
+                    <div className="h-full">
                       {card}
                     </div>
                   )}

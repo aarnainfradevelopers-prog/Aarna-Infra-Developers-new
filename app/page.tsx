@@ -105,9 +105,9 @@ const locations = [
     name: "Future City vicinity",
     corridor: "Srisailam Highway",
     project: "Explore Srinivasam",
-    image: "/img/srinivasplot4.jpeg",
+    image: "/img/srinivasam-statue.jpg",
     href: "/projects/srinivasam-open-plots-kadthal",
-    alt: "Srinivasam open plots imagery",
+    alt: "Srinivasam Lord Venkateswara arch landmark near Future City on Srisailam Highway",
   },
 ];
 
@@ -176,7 +176,7 @@ const faqs = [
   },
   {
     q: "Who leads Aarna Infra Developers and where is the office located?",
-    a: "Founded in 2008 and led by Founder & CEO Arjun Kommalapati alongside Director Sandhya Rani Kommalapati, Aarna Infra Developers operates from Kakatiya Hills, Madhapur, Hyderabad.",
+    a: "Founded in 2004 and led by Founder & CEO Arjun Kommalapati alongside Director Sandhya Rani Kommalapati, Aarna Infra Developers operates from Kakatiya Hills, Madhapur, Hyderabad.",
   },
   {
     q: "How do the dedicated Hyderabad growth corridor pages help buyers?",
@@ -424,7 +424,7 @@ export default function Home() {
               <h1>
                 Premium Open Plots, Farmlands, Villas &amp; Apartments in Hyderabad
               </h1>
-              <p className="mt-2 font-serif text-lg italic text-[#405448]">
+              <p className="mt-2 font-serif text-lg font-bold italic text-[#405448]">
                 Find your place. Build your future.
               </p>
               <p>
@@ -458,7 +458,7 @@ export default function Home() {
             <div className="aa-wrap grid grid-cols-2 gap-3 py-3 text-[12.5px] font-semibold text-[#28332d] md:grid-cols-4 md:gap-6">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#405448]" aria-hidden="true" />
-                <span>Trusted Advisory Since 2008</span>
+                <span>Trusted Since 2004</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#405448]" aria-hidden="true" />
@@ -565,6 +565,11 @@ export default function Home() {
                       width={160}
                       height={140}
                       loading="lazy"
+                      className={
+                        location.image === "/img/srinivasam-statue.jpg"
+                          ? "object-top"
+                          : undefined
+                      }
                     />
                     <div>
                       <span className="aa-label">{location.corridor}</span>
@@ -669,7 +674,7 @@ export default function Home() {
             <h2>Real estate with a personal approach.</h2>
             <p>
               Aarna Infra Developers is a Hyderabad-based real estate company
-              founded in 2008 and led by Founder &amp; CEO Arjun Kommalapati
+              founded in 2004 and led by Founder &amp; CEO Arjun Kommalapati
               alongside Director Sandhya Rani Kommalapati. With a strong focus
               on Hyderabad&apos;s emerging growth corridors, we help property
               buyers, families and NRIs compare approved projects, review

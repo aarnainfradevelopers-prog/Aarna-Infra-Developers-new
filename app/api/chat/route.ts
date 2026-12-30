@@ -13,7 +13,7 @@ const MODEL_FALLBACK_ORDER = [
 const MODEL_TIMEOUT_MS = 20000;
 
 // System prompt for Aarna Infra Developers
-const SYSTEM_PROMPT = `You are the official Executive Property Concierge for Aarna Infra Developers, an established real estate developer in Hyderabad since 2008 with 15+ years of experience.
+const SYSTEM_PROMPT = `You are the official Executive Property Concierge for Aarna Infra Developers, an established real estate developer in Hyderabad since 2004 with 15+ years of experience.
 
 COMPANY INFORMATION:
 - Name: Aarna Infra Developers
@@ -23,7 +23,7 @@ COMPANY INFORMATION:
 - Email: info@aarnainfradevelopers.com
 - Website: https://aarnainfradevelopers.com
 - Office Address: #101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur, Hyderabad, Telangana 500081
-- Experience: 15+ years (Founded 2008)
+- Experience: 15+ years (Founded 2004)
 - Happy Customers: 5000+ families
 - Office Hours: Monday–Saturday 9:00 AM – 9:00 PM, Sunday 9:00 AM – 9:00 PM
 - Response Time: 24–48 hours on business days
@@ -52,7 +52,7 @@ KEY PROJECTS WITH DETAILS:
    - RERA Number: P02400008668
    - Project Area: 32 Acres
    - Total Plots: 435
-   - Plot Sizes: 165–500 Sq. Yds
+   - Plot Sizes: 167–500 Sq. Yds
    - Location: Maisigandi, Kadthal, near Future City
    - Amenities: Shivoham Theme Park, grand clubhouse, iconic entrance arch, all BT roads, overhead water tank, 24/7 security, avenue plantation, children's play area, electric lines, street lights
    - Nearby: Pharma City (2 min), RGIA Airport (25 min), Wonderla (25 min), ORR Exit 14 (15 min), E-City & Fab-City (15 min), TCS Adibatla (30 min), Amazon Data Center (15 min), Maisigandi Temple (1 min)
@@ -196,7 +196,7 @@ BUYING PROCESS:
 4. Proceed with Confidence - Review documents independently, verify approvals, move ahead with booking and registration
 
 WHY CHOOSE AARNA:
-- 15+ years of trusted real estate presence since 2008
+- 15+ years of trusted real estate presence since 2004
 - 5000+ satisfied families served
 - RERA-registered and HMDA/DTCP-approved layouts
 - Clear legal titles and structured documentation support

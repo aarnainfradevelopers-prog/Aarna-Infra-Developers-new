@@ -19,56 +19,65 @@ const companyLinks = [
 
 const seoSearchColumns = [
   {
-    title: "Corridors & Master Plan Zones",
+    title: "Hyderabad Growth Corridors",
     links: [
       { label: "Open Plots for Sale in Shadnagar", href: "/open-plots-in-shadnagar" },
       { label: "Open Plots for Sale in Kadthal", href: "/open-plots-in-kadthal" },
-      { label: "Open Plots Near Future City", href: "/plots-near-future-city-hyderabad" },
+      { label: "Open Plots Near Future City Hyderabad", href: "/plots-near-future-city-hyderabad" },
       { label: "Open Plots for Sale in Sadashivpet", href: "/open-plots-in-sadashivpet" },
-      { label: "Open Plots on Bangalore Highway", href: "/plots-on-bangalore-highway" },
-      { label: "Open Plots on Srisailam Highway", href: "/plots-on-srisailam-highway" },
-      { label: "Open Plots on Mumbai Highway", href: "/plots-on-mumbai-highway" },
-      { label: "Open Plots in Hyderabad", href: "/openplots" },
-      { label: "HMDA Master Plan – Kothur Zone", href: "/hmda-master-plan" },
-      { label: "HMDA Master Plan – Maheshwaram Zone", href: "/hmda-master-plan" },
-      { label: "HMDA Master Plan – Shamshabad Zone", href: "/hmda-master-plan" },
-      { label: "HMDA Master Plan – Shankarpally & Yacharam", href: "/hmda-master-plan" },
-    ],
-  },
-  {
-    title: "Villas & Farm Lands",
-    links: [
+      { label: "Open Plots for Sale in Balanagar", href: "/open-plots-in-balanagar" },
+      { label: "Plots on Bangalore Highway (NH-44)", href: "/plots-on-bangalore-highway" },
+      { label: "Plots on Srisailam Highway (NH-765)", href: "/plots-on-srisailam-highway" },
+      { label: "Plots on Mumbai Highway (NH-65)", href: "/plots-on-mumbai-highway" },
       { label: "4 BHK Sky Villas in Kokapet", href: "/sky-villas-in-kokapet" },
-      { label: "Palm Villas in Bonguluru", href: "/projects/SLN-Sundaram-Palm-Villas" },
-      { label: "Gated Community Villas in Hyderabad", href: "/villas-houses" },
-      { label: "Managed Farmlands in Balanagar", href: "/projects/Golden-Farm" },
-      { label: "Farmlands Near Pharma City", href: "/projects/Oxy-Flora" },
-      { label: "Agricultural Lands in Hyderabad", href: "/farmlands" },
-      { label: "Open Plots Near Future City", href: "/projects/srinivasam-open-plots-kadthal" },
-      { label: "Open Plots in Balanagar", href: "/projects/Green-Meadows" },
+      { label: "HMDA Master Plan 2031 Maps Directory", href: "/hmda-master-plan" },
     ],
   },
   {
-    title: "Apartments & Approved Projects",
+    title: "Featured Projects & Properties",
     links: [
-      { label: "Apartments Near Financial District", href: "/projects/Myscape-Songs-Of-The-Sun" },
-      { label: "Luxury Flats in Budvel", href: "/projects/Prestige-Spring-Heights" },
+      { label: "Golden Terra Plots in Shadnagar", href: "/projects/Golden-Terra" },
+      { label: "Magadha Plots in Kadthal", href: "/projects/Magadha" },
+      { label: "Golden City Plots in Sadashivpet", href: "/projects/Golden-City" },
+      { label: "Green Meadows Plots in Balanagar", href: "/projects/Green-Meadows" },
+      { label: "Srinivasam Plots Near Future City", href: "/projects/srinivasam-open-plots-kadthal" },
+      { label: "Fortune Sonthalia Sky Villas Kokapet", href: "/projects/fortune-sonthalia-sky-villas" },
+      { label: "SLN Sundaram Palm Villas Bonguluru", href: "/projects/SLN-Sundaram-Palm-Villas" },
+      { label: "Golden Farm Managed Farmland Balanagar", href: "/projects/Golden-Farm" },
+      { label: "Oxy Flora Farmlands Srisailam Highway", href: "/projects/Oxy-Flora" },
+      { label: "Myscape Songs Of The Sun Financial District", href: "/projects/Myscape-Songs-Of-The-Sun" },
+      { label: "Prestige Spring Heights Budvel", href: "/projects/Prestige-Spring-Heights" },
       { label: "The Prestige City Rajendra Nagar", href: "/projects/The-Prestige-City" },
-      { label: "2 BHK & 3 BHK Apartments in Hyderabad", href: "/apartments" },
-      { label: "HMDA & DTCP Approved Open Plots", href: "/openplots" },
-      { label: "RERA Registered Projects", href: "/projects" },
-      { label: "HMDA Master Plan 2031 Maps", href: "/hmda-master-plan" },
     ],
   },
   {
-    title: "Buying & Approval Guides",
+    title: "Buyer Guidelines & Checklists",
     links: [
-      { label: "Open Plots Investment Guide", href: "/blogs/open-plots-investment-guide" },
       { label: "Documents to Check Before Buying a Plot", href: "/blogs/documents-to-check-before-buying-a-plot" },
+      { label: "First-Time Plot Buyer Checklist", href: "/blogs/first-time-plot-buyers-checklist" },
+      { label: "HMDA Layout Approval Guide", href: "/blogs/hmda-guide-for-plot-buyers" },
+      { label: "DTCP & RERA Plot Buyer Guide", href: "/blogs/dtcp-rera-guide-for-plot-buyers" },
+      { label: "How to Verify Registration Details", href: "/blogs/how-to-verify-telangana-rera-registration" },
+      { label: "Plot Loan & Home Loan Eligibility Guide", href: "/blogs/plot-loan-home-loan-guide-hyderabad" },
+      { label: "How to Evaluate a Property Location", href: "/blogs/how-to-evaluate-property-location" },
+      { label: "Property Site Visit Planning Guide", href: "/blogs/how-to-plan-property-site-visit" },
+      { label: "NRI Property Buying Guide in Hyderabad", href: "/blogs/nri-property-buying-guide-hyderabad" },
+    ],
+  },
+  {
+    title: "Market Insights & Platform",
+    links: [
+      { label: "Shadnagar vs Kadthal vs Sadashivpet", href: "/blogs/shadnagar-vs-kadthal-vs-sadashivpet-comparison" },
+      { label: "Shadnagar Real Estate Outlook 2027", href: "/blogs/shadnagar-real-estate-outlook-2027" },
+      { label: "Bharat Future City Location Guide", href: "/blogs/bharat-future-city-hyderabad" },
       { label: "Plots in Shadnagar Buying Guide", href: "/blogs/plots-in-shadnagar-buying-guide" },
-      { label: "DTCP & RERA Plot Buyers Guide", href: "/blogs/dtcp-rera-guide-for-plot-buyers" },
-      { label: "Plot Loan & Home Loan Guide", href: "/blogs/plot-loan-home-loan-guide-hyderabad" },
-      { label: "Book a Site Visit", href: "/contact" },
+      { label: "Open Plots Long-Term Investment Guide", href: "/blogs/open-plots-investment-guide" },
+      { label: "Villas vs Apartments in Hyderabad", href: "/blogs/villas-vs-apartments-hyderabad" },
+      { label: "Real Estate Advisory & NRI Services", href: "/services" },
+      { label: "Channel Partner Program", href: "/channel-partner" },
+      { label: "Careers at Aarna Infra Developers", href: "/career" },
+      { label: "All Real Estate Insights & Guides", href: "/blogs" },
+      { label: "Book a Guided Site Visit", href: "/contact" },
     ],
   },
 ];
@@ -282,6 +291,43 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Buyer Guidelines */}
+        <div
+          className="mt-5 rounded-xl border border-line bg-paper px-4 py-3 text-[12px] leading-relaxed text-muted"
+          role="region"
+          aria-label="Property buying guidelines"
+        >
+          <p className="font-bold uppercase tracking-[0.12em] text-[#14532d]">
+            Property Buying Guidelines
+          </p>
+          <p className="mt-1">
+            Before booking any open plot, villa, apartment, or farmland, review
+            the{" "}
+            <Link
+              href="/blogs/documents-to-check-before-buying-a-plot"
+              className="font-semibold text-olive underline underline-offset-2 hover:text-maroon"
+            >
+              document verification checklist
+            </Link>
+            , confirm{" "}
+            <Link
+              href="/blogs/how-to-verify-telangana-rera-registration"
+              className="font-semibold text-olive underline underline-offset-2 hover:text-maroon"
+            >
+              official registration and layout approvals
+            </Link>
+            , inspect land-use zoning via the{" "}
+            <Link
+              href="/hmda-master-plan"
+              className="font-semibold text-olive underline underline-offset-2 hover:text-maroon"
+            >
+              HMDA Master Plan directory
+            </Link>
+            , and obtain independent legal verification of title deeds,
+            link documents, and Encumbrance Certificate prior to registration.
+          </p>
+        </div>
+
         {/* Bottom bar */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line py-3 text-[11px] text-muted">
           <span>© Aarna Infra Developers. All rights reserved.</span>
@@ -299,6 +345,13 @@ export default function Footer() {
             >
               Terms of service
             </Link>
+            <span>&nbsp;·&nbsp;</span>
+            <a
+              href="/sitemap.xml"
+              className="hover:text-maroon transition-colors"
+            >
+              Sitemap
+            </a>
           </nav>
         </div>
       </div>

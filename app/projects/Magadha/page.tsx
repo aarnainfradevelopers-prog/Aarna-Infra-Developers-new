@@ -40,7 +40,7 @@ const summary = [
   ["Total Plots", "435"],
   ["DTCP Number", "261/2023/H"],
   ["RERA Number", "P02400008668"],
-  ["Plot Sizes", "165–500 Sq. Yds."],
+  ["Plot Sizes", "167–500 Sq. Yds."],
   ["Road", "Srisailam Highway"],
   ["Bank Loan", "Available, subject to lender approval"],
   ["Last Verified", "December 2026"],
@@ -77,7 +77,7 @@ const faqs = [
   },
   {
     q: "What plot sizes are available?",
-    a: "Magadha offers 435 residential plots ranging from 165 to 500 square yards.",
+    a: "Magadha offers 435 residential plots ranging from 167 to 500 square yards.",
   },
   {
     q: "Is Magadha DTCP and RERA approved?",
@@ -108,7 +108,7 @@ const faqs = [
 export const metadata: Metadata = {
   title: "Magadha – Residential Plots in Kadthal",
   description:
-    "Explore Magadha residential open plots near Future City, Maisigandi, Kadthal, on Srisailam Highway. 32-acre community, 435 plots, 165–500 square yards, clubhouse and Shivoham Theme Park.",
+    "Explore Magadha residential open plots near Future City, Maisigandi, Kadthal, on Srisailam Highway. 32-acre community, 435 plots, 167–500 square yards, clubhouse and Shivoham Theme Park.",
   keywords: [
     "residential plots in Kadthal",
     "open plots in Kadthal",
@@ -246,7 +246,7 @@ export default function MagadhaPage() {
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Discover a 32-acre open-plots community near Future City,
               Maisigandi, Kadthal, on Srisailam Highway, featuring 435 plots
-              ranging from 165 to 500 square yards alongside a clubhouse,
+              ranging from 167 to 500 square yards alongside a clubhouse,
               Shivoham Theme Park and landscaped avenues.
             </p>
 
@@ -318,7 +318,7 @@ export default function MagadhaPage() {
           {[
             ["32 Acres", "Project Area"],
             ["435", "Total Plots"],
-            ["165–500", "Square Yard Sizes"],
+            ["167–500", "Square Yard Sizes"],
             ["DTCP / RERA", "Numbers Listed"],
           ].map(([value, label]) => (
             <div
@@ -412,7 +412,7 @@ export default function MagadhaPage() {
                 Maisigandi, Kadthal, on Srisailam Highway.
               </p>
               <p>
-                Spanning 32 acres with 435 planned plots ranging from 165 to
+                Spanning 32 acres with 435 planned plots ranging from 167 to
                 500 square yards, the community combines highway access with
                 long-term residential growth potential.
               </p>

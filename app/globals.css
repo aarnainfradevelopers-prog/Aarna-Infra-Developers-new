@@ -219,7 +219,7 @@
 .aa-card p{font-size:14px}
 .aa-card blockquote{margin:0;font-size:14px}
 .aa-faq--single{display:block}
-.aa-prose{max-width:780px}
+.aa-prose{max-width:896px;margin-inline:auto}
 .aa-prose h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:22px}
 .aa-prose h3{font-size:22px;margin:22px 0 8px}
 .aa-prose p{margin:14px 0}

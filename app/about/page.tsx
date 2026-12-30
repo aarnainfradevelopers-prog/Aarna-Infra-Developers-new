@@ -639,7 +639,7 @@ export default function AboutPage() {
                 customer experience, and emerging growth opportunities across
                 Hyderabad&apos;s highway corridors. Alongside leading Aarna Infra
                 Developers&apos; vision, partnerships, and buyer advisory since
-                2008, he is the founder of OPV – Open Plots and Villas and
+                2004, he is the founder of OPV – Open Plots and Villas and
                 Founder &amp; CMD of OPV AI Realty Tech Private Limited.
               </p>
             </article>
@@ -678,7 +678,7 @@ export default function AboutPage() {
 
         {/* SEO CONTENT */}
         <section className="aa-section aa-wrap">
-          <div className="aa-prose">
+          <div className="aa-prose rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:p-14">
             <div className="aa-kicker">Aarna Infra Developers</div>
             <h2>Real estate opportunities in Hyderabad.</h2>
 

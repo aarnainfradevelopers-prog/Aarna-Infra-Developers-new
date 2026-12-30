@@ -555,7 +555,7 @@ export default function ApartmentsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-3">
             {projects.map((project, index) => {
               const content = (
                 <>
@@ -593,7 +593,7 @@ export default function ApartmentsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-black/10 p-5 sm:p-6">
+                  <div className="flex flex-1 items-center justify-between gap-3 border-t border-black/10 p-5 sm:p-6">
                     <span
                       className={`text-sm font-bold ${
                         project.sold ? "text-[#857A70]" : "text-[#780202]"
@@ -613,17 +613,17 @@ export default function ApartmentsPage() {
               return (
                 <article
                   key={project.name}
-                  className="group overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl"
                 >
                   {project.sold ? (
-                    <div className="cursor-default">
+                    <div className="flex h-full cursor-default flex-col">
                       {content}
                     </div>
                   ) : (
                     <Link
                       href={project.href}
                       aria-label={`View ${project.name} apartment details`}
-                      className="block"
+                      className="flex h-full flex-col"
                     >
                       {content}
                     </Link>

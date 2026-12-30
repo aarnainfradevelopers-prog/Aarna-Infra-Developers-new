@@ -57,7 +57,7 @@ export default function PlotsNearFutureCityPage() {
           alt: "Magadha residential plots near Future City and Maisigandi Temple",
           location: "Maisigandi, Kadthal · Near Future City",
           extent: "32 Acres (435 Plots)",
-          plotSizes: "165 – 500 sq. yds.",
+          plotSizes: "167 – 500 sq. yds.",
           approvals: "Clubhouse & Shivoham Park",
           description:
             "Large gated open-plot community featuring Shivoham Theme Park, grand clubhouse, all BT roads, overhead tank, avenue plantation and 24/7 security.",

@@ -251,7 +251,7 @@ export default function RootLayout({
       "https://www.instagram.com/aarnainfradevelopers",
       "https://www.linkedin.com/company/aarnainfradevelopers"
     ],
-    "foundingDate": "2008",
+    "foundingDate": "2004",
     "slogan": "Building Dreams. Delivering Excellence."
   };
 

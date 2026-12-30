@@ -581,7 +581,7 @@ export default function ServicesClient() {
 
         {/* SEO CONTENT */}
         <section className="aa-section aa-wrap">
-          <div className="aa-prose">
+          <div className="aa-prose rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-10 lg:p-14">
             <div className="aa-kicker">Aarna Infra Developers</div>
             <h2>Real estate services in Hyderabad.</h2>
 

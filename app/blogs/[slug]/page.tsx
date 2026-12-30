@@ -200,7 +200,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
 
           <div
             className="aa-story-img"
-            style={{ marginTop: 34, maxWidth: 960 }}
+            style={{ marginTop: 34, maxWidth: 896, marginInline: "auto" }}
           >
             <Image
               src={article.image}

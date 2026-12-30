@@ -58,7 +58,7 @@ export default function OpenPlotsKadthalPage() {
           alt: "Magadha residential plots near Maisigandi Temple in Kadthal",
           location: "Maisigandi, Kadthal · Srisailam Highway",
           extent: "32 Acres (435 Plots)",
-          plotSizes: "165 – 500 sq. yds.",
+          plotSizes: "167 – 500 sq. yds.",
           approvals: "Clubhouse & Shivoham Park",
           description:
             "32-acre gated plotted community beside Maisigandi Temple near Future City, featuring Shivoham Theme Park, grand clubhouse, all BT roads and 24/7 security.",
@@ -108,7 +108,7 @@ export default function OpenPlotsKadthalPage() {
         {
           question: "Which open plot projects does Aarna list in Kadthal?",
           answer:
-            "We showcase Magadha at Maisigandi (32 acres, 165–500 sq. yds.) and Srinivasam behind Kadthal Police Station (21 acres, 150–500 sq. yds.) along Srisailam Highway near Future City.",
+            "We showcase Magadha at Maisigandi (32 acres, 167–500 sq. yds.) and Srinivasam behind Kadthal Police Station (21 acres, 150–500 sq. yds.) along Srisailam Highway near Future City.",
         },
         {
           question: "How well connected is Kadthal to ORR and Airport?",
