@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 type InvestorVideo = {
   id: string;
@@ -10,6 +10,90 @@ type InvestorVideo = {
   role: string;
   location: string;
 };
+
+type YTPlayerInstance = {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  mute: () => void;
+  unMute: () => void;
+  isMuted: () => boolean;
+  seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
+  getCurrentTime: () => number;
+  getDuration: () => number;
+  getPlayerState: () => number;
+  destroy: () => void;
+};
+
+type YTNamespace = {
+  Player: new (
+    element: HTMLElement | string,
+    options: {
+      events?: {
+        onReady?: (event: { target: YTPlayerInstance }) => void;
+        onStateChange?: (event: {
+          data: number;
+          target: YTPlayerInstance;
+        }) => void;
+      };
+    }
+  ) => YTPlayerInstance;
+  PlayerState?: {
+    ENDED: number;
+    PLAYING: number;
+    PAUSED: number;
+    BUFFERING: number;
+  };
+};
+
+declare global {
+  interface Window {
+    YT?: YTNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let ytApiPromise: Promise<YTNamespace | null> | null = null;
+
+function loadYouTubeIframeApi(): Promise<YTNamespace | null> {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+
+  ytApiPromise = new Promise((resolve) => {
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]'
+    );
+    const previousReady = window.onYouTubeIframeAPIReady;
+
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previousReady === "function") {
+        previousReady();
+      }
+      resolve(window.YT ?? null);
+    };
+
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    }
+
+    window.setTimeout(() => {
+      if (window.YT?.Player) resolve(window.YT);
+    }, 4000);
+  });
+
+  return ytApiPromise;
+}
+
+function formatSeconds(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
 
 const INVESTOR_VIDEOS: InvestorVideo[] = [
   {
@@ -41,6 +125,284 @@ const INVESTOR_VIDEOS: InvestorVideo[] = [
     location: "Vijayawada, Andhra Pradesh",
   },
 ];
+
+function InPlaceVideoPlayer({
+  video,
+  onClose,
+}: {
+  video: InvestorVideo;
+  onClose: () => void;
+}) {
+  const playerDomId = useId().replace(/:/g, "");
+  const mountRef = useRef<HTMLDivElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const playerRef = useRef<YTPlayerInstance | null>(null);
+
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+  const [hasEnded, setHasEnded] = useState(false);
+  const [currentTime, setCurrentTime] = useState(video.start);
+  const [duration, setDuration] = useState(0);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    let disposed = false;
+    container.innerHTML = "";
+
+    const iframe = document.createElement("iframe");
+    iframe.id = `aarna-yt-${playerDomId}`;
+    iframe.title = `Investor testimonial by ${video.name}`;
+    iframe.className = "pointer-events-none h-full w-full border-0";
+    iframe.tabIndex = -1;
+    iframe.setAttribute(
+      "sandbox",
+      "allow-scripts allow-same-origin allow-presentation"
+    );
+    iframe.setAttribute(
+      "allow",
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    );
+
+    const params = new URLSearchParams({
+      enablejsapi: "1",
+      autoplay: "1",
+      controls: "0",
+      modestbranding: "1",
+      rel: "0",
+      playsinline: "1",
+      iv_load_policy: "3",
+      disablekb: "1",
+      fs: "0",
+      start: String(video.start),
+      origin: window.location.origin,
+    });
+    iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?${params.toString()}`;
+    container.appendChild(iframe);
+    iframeRef.current = iframe;
+
+    loadYouTubeIframeApi().then((YT) => {
+      if (disposed || !YT?.Player || !iframe.isConnected) return;
+
+      const player = new YT.Player(iframe, {
+        events: {
+          onReady: (event) => {
+            if (disposed) return;
+            setDuration(event.target.getDuration() || 0);
+            setIsMuted(Boolean(event.target.isMuted()));
+            event.target.playVideo();
+          },
+          onStateChange: (event) => {
+            if (disposed) return;
+            // 0 = ENDED, 1 = PLAYING, 2 = PAUSED, 3 = BUFFERING
+            if (event.data === 0) {
+              setIsPlaying(false);
+              setHasEnded(true);
+            } else if (event.data === 1 || event.data === 3) {
+              setIsPlaying(true);
+              setHasEnded(false);
+              const d = event.target.getDuration();
+              if (d) setDuration(d);
+            } else if (event.data === 2) {
+              setIsPlaying(false);
+            }
+          },
+        },
+      });
+      playerRef.current = player;
+    });
+
+    const timer = window.setInterval(() => {
+      const player = playerRef.current;
+      if (!player) return;
+      try {
+        const cur = player.getCurrentTime();
+        const dur = player.getDuration();
+        if (typeof cur === "number" && !Number.isNaN(cur)) setCurrentTime(cur);
+        if (typeof dur === "number" && dur > 0) setDuration(dur);
+      } catch {
+        // Ignore transient readiness errors while player initializes
+      }
+    }, 400);
+
+    return () => {
+      disposed = true;
+      window.clearInterval(timer);
+      try {
+        playerRef.current?.destroy();
+      } catch {
+        // Ignore cleanup errors
+      }
+      playerRef.current = null;
+      iframeRef.current = null;
+      container.innerHTML = "";
+    };
+  }, [playerDomId, video.id, video.start]);
+
+  const sendRawCommand = (func: string, args: unknown[] = []) => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "https://www.youtube-nocookie.com"
+    );
+  };
+
+  const togglePlayPause = () => {
+    if (hasEnded) {
+      setHasEnded(false);
+      setIsPlaying(true);
+      if (playerRef.current) {
+        playerRef.current.seekTo(video.start, true);
+        playerRef.current.playVideo();
+      } else {
+        sendRawCommand("seekTo", [video.start, true]);
+        sendRawCommand("playVideo");
+      }
+      return;
+    }
+
+    if (isPlaying) {
+      setIsPlaying(false);
+      if (playerRef.current) {
+        playerRef.current.pauseVideo();
+      } else {
+        sendRawCommand("pauseVideo");
+      }
+    } else {
+      setIsPlaying(true);
+      if (playerRef.current) {
+        playerRef.current.playVideo();
+      } else {
+        sendRawCommand("playVideo");
+      }
+    }
+  };
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (playerRef.current) {
+      if (nextMuted) playerRef.current.mute();
+      else playerRef.current.unMute();
+    } else {
+      sendRawCommand(nextMuted ? "mute" : "unMute");
+    }
+  };
+
+  const handleSeek = (nextTime: number) => {
+    setCurrentTime(nextTime);
+    setHasEnded(false);
+    if (playerRef.current) {
+      playerRef.current.seekTo(nextTime, true);
+    } else {
+      sendRawCommand("seekTo", [nextTime, true]);
+    }
+  };
+
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#1b221e]">
+      {/* Non-interactive sandboxed iframe container: blocks all clicks & redirects to YouTube */}
+      <div
+        ref={mountRef}
+        className="pointer-events-none h-full w-full select-none"
+      />
+
+      {/* Full-surface click shield to play/pause in place without touching YouTube links */}
+      <button
+        type="button"
+        onClick={togglePlayPause}
+        aria-label={
+          hasEnded
+            ? `Replay testimonial video by ${video.name}`
+            : isPlaying
+              ? `Pause testimonial video by ${video.name}`
+              : `Play testimonial video by ${video.name}`
+        }
+        className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-transparent focus:outline-none"
+      >
+        {(hasEnded || !isPlaying) && (
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/75 text-white shadow-lg ring-1 ring-white/25 transition hover:bg-[#751d32]">
+            {hasEnded ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 3v5h5" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-6 w-6" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            )}
+          </span>
+        )}
+      </button>
+
+      {/* Close button */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={`Close video by ${video.name}`}
+        className="absolute right-2 top-2 z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-black/75 text-sm font-bold text-white transition hover:bg-[#751d32]"
+      >
+        ×
+      </button>
+
+      {/* Custom in-place control bar */}
+      <div className="absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-2.5 pb-2 pt-4 text-white">
+        <button
+          type="button"
+          onClick={togglePlayPause}
+          aria-label={isPlaying ? "Pause video" : "Play video"}
+          className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 hover:bg-[#751d32]"
+        >
+          {isPlaying ? (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-3.5 w-3.5" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          )}
+        </button>
+
+        <input
+          type="range"
+          min={0}
+          max={Math.max(duration, 1)}
+          value={Math.min(currentTime, Math.max(duration, 1))}
+          onChange={(e) => handleSeek(Number(e.target.value))}
+          aria-label={`Seek testimonial video by ${video.name}`}
+          className="h-1 flex-1 cursor-pointer accent-[#aa8961]"
+        />
+
+        {duration > 0 && (
+          <span className="shrink-0 text-[10px] font-medium tabular-nums text-white/85">
+            {formatSeconds(currentTime)}/{formatSeconds(duration)}
+          </span>
+        )}
+
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={isMuted ? "Unmute video" : "Mute video"}
+          className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 hover:bg-[#751d32]"
+        >
+          {isMuted ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="m22 9-6 6m0-6 6 6" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function VideoStoriesSection() {
   const [playingKey, setPlayingKey] = useState<string | null>(null);
@@ -87,23 +449,10 @@ export default function VideoStoriesSection() {
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-[#1b221e]">
                   {isPlaying ? (
-                    <>
-                      <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&start=${video.start}`}
-                        title={`Investor testimonial by ${video.name}`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        className="h-full w-full border-0"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setPlayingKey(null)}
-                        aria-label={`Close video by ${video.name}`}
-                        className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/75 text-sm font-bold text-white transition hover:bg-[#751d32]"
-                      >
-                        ×
-                      </button>
-                    </>
+                    <InPlaceVideoPlayer
+                      video={video}
+                      onClose={() => setPlayingKey(null)}
+                    />
                   ) : (
                     <button
                       type="button"
