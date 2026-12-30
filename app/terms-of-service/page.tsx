@@ -49,7 +49,8 @@ const terms = [
     body: (
       <p>
         We aim to present useful information about real estate projects,
-        open plots, farm lands, apartments, villas and related services.
+        open plots, farm lands, apartments, villas, Commercial Properties and
+        related services.
         Project details, prices, sizes, availability, amenities,
         approvals, timelines and other specifications may change and
         should be independently verified before making a decision.

@@ -7,7 +7,7 @@ const pageUrl = "https://aarnainfradevelopers.com/projects";
 export const metadata: Metadata = {
   title: "Real Estate Projects Near Hyderabad",
   description:
-    "Browse Aarna Infra Developers projects near Hyderabad, including open plots in Shadnagar, Kadthal and Sadashivpet. Contact us to confirm current availability.",
+    "Browse Aarna Infra Developers projects near Hyderabad, including open plots, farmlands, villas, apartments & Commercial Properties across Shadnagar, Kadthal and Sadashivpet. Contact us to confirm current availability.",
   keywords: [
     "real estate projects near Hyderabad",
     "open plots near Hyderabad",

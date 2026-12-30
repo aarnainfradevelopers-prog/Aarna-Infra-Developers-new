@@ -6,10 +6,11 @@ import VideoStoriesSection from "./components/VideoStoriesSection";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Open Plots, Villas & Apartments in Hyderabad | Aarna Infra",
+    absolute:
+      "Open Plots, Farmlands, Villas, Apartments & Commercial Properties in Hyderabad | Aarna Infra",
   },
   description:
-    "Explore open plots, luxury villas, apartments and farmland near Hyderabad with Aarna Infra Developers. Compare projects in Shadnagar, Kadthal, Sadashivpet and Balanagar, and book a personalized site visit.",
+    "Explore open plots, farmlands, luxury villas, apartments & Commercial Properties near Hyderabad with Aarna Infra Developers. Compare projects in Shadnagar, Kadthal, Sadashivpet and Balanagar, and book a personalized site visit.",
   keywords: [
     "open plots for sale in hyderabad",
     "hmda approved plots hyderabad",
@@ -172,7 +173,7 @@ const corridorGuides = [
 const faqs = [
   {
     q: "Which real estate categories can I compare on Aarna Infra Developers?",
-    a: "You can browse four dedicated property categories across our platform: Open Plots (/openplots), Villas & Houses (/villas-houses), Apartments (/apartments), and Managed Farmlands (/farmlands) spanning Hyderabad's emerging corridors.",
+    a: "You can browse our property categories across our platform: Open Plots (/openplots), Villas & Houses (/villas-houses), Apartments (/apartments), Managed Farmlands (/farmlands), and Commercial Properties spanning Hyderabad's emerging corridors.",
   },
   {
     q: "Who leads Aarna Infra Developers and where is the office located?",
@@ -429,9 +430,10 @@ export default function Home() {
               </p>
               <p>
                 Explore residential and commercial open plots, luxury villas,
-                modern apartments and managed farmland across Shadnagar, Kadthal
-                near Future City, Sadashivpet, Balanagar and Kokapet with
-                transparent guidance from Aarna Infra Developers.
+                modern apartments, managed farmland &amp; Commercial Properties
+                across Shadnagar, Kadthal near Future City, Sadashivpet,
+                Balanagar and Kokapet with transparent guidance from Aarna Infra
+                Developers.
               </p>
               <div className="aa-actions">
                 <Link className="aa-btn" href="/projects">

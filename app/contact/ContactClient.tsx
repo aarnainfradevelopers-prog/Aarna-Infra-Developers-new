@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "What property types does Aarna Infra Developers offer?",
-    a: "We list open plots, villas, apartments and farmland options across Hyderabad and nearby areas including Shadnagar, Kadthal, Kothur, Kollur, Mokila, Tellapur and Madhapur. Project availability changes, so contact our team to confirm current options.",
+    a: "We list open plots, villas, apartments, farmland & Commercial Properties across Hyderabad and nearby areas including Shadnagar, Kadthal, Kothur, Kollur, Mokila, Tellapur and Madhapur. Project availability changes, so contact our team to confirm current options.",
   },
   {
     q: "Do you support NRI buyers?",
@@ -511,11 +511,12 @@ export default function ContactClient() {
             <div className="mt-5 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 If you are looking for residential open plots, villas,
-                apartments or farmland in Hyderabad and nearby areas, our team
-                is here to help. Aarna Infra Developers works with buyers to
-                share project details, coordinate site visits and guide the
-                property search — whether you are a first-time buyer, an
-                investor, or an NRI exploring options remotely.
+                apartments, farmland or Commercial Properties in Hyderabad and
+                nearby areas, our team is here to help. Aarna Infra Developers
+                works with buyers to share project details, coordinate site
+                visits and guide the property search — whether you are a
+                first-time buyer, an investor, or an NRI exploring options
+                remotely.
               </p>
 
               <p>

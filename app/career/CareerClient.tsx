@@ -617,7 +617,7 @@ export default function CareerClient() {
     url: siteUrl,
     logo: `${siteUrl}/assets/img/Logo.jpg`,
     description:
-      "Real estate company in Hyderabad offering residential plots, villas, apartments and farmland.",
+      "Real estate company in Hyderabad offering residential plots, villas, apartments, farmland & Commercial Properties.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "101, Road No. 10, Kakatiya Hills, Guttala_Begumpet, Jayakesav Avenue, Madhapur",
@@ -761,7 +761,7 @@ export default function CareerClient() {
               Explore real estate career opportunities in Hyderabad — sales,
               marketing, site coordination, channel partnerships and support.
               Grow with a fast-moving team working on open plots, villas,
-              apartments and farmland projects.
+              apartments, farmland &amp; Commercial Properties projects.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -1043,12 +1043,13 @@ export default function CareerClient() {
             <div className="mt-5 space-y-6 text-base leading-8 text-[#5D554F]">
               <p>
                 Aarna Infra Developers is a Hyderabad-based real estate
-                company working on open plots, villas, apartments and farmland
-                projects across the city and nearby growth corridors. As we
-                grow, we&apos;re looking for talented people who want to build
-                a career in real estate — whether you&apos;re an experienced
-                sales professional, a creative marketer, or a fresher eager to
-                learn the industry from the ground up.
+                company working on open plots, villas, apartments, farmland
+                &amp; Commercial Properties projects across the city and nearby
+                growth corridors. As we grow, we&apos;re looking for talented
+                people who want to build a career in real estate — whether
+                you&apos;re an experienced sales professional, a creative
+                marketer, or a fresher eager to learn the industry from the
+                ground up.
               </p>
 
               <p>

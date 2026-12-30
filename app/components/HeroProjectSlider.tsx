@@ -138,40 +138,46 @@ export default function HeroProjectSlider() {
           ))}
         </div>
 
-        {/* Floating slide badge */}
-        <Link
-          href={currentSlide.href}
-          className="absolute bottom-4 left-4 z-10 inline-flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border border-white/25 bg-[#28332d]/90 px-3.5 py-1.5 text-[11px] font-bold tracking-wide !text-white backdrop-blur-md transition hover:bg-[#405448]"
-        >
-          <span className="h-2 w-2 rounded-full bg-[#E6C98A]" />
-          <span className="!text-white">{currentSlide.name}</span>
-          <span className="!text-white/80">· {currentSlide.location}</span>
-        </Link>
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex items-end justify-between gap-3">
+          {/* Floating slide badge */}
+          <Link
+            href={currentSlide.href}
+            className="pointer-events-auto inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#E6C98A]/65 bg-[#18211C]/95 px-3.5 py-1.5 text-xs tracking-wide !text-white shadow-xl ring-1 ring-black/25 backdrop-blur-md transition hover:border-[#F3D792] hover:bg-[#24322A] sm:text-[13px]"
+          >
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#F3D792] shadow-[0_0_8px_rgba(243,215,146,0.75)]" />
+            <span className="font-extrabold !text-[#F3D792]">
+              {currentSlide.name}
+            </span>
+            <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-semibold !text-white">
+              {currentSlide.location}
+            </span>
+          </Link>
 
-        {/* Slide progress dots */}
-        <div
-          className="absolute bottom-4 right-4 z-10 hidden items-center gap-1.5 rounded-full bg-[#28332d]/70 px-2.5 py-1.5 backdrop-blur-md sm:flex"
-          role="tablist"
-          aria-label="Hero project slides"
-        >
-          {HERO_SLIDES.map((slide, index) => (
-            <button
-              key={slide.name}
-              type="button"
-              role="tab"
-              aria-selected={index === activeIndex}
-              aria-label={`Show ${slide.name}`}
-              onClick={() => {
-                setInstantReset(false);
-                setTrackIndex(index);
-              }}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === activeIndex
-                  ? "w-5 bg-[#E6C98A]"
-                  : "w-2 bg-white/55 hover:bg-white"
-              }`}
-            />
-          ))}
+          {/* Slide progress dots */}
+          <div
+            className="pointer-events-auto hidden shrink-0 items-center gap-1.5 rounded-full bg-[#28332d]/70 px-2.5 py-1.5 backdrop-blur-md sm:flex"
+            role="tablist"
+            aria-label="Hero project slides"
+          >
+            {HERO_SLIDES.map((slide, index) => (
+              <button
+                key={slide.name}
+                type="button"
+                role="tab"
+                aria-selected={index === activeIndex}
+                aria-label={`Show ${slide.name}`}
+                onClick={() => {
+                  setInstantReset(false);
+                  setTrackIndex(index);
+                }}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === activeIndex
+                    ? "w-5 bg-[#E6C98A]"
+                    : "w-2 bg-white/55 hover:bg-white"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

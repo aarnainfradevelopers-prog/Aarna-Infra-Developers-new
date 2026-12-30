@@ -33,6 +33,8 @@ const BUSINESS_TYPES = [
   "Proprietorship",
 ];
 
+const RERA_STATUSES = ["Available", "Not Available", "Under the Process"];
+
 const HIGHLIGHTS = [
   { value: "15+ Projects", label: "To Promote" },
   { value: "24–48 Hrs", label: "Review Time" },
@@ -51,7 +53,7 @@ const BENEFITS = [
     icon: "⌂",
     title: "Premium Project Portfolio",
     description:
-      "Access to 15+ listed projects across open plots, villas, apartments and farmland in Hyderabad, Shadnagar, Kadthal, Kollur, Mokila and more.",
+      "Access to 15+ listed projects across open plots, villas, apartments, farmland & Commercial Properties in Hyderabad, Shadnagar, Kadthal, Kollur, Mokila and more.",
   },
   {
     icon: "☎",
@@ -134,7 +136,7 @@ const FAQS = [
   },
   {
     q: "Which projects can channel partners promote?",
-    a: "Registered channel partners can promote our listed projects, including open plots in Shadnagar, Kadthal, Sadashivpet, Jadcherla and Kothur, plus villas, apartments and farmland projects where available. Project availability is shared during onboarding and updated as new projects are added.",
+    a: "Registered channel partners can promote our listed projects, including open plots in Shadnagar, Kadthal, Sadashivpet, Jadcherla and Kothur, plus villas, apartments, farmland & Commercial Properties projects where available. Project availability is shared during onboarding and updated as new projects are added.",
   },
   {
     q: "How do partner payouts or commissions work?",
@@ -171,15 +173,15 @@ export default function ChannelPartnerClient() {
     panNumber: string;
     aadhaarNumber: string;
     businessType: string;
+    reraStatus: string;
     reraNumber: string;
     registeredAddress: string;
-    referredBy: string;
   };
 
   type PopupFields = { name: string; email: string; phone: string; message: string };
   const emptyRegistration: RegistrationFields = {
     fullName: "", companyName: "", email: "", phone: "", panNumber: "",
-    aadhaarNumber: "", businessType: "", reraNumber: "", registeredAddress: "", referredBy: "",
+    aadhaarNumber: "", businessType: "", reraStatus: "", reraNumber: "", registeredAddress: "",
   };
   const emptyPopup: PopupFields = { name: "", email: "", phone: "", message: "" };
   const [fields, setFields] = useState<RegistrationFields>(emptyRegistration);
@@ -192,8 +194,7 @@ export default function ChannelPartnerClient() {
   const [callbackFields, setCallbackFields] = useState<PopupFields>({ ...emptyPopup });
   const [enquiryFields, setEnquiryFields] = useState<PopupFields>({ ...emptyPopup });
   const [project, setProject] = useState("");
-  const labelClass = "mb-2 block text-sm font-semibold text-[#292321]";
-  const inputClass = "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#292321] outline-none transition placeholder:text-[#292321]/40 focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10";
+  const inputClass = "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#292321] outline-none transition placeholder:text-[#292321]/55 focus:border-[#780202] focus:ring-2 focus:ring-[#780202]/10";
 
   function updateField<K extends keyof RegistrationFields>(key: K, value: RegistrationFields[K]) {
     setFields((old) => ({ ...old, [key]: value }));
@@ -202,7 +203,7 @@ export default function ChannelPartnerClient() {
   function normalizeValue(key: "phone" | "panNumber" | "aadhaarNumber" | "reraNumber", value: string) {
     if (key === "phone") return value.replace(/\D/g, "").slice(0, 10);
     if (key === "aadhaarNumber") return value.replace(/\D/g, "").slice(0, 12);
-    return value.toUpperCase().replace(/\s/g, "").slice(0, key === "panNumber" ? 10 : 11);
+    return value.toUpperCase().replace(/\s/g, "").slice(0, key === "panNumber" ? 10 : 24);
   }
 
   function submitRegistration(event: React.FormEvent<HTMLFormElement>) {
@@ -220,9 +221,9 @@ export default function ChannelPartnerClient() {
       `Email: ${fields.email}`,
       `Phone: ${fields.phone}`,
       `Business Type: ${fields.businessType}`,
+      `RERA Status: ${fields.reraStatus || "Not provided"}`,
       `RERA Number: ${fields.reraNumber || "Not provided"}`,
       `Registered Address: ${fields.registeredAddress}`,
-      `Referred By: ${fields.referredBy || "Not provided"}`,
       "", "PAN and Aadhaar numbers are not included in this WhatsApp message for privacy.",
     ].join("\n");
     const url = `https://wa.me/919959354255?text=${encodeURIComponent(whatsappMessage)}`;
@@ -235,7 +236,7 @@ export default function ChannelPartnerClient() {
 
 
   
-  const required = <span className="text-red-600"> *</span>;
+  
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -365,8 +366,9 @@ export default function ChannelPartnerClient() {
             <p className="mt-6 max-w-2xl text-base leading-8 text-[#5D554F] sm:text-lg">
               Join Aarna Infra Developers as a channel partner and explore
               opportunities to promote premium real estate projects in
-              Hyderabad — including open plots, villas, apartments and
-              farmland across Shadnagar, Kadthal, Kollur, Mokila and beyond.
+              Hyderabad — including open plots, villas, apartments, farmland
+              &amp; Commercial Properties across Shadnagar, Kadthal, Kollur,
+              Mokila and beyond.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -578,64 +580,56 @@ export default function ChannelPartnerClient() {
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className={labelClass} htmlFor="fullName">
-                      Full Name{required}
-                    </label>
                     <input
                       className={inputClass}
                       id="fullName"
                       name="fullName"
+                      aria-label="Full Name"
                       autoComplete="name"
                       required
                       value={fields.fullName}
                       onChange={(e) => updateField("fullName", e.target.value)}
-                      placeholder="Enter your full name"
+                      placeholder="Full Name *"
                     />
                   </div>
 
                   <div>
-                    <label className={labelClass} htmlFor="companyName">
-                      Company Name{required}
-                    </label>
                     <input
                       className={inputClass}
                       id="companyName"
                       name="companyName"
+                      aria-label="Company Name"
                       autoComplete="organization"
                       required
                       value={fields.companyName}
                       onChange={(e) =>
                         updateField("companyName", e.target.value)
                       }
-                      placeholder="Enter company name"
+                      placeholder="Company Name *"
                     />
                   </div>
 
                   <div>
-                    <label className={labelClass} htmlFor="email">
-                      Email Address{required}
-                    </label>
                     <input
                       className={inputClass}
                       id="email"
                       name="email"
+                      aria-label="Email Address"
                       type="email"
                       autoComplete="email"
                       required
                       value={fields.email}
                       onChange={(e) => updateField("email", e.target.value)}
-                      placeholder="you@example.com"
+                      placeholder="Email Address *"
                     />
                   </div>
 
                   <div>
-                    <label className={labelClass} htmlFor="phone">
-                      Phone Number{required}
-                    </label>
                     <input
                       className={inputClass}
                       id="phone"
                       name="phone"
+                      aria-label="Phone Number"
                       type="tel"
                       inputMode="numeric"
                       autoComplete="tel"
@@ -648,20 +642,16 @@ export default function ChannelPartnerClient() {
                           normalizeValue("phone", e.target.value)
                         )
                       }
-                      placeholder="10-digit mobile number"
+                      placeholder="Phone Number (10-digit) *"
                     />
                   </div>
 
-                 
-
                   <div>
-                    <label className={labelClass} htmlFor="aadhaarNumber">
-                      Aadhaar Number{required}
-                    </label>
                     <input
                       className={inputClass}
                       id="aadhaarNumber"
                       name="aadhaarNumber"
+                      aria-label="Aadhaar Number"
                       type="password"
                       inputMode="numeric"
                       autoComplete="off"
@@ -674,28 +664,23 @@ export default function ChannelPartnerClient() {
                           normalizeValue("aadhaarNumber", e.target.value)
                         )
                       }
-                      placeholder="XXXX XXXX XXXX"
+                      placeholder="Aadhaar Number * (verification only)"
                     />
-                    <p className="mt-1 text-xs text-[#857A70]">
-                      Used only for verification purposes.
-                    </p>
                   </div>
 
                   <div>
-                    <label className={labelClass} htmlFor="businessType">
-                      Type of Business{required}
-                    </label>
                     <select
                       className={inputClass}
                       id="businessType"
                       name="businessType"
+                      aria-label="Type of Business"
                       required
                       value={fields.businessType}
                       onChange={(e) =>
                         updateField("businessType", e.target.value)
                       }
                     >
-                      <option value="">Select type</option>
+                      <option value="">Type of Business *</option>
                       {BUSINESS_TYPES.map((type) => (
                         <option key={type} value={type}>
                           {type}
@@ -704,15 +689,12 @@ export default function ChannelPartnerClient() {
                     </select>
                   </div>
 
-
                   <div className="sm:col-span-2">
-                    <label className={labelClass} htmlFor="registeredAddress">
-                      Registered Address{required}
-                    </label>
                     <textarea
                       className={inputClass}
                       id="registeredAddress"
                       name="registeredAddress"
+                      aria-label="Registered Address"
                       rows={3}
                       autoComplete="street-address"
                       required
@@ -720,23 +702,58 @@ export default function ChannelPartnerClient() {
                       onChange={(e) =>
                         updateField("registeredAddress", e.target.value)
                       }
-                      placeholder="Enter your complete registered address"
+                      placeholder="Registered Address *"
                     />
                   </div>
 
-                  <div className="sm:col-span-2">
-                    <label className={labelClass} htmlFor="referredBy">
-                      Referred By (Optional)
-                    </label>
+                  <div>
+                    <select
+                      className={inputClass}
+                      id="reraStatus"
+                      name="reraStatus"
+                      aria-label="RERA Number Status"
+                      required
+                      value={fields.reraStatus}
+                      onChange={(e) => {
+                        const status = e.target.value;
+                        updateField("reraStatus", status);
+                        if (status !== "Available") {
+                          updateField("reraNumber", "");
+                        }
+                      }}
+                    >
+                      <option value="" disabled hidden>
+                        RERA Number Status *
+                      </option>
+                      {RERA_STATUSES.map((status) => (
+                        <option key={status} value={status}>
+                          {status}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
                     <input
                       className={inputClass}
-                      id="referredBy"
-                      name="referredBy"
-                      value={fields.referredBy}
+                      id="reraNumber"
+                      name="reraNumber"
+                      aria-label="RERA Number"
+                      maxLength={24}
+                      required={fields.reraStatus === "Available"}
+                      disabled={fields.reraStatus === "Not Available"}
+                      value={fields.reraNumber}
                       onChange={(e) =>
-                        updateField("referredBy", e.target.value)
+                        updateField(
+                          "reraNumber",
+                          normalizeValue("reraNumber", e.target.value)
+                        )
                       }
-                      placeholder="Name of the person who referred you"
+                      placeholder={
+                        fields.reraStatus === "Available"
+                          ? "Enter RERA Number *"
+                          : "RERA Number (if Available)"
+                      }
                     />
                   </div>
                 </div>
@@ -898,19 +915,19 @@ export default function ChannelPartnerClient() {
 
               <p>
                 Aarna Infra Developers lists projects across open plots,
-                villas, apartments and farmland in and around Hyderabad.
-                Locations covered include Shadnagar, Kadthal, Sadashivpet,
-                Jadcherla, Kothur, Balanagar, Kollur, Mokila, Tellapur and
-                more. Channel partners benefit from a diverse project mix that
-                can be matched to different client budgets and lifestyle
-                preferences.
+                villas, apartments, farmland &amp; Commercial Properties in and
+                around Hyderabad. Locations covered include Shadnagar, Kadthal,
+                Sadashivpet, Jadcherla, Kothur, Balanagar, Kollur, Mokila,
+                Tellapur and more. Channel partners benefit from a diverse
+                project mix that can be matched to different client budgets and
+                lifestyle preferences.
               </p>
 
               <ul className="list-disc space-y-2 pl-6">
                 <li>
                   <strong>Diverse portfolio:</strong> Open plots, villas,
-                  apartments and farmland options across multiple price points
-                  and locations.
+                  apartments, farmland &amp; Commercial Properties options across
+                  multiple price points and locations.
                 </li>
                 <li>
                   <strong>Transparent terms:</strong> Partner terms shared in
@@ -982,12 +999,12 @@ export default function ChannelPartnerClient() {
               <p>
                 Channel partners can promote open plot projects like Yuva
                 Park, Magadha, Golden City, Golden Terra, Golden Valley and
-                Green Meadows, along with villas, apartments and farmland
-                projects where available. New projects are added as they
-                launch, and project-specific availability is confirmed during
-                onboarding. Partners should always share current project
-                information and direct clients to our team for verification
-                before any booking decision.
+                Green Meadows, along with villas, apartments, farmland &amp;
+                Commercial Properties projects where available. New projects are
+                added as they launch, and project-specific availability is
+                confirmed during onboarding. Partners should always share
+                current project information and direct clients to our team for
+                verification before any booking decision.
               </p>
 
               <h3 className="pt-4 text-xl font-bold text-[#292321] sm:text-2xl">

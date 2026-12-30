@@ -166,7 +166,7 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       name: "Aarna Infra Developers",
       description:
-        "Real estate company in Hyderabad offering premium villas, gated community homes, independent houses, apartments, open plots and farmland options.",
+        "Real estate company in Hyderabad offering premium villas, gated community homes, independent houses, apartments, open plots, farmland & Commercial Properties options.",
       url: siteUrl,
       logo: {
         "@type": "ImageObject",

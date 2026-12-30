@@ -8,7 +8,7 @@ const canonicalUrl = `${siteUrl}/openplots`;
 export const metadata: Metadata = {
   title: "Open Plots for Sale Near Hyderabad",
   description:
-    "Explore premium real estate projects in Hyderabad by Aarna Infra Developers. Open plots, luxury apartments, farm lands, and villas in prime locations including Shadnagar, Attapur, Kokapet, and more.",
+    "Explore premium real estate projects in Hyderabad by Aarna Infra Developers. Open plots, luxury apartments, farm lands, villas & Commercial Properties in prime locations including Shadnagar, Attapur, Kokapet, and more.",
   keywords: [
     "real estate projects Hyderabad",
     "residential plots Hyderabad",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Real Estate Projects in Hyderabad | Aarna Infra Developers",
     description:
-      "Explore premium open plots, luxury apartments, farm lands, and villas in prime Hyderabad locations.",
+      "Explore premium open plots, luxury apartments, farm lands, villas & Commercial Properties in prime Hyderabad locations.",
     url: canonicalUrl,
     siteName: "Aarna Infra Developers",
     type: "website",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Real Estate Projects in Hyderabad | Aarna Infra Developers",
     description:
-      "Explore gated community plots, luxury apartments, farm lands, and premium villas in prime Hyderabad locations.",
+      "Explore gated community plots, luxury apartments, farm lands, premium villas & Commercial Properties in prime Hyderabad locations.",
     images: [`${siteUrl}/assets/img/Logo.jpg`],
     site: "@Aarnainfradev",
   },
@@ -78,7 +78,7 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       name: "Aarna Infra Developers",
       description:
-        "Real estate developer in Hyderabad offering premium residential plots, apartments, farm lands, and villas.",
+        "Real estate developer in Hyderabad offering premium residential plots, apartments, farm lands, villas & Commercial Properties.",
       url: siteUrl,
       logo: `${siteUrl}/assets/img/Logo.jpg`,
       image: `${siteUrl}/assets/img/Logo.jpg`,

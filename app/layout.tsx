@@ -11,12 +11,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aarnainfradevelopers.com"),
 
   title: {
-    default: "Open Plots, Villas & Apartments in Hyderabad | Aarna Infra",
+    default:
+      "Open Plots, Farmlands, Villas, Apartments & Commercial Properties in Hyderabad | Aarna Infra",
     template: "%s | Aarna Infra",
   },
 
   description:
-    "Buy HMDA & RERA approved open plots, villas, farmlands & apartments in Hyderabad. Aarna Infra Developers - 15+ years trusted real estate developer offering premium residential & investment properties near Shadnagar, Kadthal & major growth corridors. ✓ Clear Titles ✓ High ROI ✓ Prime Locations",
+    "Buy HMDA & RERA approved open plots, farmlands, villas, apartments & Commercial Properties in Hyderabad. Aarna Infra Developers - 15+ years trusted real estate developer offering premium residential & Commercial Properties near Shadnagar, Kadthal & major growth corridors. ✓ Clear Titles ✓ High ROI ✓ Prime Locations",
 
   keywords: [
     // Primary Keywords - High Volume
@@ -152,9 +153,10 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Open Plots, Villas & Apartments in Hyderabad | Aarna Infra",
+    title:
+      "Open Plots, Farmlands, Villas, Apartments & Commercial Properties in Hyderabad | Aarna Infra",
     description:
-      "Explore open plots, luxury villas, apartments and farmland near Hyderabad with Aarna Infra Developers.",
+      "Explore open plots, farmlands, luxury villas, apartments & Commercial Properties near Hyderabad with Aarna Infra Developers.",
     images: ["/img/Logo.jpg"],
     creator: "@aarnainfra",
     site: "@aarnainfra",
@@ -213,7 +215,7 @@ export default function RootLayout({
     "url": "https://aarnainfradevelopers.com",
     "logo": "https://aarnainfradevelopers.com/img/Logo.jpg",
     "image": "https://aarnainfradevelopers.com/img/Logo.jpg",
-    "description": "HMDA & RERA approved open plots, villas, farmlands & apartments in Hyderabad. 15+ years trusted real estate developer.",
+    "description": "HMDA & RERA approved open plots, farmlands, villas, apartments & Commercial Properties in Hyderabad. 15+ years trusted real estate developer.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "#101, Road No: 10, Jaya Kesav Avenue, Kakatiya Hills, Madhapur",

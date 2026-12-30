@@ -8,7 +8,7 @@ const pageUrl = `${siteUrl}/services`;
 export const metadata: Metadata = {
   title: "Real Estate Services in Hyderabad | Property Valuation & Documentation",
   description:
-    "Explore real estate services by Aarna Infra Developers. Property appraisal, documentation assistance, site visits, home loan coordination, NRI property services and maintenance support for plots, villas and apartments in Hyderabad.",
+    "Explore real estate services by Aarna Infra Developers. Property appraisal, documentation assistance, site visits, home loan coordination, NRI property services and maintenance support for plots, villas, apartments, farmlands & Commercial Properties in Hyderabad.",
   keywords: [
     "real estate services Hyderabad",
     "property valuation Hyderabad",
@@ -274,7 +274,7 @@ const seoFaqs = [
   },
   {
     q: "Can NRIs purchase property in India?",
-    a: "Yes. Non-Resident Indians (NRIs) can purchase residential or commercial properties in India under FEMA guidelines using funds remitted through banking channels or NRE/NRO/FCNR accounts, though agricultural land generally requires prior RBI permission.",
+    a: "Yes. Non-Resident Indians (NRIs) can purchase residential or Commercial Properties in India under FEMA guidelines using funds remitted through banking channels or NRE/NRO/FCNR accounts, though agricultural land generally requires prior RBI permission.",
   },
   {
     q: "What is an Encumbrance Certificate (EC)?",
@@ -328,10 +328,11 @@ export default function ServicesClient() {
                 around your search.
               </h1>
               <p>
-                Property appraisal, premium quality projects, customer support
-                and maintenance assistance from Aarna Infra Developers —
-                helping buyers across Hyderabad make informed property
-                decisions with clarity and confidence.
+                From property valuation and RERA-registered project access to
+                guided site visits, documentation coordination, and ongoing
+                maintenance support — Aarna Infra Developers helps buyers across
+                Hyderabad explore open plots, farmlands, villas, apartments
+                &amp; Commercial Properties with complete clarity.
               </p>
               <div className="aa-actions">
                 <Link className="aa-btn" href="/projects">
@@ -392,10 +393,11 @@ export default function ServicesClient() {
             </p>
             <p>
               Our services cover residential open plots, villas, independent
-              houses, apartments and farmland. Whether you are buying your
-              first plot, comparing villa options or exploring land for
-              long-term investment, our team can help coordinate information
-              and site visits so you can make decisions with a clearer picture.
+              houses, apartments, farmland &amp; Commercial Properties. Whether
+              you are buying your first plot, comparing villa options or
+              exploring land for long-term investment, our team can help
+              coordinate information and site visits so you can make decisions
+              with a clearer picture.
             </p>
             <div className="aa-values">
               <div>
@@ -632,10 +634,10 @@ export default function ServicesClient() {
 
             <p>
               Our property categories include residential open plots, villa
-              plots, gated-community plots, apartments, independent houses and
-              farmland. Each category has different documentation and approval
-              requirements, and we can help coordinate the information you need
-              to review.
+              plots, gated-community plots, apartments, independent houses,
+              farmland &amp; Commercial Properties. Each category has different
+              documentation and approval requirements, and we can help
+              coordinate the information you need to review.
             </p>
 
             <h3>Customer support throughout your property search</h3>

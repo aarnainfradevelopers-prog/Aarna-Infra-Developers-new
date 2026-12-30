@@ -382,10 +382,11 @@ export default function ProjectsClient() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-body sm:text-lg">
-              Explore open plots and residential real estate projects in
-              Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur, Balanagar and
-              Kokapet. Browse project details and contact Aarna Infra Developers to
-              enquire about availability, layouts and property specifications.
+              Explore open plots, farmlands, villas, apartments &amp; Commercial
+              Properties in Shadnagar, Kadthal, Sadashivpet, Jadcherla, Kothur,
+              Balanagar and Kokapet. Browse project details and contact Aarna
+              Infra Developers to enquire about availability, layouts and
+              property specifications.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">

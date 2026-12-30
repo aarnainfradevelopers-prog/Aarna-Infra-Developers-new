@@ -7,7 +7,7 @@ const siteUrl = "https://aarnainfradevelopers.com";
 export const metadata: Metadata = {
   title: { absolute: "About Aarna Infra Developers – Hyderabad Real Estate" },
   description:
-    "Discover Aarna Infra Developers, offering residential open plots, villas, apartments and farmland options in Hyderabad, Shadnagar, Kothur, Kadthal, Kollur, Mokila, Tellapur and nearby locations. Explore projects and arrange a site visit.",
+    "Discover Aarna Infra Developers, offering residential open plots, villas, apartments, farmland & Commercial Properties in Hyderabad, Shadnagar, Kothur, Kadthal, Kollur, Mokila, Tellapur and nearby locations. Explore projects and arrange a site visit.",
   keywords: [
     "Aarna Infra Developers",
     "real estate developers in Hyderabad",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     title:
       "About Aarna Infra Developers | Real Estate Company in Hyderabad",
     description:
-      "Learn about Aarna Infra Developers and explore residential plots, villas, apartments and farmland options in Hyderabad and nearby locations.",
+      "Learn about Aarna Infra Developers and explore residential plots, villas, apartments, farmland & Commercial Properties in Hyderabad and nearby locations.",
     url: `${siteUrl}/about`,
     siteName: "Aarna Infra Developers",
     type: "website",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title:
       "About Aarna Infra Developers | Real Estate Company in Hyderabad",
     description:
-      "Explore residential plots, villas, apartments and farmland options with Aarna Infra Developers.",
+      "Explore residential plots, villas, apartments, farmland & Commercial Properties with Aarna Infra Developers.",
     images: [`${siteUrl}/assets/img/Logo.jpg`],
   },
 };
@@ -84,7 +84,7 @@ const companyValues = [
     title: "About Our Company",
     image: "/img/about-hero.jpg",
     description:
-      "Aarna Infra Developers helps homebuyers and property seekers explore residential plots, villas, apartments, independent houses and farmland opportunities across Hyderabad and nearby growth corridors. We aim to make the property search process informative through project details, site visits and customer support, so buyers can compare options and make confident decisions.",
+      "Aarna Infra Developers helps homebuyers and property seekers explore residential plots, villas, apartments, independent houses, farmland & Commercial Properties across Hyderabad and nearby growth corridors. We aim to make the property search process informative through project details, site visits and customer support, so buyers can compare options and make confident decisions.",
     tag: "Our Foundation",
   },
   {
@@ -145,6 +145,12 @@ const services = [
       "View farmland opportunities and check land use and relevant documentation before buying agricultural property.",
     href: "/farmlands",
   },
+  {
+    title: "Commercial Properties",
+    description:
+      "Explore highway-facing Commercial Properties and investment plots along key Hyderabad growth corridors.",
+    href: "/projects",
+  },
 ];
 
 const whyChoose = [
@@ -166,7 +172,7 @@ const whyChoose = [
   {
     title: "Multiple Property Categories",
     description:
-      "From residential open plots and villa plots to apartments and farmland, you can explore different categories in one place.",
+      "From residential open plots and villa plots to apartments, farmland & Commercial Properties, you can explore different categories in one place.",
   },
   {
     title: "Prime Locations in Hyderabad",
@@ -261,7 +267,7 @@ const processSteps = [
 const faqs = [
   {
     q: "What types of properties does Aarna Infra Developers list?",
-    a: "Aarna Infra Developers lists residential open plots, villa plots, independent houses, apartments and farmland options across Hyderabad and nearby areas. Each category has different documentation and approval requirements, and buyers should review the specific details for the property they are considering.",
+    a: "Aarna Infra Developers lists residential open plots, villa plots, independent houses, apartments, farmland & Commercial Properties across Hyderabad and nearby areas. Each category has different documentation and approval requirements, and buyers should review the specific details for the property they are considering.",
   },
   {
     q: "Which locations do you cover in and around Hyderabad?",
@@ -300,7 +306,7 @@ export default function AboutPage() {
     name: "Aarna Infra Developers",
     url: `${siteUrl}/`,
     description:
-      "A real estate company offering residential plots, villas, apartments and farmland options in Hyderabad and nearby locations.",
+      "A real estate company offering residential plots, villas, apartments, farmland & Commercial Properties in Hyderabad and nearby locations.",
     logo: `${siteUrl}/assets/img/Logo.jpg`,
     image: `${siteUrl}/assets/img/Logo.jpg`,
     telephone: "+91-9959354255",
@@ -394,10 +400,10 @@ export default function AboutPage() {
               </h1>
               <p>
                 Aarna Infra Developers helps homebuyers and property seekers
-                explore residential plots, villas, apartments and farmland
-                options across Hyderabad and nearby growth corridors — with
-                clear information, site visits and customer support at every
-                step.
+                explore residential plots, villas, apartments, farmland &amp;
+                Commercial Properties across Hyderabad and nearby growth
+                corridors — with clear information, site visits and customer
+                support at every step.
               </p>
               <div className="aa-actions">
                 <Link className="aa-btn" href="/projects">
@@ -452,8 +458,9 @@ export default function AboutPage() {
               Aarna Infra Developers helps customers explore real estate
               opportunities in Hyderabad and surrounding areas. Our property
               categories include residential open plots, villas, independent
-              houses, apartments and farmland options, with projects listed
-              across both established and emerging growth corridors.
+              houses, apartments, farmland &amp; Commercial Properties, with
+              projects listed across both established and emerging growth
+              corridors.
             </p>
             <p>
               We aim to make the property search process easier through project
@@ -527,13 +534,19 @@ export default function AboutPage() {
               View all projects ↗
             </Link>
           </div>
-          <div className="aa-grid-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {services.map((service) => (
-              <Link className="aa-card" href={service.href} key={service.title}>
-                <span className="aa-label">Property category</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span className="aa-text-link">Explore ↗</span>
+              <Link
+                className="aa-card flex min-w-0 flex-col justify-between !p-5"
+                href={service.href}
+                key={service.title}
+              >
+                <div>
+                  <span className="aa-label">Property category</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+                <span className="aa-text-link mt-4">Explore ↗</span>
               </Link>
             ))}
           </div>
