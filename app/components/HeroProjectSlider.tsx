@@ -22,7 +22,7 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     name: "Magadha",
-    location: "Kadthal · Srisailam Highway",
+    location: "Kadthal · Near Future City, Srisailam Highway",
     image: "/assets/img/projects/openplots/Magadha-1.jpg",
     href: "/projects/Magadha",
     alt: "Magadha residential open plots in Kadthal near Future City",
@@ -141,11 +141,11 @@ export default function HeroProjectSlider() {
         {/* Floating slide badge */}
         <Link
           href={currentSlide.href}
-          className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#28332d]/80 px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-white backdrop-blur-md transition hover:bg-[#405448]"
+          className="absolute bottom-4 left-4 z-10 inline-flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border border-white/25 bg-[#28332d]/90 px-3.5 py-1.5 text-[11px] font-bold tracking-wide !text-white backdrop-blur-md transition hover:bg-[#405448]"
         >
           <span className="h-2 w-2 rounded-full bg-[#E6C98A]" />
-          <span>{currentSlide.name}</span>
-          <span className="text-white/75">· {currentSlide.location}</span>
+          <span className="!text-white">{currentSlide.name}</span>
+          <span className="!text-white/80">· {currentSlide.location}</span>
         </Link>
 
         {/* Slide progress dots */}

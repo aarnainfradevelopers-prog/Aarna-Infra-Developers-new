@@ -58,7 +58,7 @@ const projects = [
   },
   {
     name: "Srinivasam",
-    location: "Kadthal · Near Future City",
+    location: "Kadthal · Near Future City, Srisailam Highway",
     description:
       "Residential open plots near Future City on Srisailam Highway.",
     image: "/img/srinivasplot2.jpeg",
@@ -422,7 +422,7 @@ export default function Home() {
             <div className="aa-hero-copy">
               <div className="aa-kicker">Real estate in Hyderabad</div>
               <h1>
-                Premium Open Plots, Farmlands, Villas &amp; Apartments in Hyderabad
+                Premium Open Plots, Farmlands, Villas, Apartments &amp; Commercial Properties in Hyderabad
               </h1>
               <p className="mt-2 font-serif text-lg font-bold italic text-[#405448]">
                 Find your place. Build your future.

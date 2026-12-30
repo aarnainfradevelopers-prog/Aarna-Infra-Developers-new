@@ -430,7 +430,7 @@ export default function ProjectsClient() {
             {filteredProjects.map((project, index) => {
               const card = (
                 <article
-                  className={`royal-card group flex h-full flex-col overflow-hidden bg-white ${
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl ${
                     project.sold ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
@@ -556,7 +556,10 @@ export default function ProjectsClient() {
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {locations.map((location) => (
-              <article key={location.name} className="royal-card p-6">
+              <article
+                key={location.name}
+                className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition hover:border-[#780202]/30 hover:shadow-md"
+              >
                 <span className="inline-block rounded-full border border-forest-border bg-forest-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest">
                   {location.type}
                 </span>
