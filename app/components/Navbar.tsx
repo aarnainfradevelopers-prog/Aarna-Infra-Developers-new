@@ -3,16 +3,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
 const PHONE = "+919959354255";
+
+const projectCategories = [
+  { label: "All Projects", href: "/projects#projects" },
+  { label: "Open Plots", href: "/projects?category=open-plots#projects" },
+  { label: "Villas & Houses", href: "/projects?category=villas-houses#projects" },
+  { label: "Apartments", href: "/projects?category=apartments#projects" },
+  { label: "Farm Lands", href: "/projects?category=farm-lands#projects" },
+];
 
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Properties", href: "/projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Channel Partner", href: "/channel-partner" },
   { label: "Careers", href: "/career" },
   { label: "Blogs", href: "/blogs" },
@@ -22,6 +30,9 @@ const navItems = [
 export default function Navbar() {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [projectsMenuOpen, setProjectsMenuOpen] = useState(false);
+  const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
+  const projectsDropdownRef = useRef<HTMLDivElement | null>(null);
   const mobileOpen = openPath === pathname;
   const setMobileOpen = (value: boolean | ((prev: boolean) => boolean)) => {
     setOpenPath((prevOpenPath) => {
@@ -40,13 +51,27 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenPath(null);
+      if (event.key === "Escape") {
+        setOpenPath(null);
+        setProjectsMenuOpen(false);
+      }
+    };
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        projectsDropdownRef.current &&
+        !projectsDropdownRef.current.contains(event.target as Node)
+      ) {
+        setProjectsMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen]);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, []);
 
   const isActive = (href: string) =>
     href === "/"
@@ -94,17 +119,73 @@ export default function Navbar() {
 
           {/* Desktop navigation */}
           <div className="hidden items-center gap-4 xl:flex 2xl:gap-5">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-[13px] font-semibold whitespace-nowrap tracking-[0.02em] transition-colors hover:text-bronze ${
-                  isActive(item.href) ? "text-bronze" : "text-ink"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.label === "Projects" ? (
+                <div
+                  key={item.href}
+                  ref={projectsDropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setProjectsMenuOpen(true)}
+                  onMouseLeave={() => setProjectsMenuOpen(false)}
+                >
+                  <div className="inline-flex items-center gap-1">
+                    <Link
+                      href={item.href}
+                      onClick={() => setProjectsMenuOpen(false)}
+                      className={`text-[13px] font-semibold whitespace-nowrap tracking-[0.02em] transition-colors hover:text-bronze ${
+                        isActive(item.href) ? "text-bronze" : "text-ink"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-expanded={projectsMenuOpen}
+                      aria-haspopup="true"
+                      aria-label="Filter projects by category"
+                      onClick={() => setProjectsMenuOpen((prev) => !prev)}
+                      className={`inline-flex cursor-pointer items-center justify-center rounded p-0.5 transition-colors hover:text-bronze ${
+                        isActive(item.href) ? "text-bronze" : "text-ink"
+                      }`}
+                    >
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          projectsMenuOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {projectsMenuOpen && (
+                    <div className="absolute left-0 top-full z-50 w-52 pt-2">
+                      <div className="rounded-xl border border-line bg-paper p-1.5 shadow-lg">
+                        {projectCategories.map((cat) => (
+                          <Link
+                            key={cat.label}
+                            href={cat.href}
+                            onClick={() => setProjectsMenuOpen(false)}
+                            className="block rounded-lg px-3 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-sage/60 hover:text-olive-dark"
+                          >
+                            {cat.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-[13px] font-semibold whitespace-nowrap tracking-[0.02em] transition-colors hover:text-bronze ${
+                    isActive(item.href) ? "text-bronze" : "text-ink"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
 
           {/* Desktop CTA button */}
@@ -149,20 +230,71 @@ export default function Navbar() {
             className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-paper shadow-elevated xl:hidden"
           >
             <nav className="px-5 py-3 sm:px-6" aria-label="Mobile navigation">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center justify-between border-b border-line/70 py-3.5 text-[15px] font-semibold transition-colors last:border-b-0 ${
-                    isActive(item.href) ? "text-bronze" : "text-ink"
-                  }`}
-                >
-                  {item.label}
-                  <span aria-hidden="true" className="text-bronze">
-                    →
-                  </span>
-                </Link>
-              ))}
+              {navItems.map((item) =>
+                item.label === "Projects" ? (
+                  <div
+                    key={item.href}
+                    className="border-b border-line/70 last:border-b-0"
+                  >
+                    <div className="flex items-center justify-between">
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpenPath(null)}
+                        className={`flex-1 py-3.5 text-[15px] font-semibold transition-colors ${
+                          isActive(item.href) ? "text-bronze" : "text-ink"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={mobileProjectsOpen}
+                        aria-label="Toggle project categories"
+                        onClick={() => setMobileProjectsOpen((prev) => !prev)}
+                        className="flex h-10 w-10 items-center justify-center text-bronze"
+                      >
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            mobileProjectsOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    {mobileProjectsOpen && (
+                      <div className="space-y-1 pb-3 pl-3">
+                        {projectCategories.map((cat) => (
+                          <Link
+                            key={cat.label}
+                            href={cat.href}
+                            onClick={() => {
+                              setMobileProjectsOpen(false);
+                              setOpenPath(null);
+                            }}
+                            className="block rounded-lg px-3 py-2 text-[13.5px] font-medium text-ink/85 hover:bg-sage/60 hover:text-olive-dark"
+                          >
+                            {cat.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpenPath(null)}
+                    className={`flex items-center justify-between border-b border-line/70 py-3.5 text-[15px] font-semibold transition-colors last:border-b-0 ${
+                      isActive(item.href) ? "text-bronze" : "text-ink"
+                    }`}
+                  >
+                    {item.label}
+                    <span aria-hidden="true" className="text-bronze">
+                      →
+                    </span>
+                  </Link>
+                )
+              )}
 
               <div className="grid gap-3 py-4">
                 <Link

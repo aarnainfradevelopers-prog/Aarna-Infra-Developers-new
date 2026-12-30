@@ -221,18 +221,23 @@ export default function GoldenFarmPage() {
 
           <div className="relative">
             <div className="absolute -inset-3 rounded-3xl bg-[#F4ECDD] blur-xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-3 shadow-2xl">
-              <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#F9F6EF] via-[#FDFCF9] to-[#F4ECDD] p-8 text-center sm:min-h-[440px]">
-                <div>
-                  <span className="text-6xl">🌳</span>
-                  <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#780202]">
-                    Managed Plantation Project
+            <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white p-2 shadow-2xl">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#f5f1e9]">
+                <img
+                  src="/img/sanjeevani-golden-farm/site-3.jpg"
+                  alt="Sanjeevani Golden Farm managed plantation and rock art landscape at Kallepally, Balanagar"
+                  className="h-full w-full object-cover"
+                  fetchPriority="high"
+                />
+                <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-[#28332d]/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                  Site Photo · Dec 2026
+                </span>
+                <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/20 bg-black/60 p-4 text-white backdrop-blur-md">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E6C98A]">
+                    Sanjeevani Golden Farm
                   </p>
-                  <h2 className="mt-3 text-3xl font-black text-[#292321] sm:text-4xl">
-                    Golden Farm
-                  </h2>
-                  <p className="mt-3 text-[#5D554F]">
-                    Kallepally · Balanagar · Near Shadnagar
+                  <p className="mt-1 text-sm font-semibold text-white/95">
+                    Kallepally · Balanagar · Near Shadnagar RRR
                   </p>
                 </div>
               </div>
@@ -311,6 +316,54 @@ export default function GoldenFarmPage() {
                 {value}
               </span>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SITE PHOTO GALLERY */}
+      <section className="mx-auto max-w-7xl px-5 pb-5 sm:px-8 sm:pb-6 lg:px-12">
+        <div className="mb-4">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
+            Actual Site Photographs
+          </p>
+          <h2 className="mt-2 text-2xl font-black text-[#292321] sm:text-3xl">
+            Sanjeevani Golden Farm Site Gallery
+          </h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              src: "/img/sanjeevani-golden-farm/site-1.jpg",
+              alt: "Sanjeevani Golden Farm plantation rows, drip lines, and decorative rock artwork",
+              caption: "Plantation plots with drip irrigation & rock art",
+            },
+            {
+              src: "/img/sanjeevani-golden-farm/site-2.jpg",
+              alt: "Sanjeevani Golden Farm planted saplings, drip lines, and painted boulder landmark",
+              caption: "Sapling blocks & landscaped rock installation",
+            },
+            {
+              src: "/img/sanjeevani-golden-farm/site-3.jpg",
+              alt: "Sanjeevani Golden Farm irrigation water valve setup, plantations, and lion-mouse rock art",
+              caption: "Water supply points, compound wall & themed rock art",
+            },
+          ].map((photo) => (
+            <figure
+              key={photo.src}
+              className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm"
+            >
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#f5f1e9]">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                />
+              </div>
+              <figcaption className="px-4 py-3 text-xs font-semibold text-[#5D554F]">
+                {photo.caption}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>

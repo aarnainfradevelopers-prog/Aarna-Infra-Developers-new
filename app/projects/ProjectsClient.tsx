@@ -1,24 +1,85 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Camera, Layers } from "lucide-react";
 import { projectFaqs } from "./projectFaqs";
 
-const projects = [
+type ProjectCategory =
+  | "Open Plots"
+  | "Villas & Houses"
+  | "Apartments"
+  | "Farm Lands";
+
+type ProjectItem = {
+  name: string;
+  category: ProjectCategory;
+  image: string;
+  imageClass?: string;
+  alt: string;
+  location: string;
+  spec: string;
+  sold: boolean;
+  href: string;
+  mediaType: "photo" | "render";
+  mediaLabel: string;
+};
+
+const CATEGORY_TABS: readonly ("All" | ProjectCategory)[] = [
+  "All",
+  "Open Plots",
+  "Villas & Houses",
+  "Apartments",
+  "Farm Lands",
+];
+
+const CATEGORY_SLUG_MAP: Record<string, "All" | ProjectCategory> = {
+  all: "All",
+  "open-plots": "Open Plots",
+  "villas-houses": "Villas & Houses",
+  apartments: "Apartments",
+  "farm-lands": "Farm Lands",
+};
+
+function CategoryQuerySync({
+  onSelectCategory,
+}: {
+  onSelectCategory: (category: "All" | ProjectCategory) => void;
+}) {
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+
+  useEffect(() => {
+    if (!categoryParam) {
+      onSelectCategory("All");
+      return;
+    }
+    const mapped = CATEGORY_SLUG_MAP[categoryParam.toLowerCase()];
+    if (mapped) {
+      onSelectCategory(mapped);
+    }
+  }, [categoryParam, onSelectCategory]);
+
+  return null;
+}
+
+const projects: ProjectItem[] = [
   {
     name: "Yuva Park",
+    category: "Open Plots",
     image: "/img/projects/Yuva%20Park.jpg",
     alt: "Yuva Park open plots near NRSC Shadnagar",
     location: "Near NRSC & Shadnagar",
     spec: "20 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
-    mediaType: "render" as const,
+    mediaType: "render",
     mediaLabel: "Architectural Render",
   },
   {
     name: "Magadha",
+    category: "Open Plots",
     image: "/img/projects/Magadha.jpg",
     imageClass: "object-top",
     alt: "Magadha open plots near Maisigandi Temple Kadthal",
@@ -26,66 +87,72 @@ const projects = [
     spec: "32 Acres · 167–500 Sq. Yds.",
     sold: false,
     href: "/projects/Magadha",
-    mediaType: "render" as const,
+    mediaType: "render",
     mediaLabel: "Architectural Render",
   },
   {
     name: "Karthikeya Green County",
+    category: "Open Plots",
     image: "/img/projects/Karthikeya.jpg",
     alt: "Karthikeya Green County plots near Jadcherla",
     location: "Beside Bangalore Highway, Jadcherla",
     spec: "100 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
-    mediaType: "render" as const,
+    mediaType: "render",
     mediaLabel: "Architectural Render",
   },
   {
     name: "Golden City",
+    category: "Open Plots",
     image: "/img/golden-city/image-1.jpg",
     alt: "Golden City open plots near MRO Office Sadashivpet",
     location: "Near MRO Office, Sadashivpet",
     spec: "7 Acres · 150–500 Sq. Yds.",
     sold: false,
     href: "/projects/Golden-City",
-    mediaType: "photo" as const,
+    mediaType: "photo",
     mediaLabel: "Site Photo · Dec 2026",
   },
   {
     name: "Golden Terra",
+    category: "Open Plots",
     image: "/img/golden-terra/drone-2.jpg",
     alt: "Golden Terra open plots beside Shadnagar Tollgate",
     location: "Beside Shadnagar Tollgate, near RRR",
     spec: "15 Acres · 147–1200 Sq. Yds.",
     sold: false,
     href: "/projects/Golden-Terra",
-    mediaType: "photo" as const,
+    mediaType: "photo",
     mediaLabel: "Site Photo · Dec 2026",
   },
   {
     name: "Golden Valley",
+    category: "Open Plots",
     image: "/img/projects/Golden-Valley.jpg",
     alt: "Golden Valley plots near Microsoft Data Center Kothur",
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
     spec: "7 Acres · 150–500 Sq. Yds.",
     sold: true,
     href: "",
-    mediaType: "render" as const,
+    mediaType: "render",
     mediaLabel: "Architectural Render",
   },
   {
     name: "Green Meadows",
+    category: "Open Plots",
     image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",
     location: "Balanagar Town and beside RRR (Shadnagar)",
     spec: "60 Acres · 150–1000 Sq. Yds.",
     sold: false,
     href: "/projects/Green-Meadows",
-    mediaType: "photo" as const,
+    mediaType: "photo",
     mediaLabel: "Site Photo · Dec 2026",
   },
   {
     name: "Srinivasam",
+    category: "Open Plots",
     image: "/img/srinivasplot4.jpeg",
     imageClass: "object-top",
     alt: "Srinivasam open plots near Future City, Srisailam Highway",
@@ -93,19 +160,115 @@ const projects = [
     spec: "21 Acres · 150–500 Sq. Yds.",
     sold: false,
     href: "/projects/srinivasam-open-plots-kadthal",
-    mediaType: "photo" as const,
+    mediaType: "photo",
     mediaLabel: "Site Photo · Dec 2026",
   },
   {
+    name: "SLN Sundaram Palm Villas",
+    category: "Villas & Houses",
+    image: "/img/projects/SLN-Sundaram.jpg",
+    alt: "SLN Sundaram Palm Villas gated community in Padmavathi Nagar, Bonguluru",
+    location: "Padmavathi Nagar, Bonguluru · ORR Exit",
+    spec: "Gated Community Villas · Bonguluru",
+    sold: false,
+    href: "/projects/SLN-Sundaram-Palm-Villas",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
     name: "Fortune Sonthalia Sky Villas",
-    category: "Apartments & Villas",
+    category: "Apartments",
     image: "/img/skyvillasflat3.jpg",
     alt: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad",
-    location: "Fortune Sonthalia Sky Villas in Kokapet, Hyderabad.",
+    location: "Kokapet, Financial District Corridor, Hyderabad",
     spec: "5.2 Acres · 4 BHK · 6,333–7,333 Sq. Ft.",
     sold: false,
     href: "/projects/fortune-sonthalia-sky-villas",
-    mediaType: "render" as const,
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "Myscape Songs Of The Sun",
+    category: "Apartments",
+    image: "/img/projects/Myscape-Songs-Of-The-Sun.jpg",
+    alt: "Myscape Songs Of The Sun luxury apartments near Financial District, Kokapet",
+    location: "Kokapet · Near Financial District, Hyderabad",
+    spec: "6 Acres · 3 & 4 BHK · 2,900–3,300 Sq. Ft.",
+    sold: false,
+    href: "/projects/Myscape-Songs-Of-The-Sun",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "Prestige Spring Heights",
+    category: "Apartments",
+    image: "/img/projects/Prestige-Spring-Heights.jpg",
+    alt: "Prestige Spring Heights apartments in Budvel, Hyderabad",
+    location: "Budvel, Hyderabad",
+    spec: "10.59 Acres · 3 & 4 BHK Apartments",
+    sold: false,
+    href: "/projects/Prestige-Spring-Heights",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "The Prestige City",
+    category: "Apartments",
+    image: "/img/projects/The-Prestige-City.jpg",
+    alt: "The Prestige City integrated residential township in Rajendra Nagar, Hyderabad",
+    location: "Rajendra Nagar, Hyderabad",
+    spec: "Luxury Township · Apartments",
+    sold: false,
+    href: "/projects/The-Prestige-City",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "GNR's Vasavi Nirvana",
+    category: "Apartments",
+    image: "/img/projects/GNR-Vasavi.jpg",
+    alt: "GNR's Vasavi Nirvana residential apartments in Attapur, Hyderabad",
+    location: "Attapur, Hyderabad",
+    spec: "Residential Apartments · Attapur",
+    sold: true,
+    href: "",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "Godrej Madison Avenue",
+    category: "Apartments",
+    image: "/img/projects/Godrej-Madison-Avenue.jpg",
+    alt: "Godrej Madison Avenue luxury apartments in Kokapet, Hyderabad",
+    location: "Kokapet, Hyderabad",
+    spec: "Luxury Apartments · Kokapet",
+    sold: true,
+    href: "",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "Sanjeevani Golden Farm",
+    category: "Farm Lands",
+    image: "/img/projects/Golden-Farm.jpg",
+    alt: "Sanjeevani Golden Farm managed farmland at Kallepally, Balanagar near Shadnagar RRR",
+    location: "Kallepally, Balanagar · Near Shadnagar RRR & NH-44",
+    spec: "14.16 Acres · 242–605 Sq. Yds. (2–5 Guntas)",
+    sold: false,
+    href: "/projects/Golden-Farm",
+    mediaType: "render",
+    mediaLabel: "Architectural Render",
+  },
+  {
+    name: "Oxy Flora",
+    category: "Farm Lands",
+    image: "/img/projects/Oxy-Flora.jpg",
+    alt: "Oxy Flora managed farmland near Pharma City, Nednur, Srisailam Highway",
+    location: "Near Pharma City, Nednur, Srisailam Highway",
+    spec: "8.22 Acres (Phase 1) · 242–605 Sq. Yds.",
+    sold: false,
+    href: "/projects/Oxy-Flora",
+    mediaType: "render",
     mediaLabel: "Architectural Render",
   },
 ];
@@ -181,24 +344,43 @@ function ArrowIcon() {
 }
 
 export default function ProjectsClient() {
+  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
+    "All"
+  );
   const [activeFilter, setActiveFilter] = useState<
     "all" | "available" | "sold"
   >("all");
 
+  const handleCategoryFromQuery = useCallback(
+    (category: "All" | ProjectCategory) => {
+      setActiveCategory(category);
+      setActiveFilter("all");
+    },
+    []
+  );
+
+  const categoryScopedProjects = useMemo(() => {
+    if (activeCategory === "All") return projects;
+    return projects.filter((project) => project.category === activeCategory);
+  }, [activeCategory]);
+
   const filteredProjects = useMemo(() => {
     if (activeFilter === "available") {
-      return projects.filter((project) => !project.sold);
+      return categoryScopedProjects.filter((project) => !project.sold);
     }
 
     if (activeFilter === "sold") {
-      return projects.filter((project) => project.sold);
+      return categoryScopedProjects.filter((project) => project.sold);
     }
 
-    return projects;
-  }, [activeFilter]);
+    return categoryScopedProjects;
+  }, [activeFilter, categoryScopedProjects]);
 
   return (
     <div className="overflow-hidden bg-ivory text-ink">
+      <Suspense fallback={null}>
+        <CategoryQuerySync onSelectCategory={handleCategoryFromQuery} />
+      </Suspense>
       {/* HERO */}
       <section className="relative isolate overflow-hidden pt-6 sm:pt-5 lg:pt-6">
         <div className="absolute -right-24 top-10 -z-10 h-64 w-64 rounded-full border border-gold/25 sm:h-96 sm:w-96" />
@@ -391,18 +573,56 @@ export default function ProjectsClient() {
             </p>
           </div>
 
-          {/* Filters */}
-          <div className="mb-4 flex flex-wrap justify-center gap-2.5">
+          {/* Category Filters */}
+          <div
+            className="mb-3 flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Filter projects by property category"
+          >
+            {CATEGORY_TABS.map((category) => {
+              const count =
+                category === "All"
+                  ? projects.length
+                  : projects.filter((p) => p.category === category).length;
+              const isSelected = activeCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setActiveFilter("all");
+                  }}
+                  aria-pressed={isSelected}
+                  className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold tracking-wide transition sm:px-5 sm:text-sm ${
+                    isSelected
+                      ? "border-[#14532d] bg-[#14532d] text-white shadow-sm"
+                      : "border-black/15 bg-white text-[#28332d] hover:border-[#14532d] hover:text-[#14532d]"
+                  }`}
+                >
+                  {category === "All" ? `All Projects (${count})` : `${category} (${count})`}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Availability Filters */}
+          <div
+            className="mb-5 flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Filter projects by availability"
+          >
             {(
               [
-                ["all", `All Projects (${projects.length})`],
+                ["all", `All Status (${categoryScopedProjects.length})`],
                 [
                   "available",
-                  `Available (${projects.filter((p) => !p.sold).length})`,
+                  `Available (${categoryScopedProjects.filter((p) => !p.sold).length})`,
                 ],
                 [
                   "sold",
-                  `Sold Out (${projects.filter((p) => p.sold).length})`,
+                  `Sold Out (${categoryScopedProjects.filter((p) => p.sold).length})`,
                 ],
               ] as const
             ).map(([filter, label]) => (
@@ -411,14 +631,10 @@ export default function ProjectsClient() {
                 type="button"
                 onClick={() => setActiveFilter(filter)}
                 aria-pressed={activeFilter === filter}
-                className={`rounded-full border px-5 py-2.5 text-sm font-bold transition ${
+                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition sm:text-sm ${
                   activeFilter === filter
-                    ? filter === "available"
-                      ? "border-maroon bg-maroon text-pearl shadow-sm"
-                      : "border-maroon bg-maroon text-pearl shadow-sm"
-                    : filter === "available"
-                      ? "border-maroon/30 bg-pearl text-maroon hover:border-maroon hover:bg-maroon/5"
-                      : "border-gold/40 bg-pearl text-ink hover:border-maroon hover:text-maroon"
+                    ? "border-maroon bg-maroon text-pearl shadow-sm"
+                    : "border-gold/40 bg-pearl text-ink hover:border-maroon hover:text-maroon"
                 }`}
               >
                 {label}
