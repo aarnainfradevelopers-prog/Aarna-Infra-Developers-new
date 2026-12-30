@@ -13,7 +13,19 @@ const projectOptions = [
   "Other",
 ];
 
-export default function ContactForm() {
+type ContactFormProps = {
+  compact?: boolean;
+  source?: string;
+  submitLabel?: string;
+  messagePlaceholder?: string;
+};
+
+export default function ContactForm({
+  compact = false,
+  source = "Website Contact Form",
+  submitLabel = "Send Business Enquiry",
+  messagePlaceholder = "Business Requirements",
+}: ContactFormProps = {}) {
   const formId = useId();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{
@@ -112,7 +124,7 @@ export default function ContactForm() {
         email: trimmedEmail,
         project: formData.project,
         message: trimmedMessage,
-        source: "Website Contact Form",
+        source,
       });
 
       const [emailResult, crmResult] = await Promise.allSettled([
@@ -161,13 +173,14 @@ export default function ContactForm() {
     }
   }
 
-  const inputClasses =
-    "w-full rounded-xl border border-gold/35 bg-pearl px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted focus:border-maroon focus:ring-2 focus:ring-gold/30";
+  const inputClasses = compact
+    ? "w-full rounded-xl border border-gold/35 bg-ivory/70 px-3 py-2 text-xs text-ink outline-none transition placeholder:text-muted focus:border-maroon focus:ring-2 focus:ring-gold/30"
+    : "w-full rounded-xl border border-gold/35 bg-pearl px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted focus:border-maroon focus:ring-2 focus:ring-gold/30";
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit} className="space-y-2.5">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <form onSubmit={handleSubmit} className={compact ? "space-y-2" : "space-y-2.5"}>
+        <div className={compact ? "grid grid-cols-1 gap-2" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}>
           <div>
             <input
               id={`${formId}-name`}
@@ -245,8 +258,8 @@ export default function ContactForm() {
             id={`${formId}-message`}
             name="message"
             rows={2}
-            placeholder="Business Requirements"
-            aria-label="Business Requirements"
+            placeholder={messagePlaceholder}
+            aria-label={messagePlaceholder}
             value={formData.message}
             onChange={handleChange}
             className={`${inputClasses} resize-none`}
@@ -271,7 +284,9 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full min-h-[46px] items-center justify-center gap-2 rounded-xl border border-gold/45 bg-maroon px-5 py-3 text-sm font-bold text-pearl shadow-md transition hover:bg-maroon-dark disabled:cursor-not-allowed disabled:opacity-60"
+          className={`flex w-full items-center justify-center gap-2 rounded-xl border border-gold/45 bg-maroon px-5 font-bold text-pearl shadow-md transition hover:bg-maroon-dark disabled:cursor-not-allowed disabled:opacity-60 ${
+            compact ? "min-h-[40px] py-2.5 text-xs" : "min-h-[46px] py-3 text-sm"
+          }`}
         >
           {loading ? (
             <>
@@ -280,7 +295,7 @@ export default function ContactForm() {
             </>
           ) : (
             <>
-              Send Business Enquiry
+              {submitLabel}
               <svg
                 className="h-4 w-4 text-gold-light"
                 fill="none"

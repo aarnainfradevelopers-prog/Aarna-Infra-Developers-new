@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Send, X } from "lucide-react";
+import ContactForm from "../contact/ContactForm";
 
 function GeminiSparkIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
@@ -34,7 +35,13 @@ interface ChatMessage {
   role: "assistant" | "user";
   text: string;
   cta?: { label: string; href: string };
+  showContactForm?: boolean;
 }
+
+const isSiteVisitIntent = (text: string) =>
+  /\b(book|schedule|arrange|request)\b.*\b(site\s*visit|visit|appointment)\b|\bbook a visit\b|\bsite visit form\b/i.test(
+    text
+  );
 
 const QUICK_PROMPTS = [
   "Golden Terra details & approvals",
@@ -90,6 +97,20 @@ export default function FloatingContact() {
       { id: `u-${stamp}`, role: "user", text: trimmed },
     ]);
     setInput("");
+
+    if (isSiteVisitIntent(trimmed)) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${stamp}`,
+          role: "assistant",
+          text: "Please fill out the contact form below to schedule your site visit. Our team will contact you shortly.",
+          showContactForm: true,
+        },
+      ]);
+      return;
+    }
+
     setIsSending(true);
 
     try {
@@ -282,7 +303,7 @@ export default function FloatingContact() {
           id="aarna-ai-assistant"
           role="dialog"
           aria-label="Aarna AI Property Assistant"
-          className="fixed bottom-20 left-3 right-3 z-[95] flex max-h-[75dvh] flex-col overflow-hidden rounded-3xl border border-gold/50 bg-pearl shadow-2xl md:bottom-24 md:left-auto md:right-6 md:w-[390px]"
+          className="fixed bottom-20 left-3 right-3 z-[95] flex max-h-[82dvh] flex-col overflow-hidden rounded-3xl border border-gold/50 bg-pearl shadow-2xl md:bottom-24 md:left-auto md:right-6 md:w-[400px]"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 border-b border-gold/35 bg-olive-dark px-5 py-4 text-pearl">
@@ -348,6 +369,20 @@ export default function FloatingContact() {
                     <span>{msg.cta.label}</span>
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </Link>
+                )}
+
+                {msg.showContactForm && msg.role === "assistant" && (
+                  <div className="mt-2.5 w-full rounded-2xl border border-gold/45 bg-paper p-3.5 shadow-sm">
+                    <p className="mb-2 text-xs font-extrabold text-ink">
+                      Book a Site Visit
+                    </p>
+                    <ContactForm
+                      compact
+                      source="AI Assistant - Book a Site Visit"
+                      submitLabel="Book Site Visit"
+                      messagePlaceholder="Preferred project, date & requirements"
+                    />
+                  </div>
                 )}
               </div>
             ))}

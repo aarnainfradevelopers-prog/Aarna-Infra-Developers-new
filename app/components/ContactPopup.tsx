@@ -3,6 +3,56 @@
 import { useEffect, useRef, useState } from "react";
 import ContactForm from "../contact/ContactForm";
 
+const POPUP_INTERVAL_MS = 20000;
+
+function isUserBusyWithFormOrAssistant(): boolean {
+  if (document.getElementById("aarna-ai-assistant")) {
+    return true;
+  }
+
+  const openDialogs = document.querySelectorAll('[role="dialog"]');
+  for (const dialog of openDialogs) {
+    if (dialog.id !== "contact-popup-dialog") {
+      return true;
+    }
+  }
+
+  const active = document.activeElement;
+  if (
+    active instanceof HTMLElement &&
+    !active.closest("#contact-popup-dialog") &&
+    active.matches("input, textarea, select, [contenteditable='true']")
+  ) {
+    return true;
+  }
+
+  const fields = document.querySelectorAll<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >("form input, form textarea, form select");
+  for (const field of fields) {
+    if (field.closest("#contact-popup-dialog")) continue;
+    if (field instanceof HTMLInputElement) {
+      if (
+        field.type === "hidden" ||
+        field.type === "submit" ||
+        field.type === "button" ||
+        field.tabIndex === -1
+      ) {
+        continue;
+      }
+      if (field.type === "checkbox" || field.type === "radio") {
+        if (field.checked) return true;
+        continue;
+      }
+      if (field.value.trim().length > 0) return true;
+    } else if (field.value.trim().length > 0) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 export default function ContactPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const isOpenRef = useRef(false);
@@ -11,13 +61,41 @@ export default function ContactPopup() {
   useEffect(() => {
     lastClosedAtRef.current = Date.now();
 
+    const markActivity = (event: Event) => {
+      if (isOpenRef.current) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        !target.closest("#contact-popup-dialog") &&
+        (target.closest("#aarna-ai-assistant") ||
+          target.closest("form") ||
+          target.matches("input, textarea, select, [contenteditable='true']"))
+      ) {
+        lastClosedAtRef.current = Date.now();
+      }
+    };
+
+    document.addEventListener("focusin", markActivity, true);
+    document.addEventListener("input", markActivity, true);
+    document.addEventListener("change", markActivity, true);
+
     const interval = window.setInterval(() => {
-      if (!isOpenRef.current && Date.now() - lastClosedAtRef.current >= 15000) {
+      if (isOpenRef.current) return;
+      if (isUserBusyWithFormOrAssistant()) {
+        lastClosedAtRef.current = Date.now();
+        return;
+      }
+      if (Date.now() - lastClosedAtRef.current >= POPUP_INTERVAL_MS) {
         setIsOpen(true);
       }
     }, 1000);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("focusin", markActivity, true);
+      document.removeEventListener("input", markActivity, true);
+      document.removeEventListener("change", markActivity, true);
+    };
   }, []);
 
   const handleClose = () => {
@@ -58,6 +136,7 @@ export default function ContactPopup() {
           }}
         >
           <section
+            id="contact-popup-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-popup-title"
