@@ -422,7 +422,7 @@ export default function Home() {
             <div className="aa-hero-copy">
               <div className="aa-kicker">Real estate in Hyderabad</div>
               <h1>
-                Premium Open Plots, Villas &amp; Homes in Hyderabad
+                Premium Open Plots, Farmlands, Villas &amp; Apartments in Hyderabad
               </h1>
               <p className="mt-2 font-serif text-lg italic text-[#405448]">
                 Find your place. Build your future.

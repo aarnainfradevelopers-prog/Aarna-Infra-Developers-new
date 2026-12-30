@@ -139,6 +139,7 @@ function InPlaceVideoPlayer({
   const playerRef = useRef<YTPlayerInstance | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(true);
+  const [hasPlaybackStarted, setHasPlaybackStarted] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [hasEnded, setHasEnded] = useState(false);
   const [currentTime, setCurrentTime] = useState(video.start);
@@ -149,6 +150,7 @@ function InPlaceVideoPlayer({
     if (!container) return;
 
     let disposed = false;
+    let autoplayCheckTimer: number | undefined;
     container.innerHTML = "";
 
     const iframe = document.createElement("iframe");
@@ -168,6 +170,7 @@ function InPlaceVideoPlayer({
     const params = new URLSearchParams({
       enablejsapi: "1",
       autoplay: "1",
+      mute: "1",
       controls: "0",
       modestbranding: "1",
       rel: "0",
@@ -190,8 +193,29 @@ function InPlaceVideoPlayer({
           onReady: (event) => {
             if (disposed) return;
             setDuration(event.target.getDuration() || 0);
-            setIsMuted(Boolean(event.target.isMuted()));
+            // Attempt unmuted playback first; fall back to muted playback if browser policy blocks audio autoplay
+            try {
+              event.target.unMute();
+            } catch {
+              // Ignore
+            }
             event.target.playVideo();
+
+            autoplayCheckTimer = window.setTimeout(() => {
+              if (disposed) return;
+              try {
+                const st = event.target.getPlayerState();
+                if (st !== 1 && st !== 3) {
+                  event.target.mute();
+                  setIsMuted(true);
+                  event.target.playVideo();
+                } else {
+                  setIsMuted(Boolean(event.target.isMuted()));
+                }
+              } catch {
+                // Ignore
+              }
+            }, 450);
           },
           onStateChange: (event) => {
             if (disposed) return;
@@ -199,11 +223,16 @@ function InPlaceVideoPlayer({
             if (event.data === 0) {
               setIsPlaying(false);
               setHasEnded(true);
-            } else if (event.data === 1 || event.data === 3) {
+            } else if (event.data === 1) {
               setIsPlaying(true);
+              setHasPlaybackStarted(true);
               setHasEnded(false);
+              setIsMuted(Boolean(event.target.isMuted()));
               const d = event.target.getDuration();
               if (d) setDuration(d);
+            } else if (event.data === 3) {
+              setIsPlaying(true);
+              setHasEnded(false);
             } else if (event.data === 2) {
               setIsPlaying(false);
             }
@@ -219,15 +248,18 @@ function InPlaceVideoPlayer({
       try {
         const cur = player.getCurrentTime();
         const dur = player.getDuration();
+        const st = player.getPlayerState();
+        if (st === 1) setHasPlaybackStarted(true);
         if (typeof cur === "number" && !Number.isNaN(cur)) setCurrentTime(cur);
         if (typeof dur === "number" && dur > 0) setDuration(dur);
       } catch {
         // Ignore transient readiness errors while player initializes
       }
-    }, 400);
+    }, 350);
 
     return () => {
       disposed = true;
+      if (autoplayCheckTimer) window.clearTimeout(autoplayCheckTimer);
       window.clearInterval(timer);
       try {
         playerRef.current?.destroy();
@@ -299,6 +331,9 @@ function InPlaceVideoPlayer({
     }
   };
 
+  // Cover YouTube's pre-play, paused, and end-screen "Watch on YouTube" overlays cleanly
+  const showCover = !hasPlaybackStarted || !isPlaying || hasEnded;
+
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#1b221e]">
       {/* Non-interactive sandboxed iframe container: blocks all clicks & redirects to YouTube */}
@@ -306,6 +341,23 @@ function InPlaceVideoPlayer({
         ref={mountRef}
         className="pointer-events-none h-full w-full select-none"
       />
+
+      {/* Branded cover hiding YouTube pre-play, pause, and end-screen overlays */}
+      {showCover && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5]"
+        >
+          <Image
+            src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 280px, 340px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black/45" />
+        </div>
+      )}
 
       {/* Full-surface click shield to play/pause in place without touching YouTube links */}
       <button
@@ -320,7 +372,11 @@ function InPlaceVideoPlayer({
         }
         className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-transparent focus:outline-none"
       >
-        {(hasEnded || !isPlaying) && (
+        {!hasPlaybackStarted && isPlaying ? (
+          <span className="rounded-full bg-black/75 px-3 py-1.5 text-[11px] font-semibold text-white shadow ring-1 ring-white/20">
+            Starting video...
+          </span>
+        ) : showCover ? (
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/75 text-white shadow-lg ring-1 ring-white/25 transition hover:bg-[#751d32]">
             {hasEnded ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5" aria-hidden="true">
@@ -333,7 +389,7 @@ function InPlaceVideoPlayer({
               </svg>
             )}
           </span>
-        )}
+        ) : null}
       </button>
 
       {/* Close button */}
@@ -385,13 +441,20 @@ function InPlaceVideoPlayer({
           type="button"
           onClick={toggleMute}
           aria-label={isMuted ? "Unmute video" : "Mute video"}
-          className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 hover:bg-[#751d32]"
+          className={`flex h-6 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full transition ${
+            isMuted
+              ? "bg-[#751d32] px-2 text-[10px] font-semibold text-white hover:bg-[#5c1627]"
+              : "w-6 bg-white/15 hover:bg-[#751d32]"
+          }`}
         >
           {isMuted ? (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M11 5 6 9H2v6h4l5 4V5Z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="m22 9-6 6m0-6 6 6" />
-            </svg>
+            <>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5 6 9H2v6h4l5 4V5Z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="m22 9-6 6m0-6 6 6" />
+              </svg>
+              <span>Unmute</span>
+            </>
           ) : (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M11 5 6 9H2v6h4l5 4V5Z" />
@@ -406,6 +469,10 @@ function InPlaceVideoPlayer({
 
 export default function VideoStoriesSection() {
   const [playingKey, setPlayingKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    void loadYouTubeIframeApi();
+  }, []);
 
   return (
     <section
