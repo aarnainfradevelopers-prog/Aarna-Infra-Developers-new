@@ -98,9 +98,9 @@
 .aa-text-link{display:inline-flex;gap:16px;align-items:center;color:var(--aarna-olive)!important;font-size:13px;font-weight:800;padding-bottom:4px;border-bottom:1px solid var(--aarna-bronze)}
 .aa-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--aarna-muted)}
 .aa-hero{background:var(--aarna-ivory);padding:12px 0 0}
-.aa-hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(20px,3.5vw,52px);align-items:center}
+.aa-hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(20px,3.5vw,52px);align-items:center}
 .aa-hero-copy{padding:16px 0 22px}
-.aa-hero h1{font-size:clamp(44px,5.1vw,76px);line-height:1.08}
+.aa-hero h1{font-size:clamp(32px,3.4vw,52px);line-height:1.12;text-wrap:balance}
 .aa-hero-copy p{max-width:480px;margin-top:14px;font-size:16px;line-height:1.75}
 .aa-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .aa-hero-visual{position:relative;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
@@ -192,7 +192,7 @@
 }
 @media(max-width:560px){
   .aa-heading{align-items:start;flex-direction:column;gap:16px}
-  .aa-hero h1{font-size:45px}
+  .aa-hero h1{font-size:clamp(28px,7.5vw,36px)}
   .aa-hero-copy p{font-size:15px}
   .aa-projects,.aa-guide-grid{grid-template-columns:1fr}
   .aa-project img{height:235px}
