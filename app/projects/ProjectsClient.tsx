@@ -26,14 +26,6 @@ type ProjectItem = {
   mediaLabel: string;
 };
 
-const CATEGORY_TABS: readonly ("All" | ProjectCategory)[] = [
-  "All",
-  "Open Plots",
-  "Villas & Houses",
-  "Apartments",
-  "Farm Lands",
-];
-
 const CATEGORY_SLUG_MAP: Record<string, "All" | ProjectCategory> = {
   all: "All",
   "open-plots": "Open Plots",
@@ -250,26 +242,27 @@ const projects: ProjectItem[] = [
   {
     name: "Sanjeevani Golden Farm",
     category: "Farm Lands",
-    image: "/img/projects/Golden-Farm.jpg",
-    alt: "Sanjeevani Golden Farm managed farmland at Kallepally, Balanagar near Shadnagar RRR",
+    image: "/img/sanjeevani-golden-farm/site-8.jpg",
+    imageClass: "object-center",
+    alt: "Sanjeevani Golden Farm entrance arch, aerial layout, cottage, and plantation site photos at Kallepally, Balanagar",
     location: "Kallepally, Balanagar · Near Shadnagar RRR & NH-44",
     spec: "14.16 Acres · 242–605 Sq. Yds. (2–5 Guntas)",
     sold: false,
     href: "/projects/Golden-Farm",
-    mediaType: "render",
-    mediaLabel: "Architectural Render",
+    mediaType: "photo",
+    mediaLabel: "Site Photo · Dec 2026",
   },
   {
     name: "Oxy Flora",
     category: "Farm Lands",
-    image: "/img/projects/Oxy-Flora.jpg",
-    alt: "Oxy Flora managed farmland near Pharma City, Nednur, Srisailam Highway",
+    image: "/assets/img/projects/farmlands/Oxy-Flora-3.jpg",
+    alt: "Oxy Flora managed farmland site view near Pharma City, Nednur, Srisailam Highway",
     location: "Near Pharma City, Nednur, Srisailam Highway",
     spec: "8.22 Acres (Phase 1) · 242–605 Sq. Yds.",
     sold: false,
     href: "/projects/Oxy-Flora",
-    mediaType: "render",
-    mediaLabel: "Architectural Render",
+    mediaType: "photo",
+    mediaLabel: "Site Photo · Dec 2026",
   },
 ];
 
@@ -347,34 +340,18 @@ export default function ProjectsClient() {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
     "All"
   );
-  const [activeFilter, setActiveFilter] = useState<
-    "all" | "available" | "sold"
-  >("all");
 
   const handleCategoryFromQuery = useCallback(
     (category: "All" | ProjectCategory) => {
       setActiveCategory(category);
-      setActiveFilter("all");
     },
     []
   );
 
-  const categoryScopedProjects = useMemo(() => {
+  const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return projects;
     return projects.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
-
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "available") {
-      return categoryScopedProjects.filter((project) => !project.sold);
-    }
-
-    if (activeFilter === "sold") {
-      return categoryScopedProjects.filter((project) => project.sold);
-    }
-
-    return categoryScopedProjects;
-  }, [activeFilter, categoryScopedProjects]);
 
   return (
     <div className="overflow-hidden bg-ivory text-ink">
@@ -557,7 +534,7 @@ export default function ProjectsClient() {
         className="scroll-mt-24 px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-5 max-w-3xl text-center sm:mb-4">
+          <div className="mx-auto mb-7 max-w-3xl text-center sm:mb-8">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark sm:text-sm">
               Our Property Portfolio
             </p>
@@ -571,75 +548,6 @@ export default function ProjectsClient() {
               Contact our team to confirm current availability, approvals and
               site visit slots.
             </p>
-          </div>
-
-          {/* Category Filters */}
-          <div
-            className="mb-3 flex flex-wrap justify-center gap-2"
-            role="group"
-            aria-label="Filter projects by property category"
-          >
-            {CATEGORY_TABS.map((category) => {
-              const count =
-                category === "All"
-                  ? projects.length
-                  : projects.filter((p) => p.category === category).length;
-              const isSelected = activeCategory === category;
-
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory(category);
-                    setActiveFilter("all");
-                  }}
-                  aria-pressed={isSelected}
-                  className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold tracking-wide transition sm:px-5 sm:text-sm ${
-                    isSelected
-                      ? "border-[#14532d] bg-[#14532d] text-white shadow-sm"
-                      : "border-black/15 bg-white text-[#28332d] hover:border-[#14532d] hover:text-[#14532d]"
-                  }`}
-                >
-                  {category === "All" ? `All Projects (${count})` : `${category} (${count})`}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Availability Filters */}
-          <div
-            className="mb-5 flex flex-wrap justify-center gap-2"
-            role="group"
-            aria-label="Filter projects by availability"
-          >
-            {(
-              [
-                ["all", `All Status (${categoryScopedProjects.length})`],
-                [
-                  "available",
-                  `Available (${categoryScopedProjects.filter((p) => !p.sold).length})`,
-                ],
-                [
-                  "sold",
-                  `Sold Out (${categoryScopedProjects.filter((p) => p.sold).length})`,
-                ],
-              ] as const
-            ).map(([filter, label]) => (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => setActiveFilter(filter)}
-                aria-pressed={activeFilter === filter}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition sm:text-sm ${
-                  activeFilter === filter
-                    ? "border-maroon bg-maroon text-pearl shadow-sm"
-                    : "border-gold/40 bg-pearl text-ink hover:border-maroon hover:text-maroon"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-3">
@@ -742,13 +650,13 @@ export default function ProjectsClient() {
               <p className="mt-2 text-sm text-muted">
                 Try a different filter.
               </p>
-              <button
-                type="button"
-                onClick={() => setActiveFilter("all")}
-                className="btn-royal-primary mt-4 rounded-full"
+              <Link
+                href="/projects#projects"
+                onClick={() => setActiveCategory("All")}
+                className="btn-royal-primary mt-4 inline-flex rounded-full"
               >
                 Show All Projects
-              </button>
+              </Link>
             </div>
           )}
         </div>

@@ -336,16 +336,37 @@ export default function GoldenFarmPage() {
               src: "/img/sanjeevani-golden-farm/site-1.jpg",
               alt: "Sanjeevani Golden Farm plantation rows, drip lines, and decorative rock artwork",
               caption: "Plantation plots with drip irrigation & rock art",
+              imgClass: "object-center",
             },
             {
               src: "/img/sanjeevani-golden-farm/site-2.jpg",
               alt: "Sanjeevani Golden Farm planted saplings, drip lines, and painted boulder landmark",
               caption: "Sapling blocks & landscaped rock installation",
+              imgClass: "object-center",
             },
             {
               src: "/img/sanjeevani-golden-farm/site-3.jpg",
               alt: "Sanjeevani Golden Farm irrigation water valve setup, plantations, and lion-mouse rock art",
               caption: "Water supply points, compound wall & themed rock art",
+              imgClass: "object-center",
+            },
+            {
+              src: "/img/sanjeevani-golden-farm/site-4.jpg",
+              alt: "Sanjeevani Golden Farm peacock rock artwork beside coconut plantation saplings",
+              caption: "Hand-painted peacock boulder & coconut saplings",
+              imgClass: "object-[center_40%]",
+            },
+            {
+              src: "/img/sanjeevani-golden-farm/site-6.jpg",
+              alt: "Sanjeevani Golden Farm rabbit and butterfly rock artwork along drip-irrigated farmland plots",
+              caption: "Rabbit & butterfly rock art along drip-irrigated plots",
+              imgClass: "object-center",
+            },
+            {
+              src: "/img/sanjeevani-golden-farm/site-7.jpg",
+              alt: "Sanjeevani Golden Farm Rose Garden with blooming rose saplings and decorative perimeter fencing",
+              caption: "Sanjeevani Golden Farm Rose Garden & perimeter fencing",
+              imgClass: "object-center",
             },
           ].map((photo) => (
             <figure
@@ -357,7 +378,7 @@ export default function GoldenFarmPage() {
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  className={`h-full w-full object-cover transition duration-500 hover:scale-105 ${photo.imgClass}`}
                 />
               </div>
               <figcaption className="px-4 py-3 text-xs font-semibold text-[#5D554F]">
@@ -366,6 +387,20 @@ export default function GoldenFarmPage() {
             </figure>
           ))}
         </div>
+
+        <figure className="mt-5 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
+          <div className="w-full overflow-hidden bg-[#f5f1e9]">
+            <img
+              src="/img/sanjeevani-golden-farm/site-5.jpg"
+              alt="Sanjeevani Golden Farm site development collage showing plantations, children's play area, road grading, and harvests"
+              loading="lazy"
+              className="h-auto w-full object-cover"
+            />
+          </div>
+          <figcaption className="px-4 py-3 text-xs font-semibold text-[#5D554F]">
+            Complete site progress: avenue plantations, play area, road grading &amp; farm harvests
+          </figcaption>
+        </figure>
       </section>
 
       {/* PLANTATIONS */}
