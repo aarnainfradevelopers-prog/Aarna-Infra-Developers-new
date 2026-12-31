@@ -58,6 +58,11 @@ const projectPages = [
   { path: "/projects/Myscape-Songs-Of-The-Sun", priority: 0.85, changeFreq: "weekly" as const },
   { path: "/projects/Prestige-Spring-Heights", priority: 0.85, changeFreq: "weekly" as const },
   { path: "/projects/The-Prestige-City", priority: 0.85, changeFreq: "weekly" as const },
+  { path: "/projects/Yuva-Park", priority: 0.75, changeFreq: "monthly" as const },
+  { path: "/projects/Karthikeya-Green-County", priority: 0.75, changeFreq: "monthly" as const },
+  { path: "/projects/Golden-Valley", priority: 0.75, changeFreq: "monthly" as const },
+  { path: "/projects/GNR-Vasavi-Nirvana", priority: 0.75, changeFreq: "monthly" as const },
+  { path: "/projects/Godrej-Madison-Avenue", priority: 0.75, changeFreq: "monthly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

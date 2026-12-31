@@ -65,7 +65,7 @@ const projects: ProjectItem[] = [
     location: "Near NRSC & Shadnagar",
     spec: "20 Acres · 150–500 Sq. Yds.",
     sold: true,
-    href: "",
+    href: "/projects/Yuva-Park",
     mediaType: "render",
     mediaLabel: "Architectural Render",
   },
@@ -90,7 +90,7 @@ const projects: ProjectItem[] = [
     location: "Beside Bangalore Highway, Jadcherla",
     spec: "100 Acres · 150–500 Sq. Yds.",
     sold: true,
-    href: "",
+    href: "/projects/Karthikeya-Green-County",
     mediaType: "render",
     mediaLabel: "Architectural Render",
   },
@@ -126,7 +126,7 @@ const projects: ProjectItem[] = [
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
     spec: "7 Acres · 150–500 Sq. Yds.",
     sold: true,
-    href: "",
+    href: "/projects/Golden-Valley",
     mediaType: "render",
     mediaLabel: "Architectural Render",
   },
@@ -223,7 +223,7 @@ const projects: ProjectItem[] = [
     location: "Attapur, Hyderabad",
     spec: "Residential Apartments · Attapur",
     sold: true,
-    href: "",
+    href: "/projects/GNR-Vasavi-Nirvana",
     mediaType: "render",
     mediaLabel: "Architectural Render",
   },
@@ -235,7 +235,7 @@ const projects: ProjectItem[] = [
     location: "Kokapet, Hyderabad",
     spec: "Luxury Apartments · Kokapet",
     sold: true,
-    href: "",
+    href: "/projects/Godrej-Madison-Avenue",
     mediaType: "render",
     mediaLabel: "Architectural Render",
   },
@@ -554,23 +554,17 @@ export default function ProjectsClient() {
           <div className="grid gap-6 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-3">
             {filteredProjects.map((project, index) => {
               const card = (
-                <article
-                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl ${
-                    project.sold ? "cursor-default" : "cursor-pointer"
-                  }`}
-                >
+                <article className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl">
                   <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-ivory-dark">
                     <img
                       src={project.image}
                       alt={`${project.alt} (${project.mediaLabel})`}
                       loading={index === 0 ? "eager" : "lazy"}
-                      className={`h-full w-full object-cover transition duration-700 ${
+                      className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${
                         "imageClass" in project && project.imageClass
                           ? project.imageClass
                           : ""
-                      } ${
-                        project.sold ? "brightness-75" : "group-hover:scale-105"
-                      }`}
+                      } ${project.sold ? "brightness-75" : ""}`}
                     />
 
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
@@ -614,18 +608,16 @@ export default function ProjectsClient() {
                       </p>
                     </div>
 
-                    {!project.sold && (
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#751d32]">
-                        View Project <ArrowIcon />
-                      </span>
-                    )}
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#751d32]">
+                      View Project <ArrowIcon />
+                    </span>
                   </div>
                 </article>
               );
 
               return (
                 <div key={project.name} className="h-full">
-                  {project.href && !project.sold ? (
+                  {project.href ? (
                     <Link
                       href={project.href}
                       aria-label={`View ${project.name} project details`}

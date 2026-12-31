@@ -243,7 +243,10 @@ export default function Footer() {
                 <div>
                   <div className="font-semibold text-ink">Book Consultation</div>
                   <div className="mt-0.5 text-[12.5px] text-muted">
-                    Mon – Sat, 9:00 AM – 9:00 PM IST
+                    Mon – Sat: 9:00 AM – 9:00 PM IST
+                  </div>
+                  <div className="mt-0.5 text-[12.5px] text-muted">
+                    Sunday: 9:00 AM – 6:00 PM IST
                   </div>
                 </div>
               </div>

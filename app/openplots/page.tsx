@@ -60,12 +60,12 @@ export const metadata: Metadata = {
 };
 
 const projects: ReadonlyArray<readonly [string, string, string]> = [
-  ["Yuva Park", "", "Near NRSC & Shadnagar"],
+  ["Yuva Park", "/projects/Yuva-Park", "Near NRSC & Shadnagar"],
   ["Magadha", "/projects/Magadha", "Near Maisigandi Temple, Kadthal"],
-  ["Karthikeya Green County", "", "Beside Bangalore Highway, Jadcherla"],
+  ["Karthikeya Green County", "/projects/Karthikeya-Green-County", "Beside Bangalore Highway, Jadcherla"],
   ["Golden City", "/projects/Golden-City", "Near MRO Office, Sadashivpet"],
   ["Golden Terra", "/projects/Golden-Terra", "Beside Shadnagar Tollgate, near RRR"],
-  ["Golden Valley", "", "Near Microsoft Data Center, Kothur"],
+  ["Golden Valley", "/projects/Golden-Valley", "Near Microsoft Data Center, Kothur"],
   ["Green Meadows", "/projects/Green-Meadows", "Balanagar Town and beside RRR (Shadnagar)"],
   ["Srinivasam", "/projects/srinivasam-open-plots-kadthal", "Near Future City, Srisailam Highway"],
 ];

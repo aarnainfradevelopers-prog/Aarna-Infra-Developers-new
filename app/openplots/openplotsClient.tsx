@@ -11,7 +11,7 @@ const projects = [
     location: "Near NRSC & Shadnagar",
     spec: "20 Acres · 150–500 Sq. Yds.",
     sold: true,
-    href: "",
+    href: "/projects/Yuva-Park",
   },
   {
     name: "Magadha",
@@ -30,7 +30,7 @@ const projects = [
     location: "Beside Bangalore Highway, Jadcherla",
     spec: "100 Acres · 150–500 Sq. Yds.",
     sold: true,
-    href: "",
+    href: "/projects/Karthikeya-Green-County",
   },
   {
     name: "Golden City",
@@ -57,7 +57,7 @@ const projects = [
     location: "Near Microsoft Data Center, P&G, JP Dargah, Kothur",
     spec: "7 Acres · 150–500 Sq. Yds.",
     sold: true,
-    href: "",
+    href: "/projects/Golden-Valley",
   },
   {
     name: "Green Meadows",
@@ -553,25 +553,17 @@ export default function OpenPlotsPage() {
           <div className="grid gap-6 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-3">
             {filteredProjects.map((project, index) => {
               const card = (
-                <article
-                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl ${
-                    project.sold ? "cursor-default" : "cursor-pointer"
-                  }`}
-                >
+                <article className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl">
                   <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-gray-200">
                     <img
                       src={project.image}
                       alt={project.alt}
                       loading={index === 0 ? "eager" : "lazy"}
-                      className={`h-full w-full object-cover transition duration-700 ${
+                      className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${
                         "imageClass" in project && project.imageClass
                           ? project.imageClass
                           : ""
-                      } ${
-                        project.sold
-                          ? "brightness-75"
-                          : "group-hover:scale-105"
-                      }`}
+                      } ${project.sold ? "brightness-75" : ""}`}
                     />
 
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" />
@@ -581,8 +573,8 @@ export default function OpenPlotsPage() {
                     </span>
 
                     {project.sold && (
-                      <span className="absolute right-4 top-4 rounded-full bg-[#780202] px-4 py-2 text-xs font-extrabold tracking-widest text-white shadow-lg">
-                        SOLD
+                      <span className="absolute right-4 top-4 rounded-full bg-maroon px-4 py-1.5 text-xs font-extrabold tracking-widest text-pearl shadow-lg">
+                        SOLD OUT
                       </span>
                     )}
                   </div>
@@ -600,18 +592,16 @@ export default function OpenPlotsPage() {
                       </p>
                     </div>
 
-                    {!project.sold && (
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#751d32]">
-                        View Project ↗
-                      </span>
-                    )}
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#751d32]">
+                      View Project ↗
+                    </span>
                   </div>
                 </article>
               );
 
               return (
                 <div key={project.name} className="h-full">
-                  {project.href && !project.sold ? (
+                  {project.href ? (
                     <Link
                       href={project.href}
                       aria-label={`View ${project.name} project details`}

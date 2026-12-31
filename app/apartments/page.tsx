@@ -126,7 +126,7 @@ const projects = [
     location: "Attapur, Hyderabad",
     image: "/img/projects/GNR-Vasavi.jpg",
     alt: "GNR's Vasavi Nirvana - Luxury Apartments in Attapur Hyderabad",
-    href: "",
+    href: "/projects/GNR-Vasavi-Nirvana",
     status: "Sold Out",
     sold: true,
   },
@@ -144,7 +144,7 @@ const projects = [
     location: "Kokapet, Hyderabad",
     image: "/img/projects/Godrej-Madison-Avenue.jpg",
     alt: "Godrej Madison Avenue - Luxury Apartments in Kokapet Hyderabad",
-    href: "",
+    href: "/projects/Godrej-Madison-Avenue",
     status: "Sold Out",
     sold: true,
   },
@@ -578,8 +578,8 @@ export default function ApartmentsPage() {
                     </span>
 
                     {project.sold && (
-                      <span className="absolute right-4 top-4 rounded-full bg-[#780202] px-4 py-2 text-xs font-extrabold tracking-widest text-white shadow-lg">
-                        SOLD
+                      <span className="absolute right-4 top-4 rounded-full bg-maroon px-4 py-1.5 text-xs font-extrabold tracking-widest text-pearl shadow-lg">
+                        SOLD OUT
                       </span>
                     )}
 
@@ -601,11 +601,9 @@ export default function ApartmentsPage() {
                     >
                       {project.status}
                     </span>
-                    {!project.sold && (
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-[#285641] transition group-hover:bg-maroon group-hover:text-white">
-                        <ArrowIcon />
-                      </span>
-                    )}
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBD8CE] bg-[#EFF3EF] text-[#285641] transition group-hover:bg-maroon group-hover:text-white">
+                      <ArrowIcon />
+                    </span>
                   </div>
                 </>
               );
@@ -615,19 +613,13 @@ export default function ApartmentsPage() {
                   key={project.name}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-[#780202]/30 hover:shadow-xl"
                 >
-                  {project.sold ? (
-                    <div className="flex h-full cursor-default flex-col">
-                      {content}
-                    </div>
-                  ) : (
-                    <Link
-                      href={project.href}
-                      aria-label={`View ${project.name} apartment details`}
-                      className="flex h-full flex-col"
-                    >
-                      {content}
-                    </Link>
-                  )}
+                  <Link
+                    href={project.href}
+                    aria-label={`View ${project.name} apartment details`}
+                    className="flex h-full flex-col"
+                  >
+                    {content}
+                  </Link>
                 </article>
               );
             })}
