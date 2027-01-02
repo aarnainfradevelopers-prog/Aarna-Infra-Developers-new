@@ -60,6 +60,15 @@ const projects = [
     href: "/projects/Golden-Valley",
   },
   {
+    name: "Sanjeevani County",
+    image: "/img/sanjeevani-county/site-1.jpg",
+    alt: "Sanjeevani County HMDA approved open plots in Kothur beside Natco Pharma",
+    location: "Kothur, beside Natco Pharma",
+    spec: "2 Acres · HMDA L.P. No. 52/LO/Plg/HMDA/2008",
+    sold: true,
+    href: "/projects/Sanjeevani-County",
+  },
+  {
     name: "Green Meadows",
     image: "/img/green-meadows/image-1.jpg",
     alt: "Green Meadows open plots in Balanagar and Shadnagar",

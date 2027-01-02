@@ -66,6 +66,7 @@ const projects: ReadonlyArray<readonly [string, string, string]> = [
   ["Golden City", "/projects/Golden-City", "Near MRO Office, Sadashivpet"],
   ["Golden Terra", "/projects/Golden-Terra", "Beside Shadnagar Tollgate, near RRR"],
   ["Golden Valley", "/projects/Golden-Valley", "Near Microsoft Data Center, Kothur"],
+  ["Sanjeevani County", "/projects/Sanjeevani-County", "Kothur, beside Natco Pharma"],
   ["Green Meadows", "/projects/Green-Meadows", "Balanagar Town and beside RRR (Shadnagar)"],
   ["Srinivasam", "/projects/srinivasam-open-plots-kadthal", "Near Future City, Srisailam Highway"],
 ];

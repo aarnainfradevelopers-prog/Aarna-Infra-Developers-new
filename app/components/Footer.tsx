@@ -17,74 +17,9 @@ const companyLinks = [
   { label: "Insights", href: "/blogs" },
 ];
 
-const seoSearchColumns = [
-  {
-    title: "Hyderabad Growth Corridors",
-    links: [
-      { label: "Open Plots for Sale in Shadnagar", href: "/open-plots-in-shadnagar" },
-      { label: "Open Plots for Sale in Kadthal", href: "/open-plots-in-kadthal" },
-      { label: "Open Plots Near Future City Hyderabad", href: "/plots-near-future-city-hyderabad" },
-      { label: "Open Plots for Sale in Sadashivpet", href: "/open-plots-in-sadashivpet" },
-      { label: "Open Plots for Sale in Balanagar", href: "/open-plots-in-balanagar" },
-      { label: "Plots on Bangalore Highway (NH-44)", href: "/plots-on-bangalore-highway" },
-      { label: "Plots on Srisailam Highway (NH-765)", href: "/plots-on-srisailam-highway" },
-      { label: "Plots on Mumbai Highway (NH-65)", href: "/plots-on-mumbai-highway" },
-      { label: "4 BHK Sky Villas in Kokapet", href: "/sky-villas-in-kokapet" },
-      { label: "HMDA Master Plan 2031 Maps Directory", href: "/hmda-master-plan" },
-    ],
-  },
-  {
-    title: "Featured Projects & Properties",
-    links: [
-      { label: "Golden Terra Plots in Shadnagar", href: "/projects/Golden-Terra" },
-      { label: "Magadha Plots in Kadthal", href: "/projects/Magadha" },
-      { label: "Golden City Plots in Sadashivpet", href: "/projects/Golden-City" },
-      { label: "Green Meadows Plots in Balanagar", href: "/projects/Green-Meadows" },
-      { label: "Srinivasam Plots Near Future City", href: "/projects/srinivasam-open-plots-kadthal" },
-      { label: "Fortune Sonthalia Sky Villas Kokapet", href: "/projects/fortune-sonthalia-sky-villas" },
-      { label: "SLN Sundaram Palm Villas Bonguluru", href: "/projects/SLN-Sundaram-Palm-Villas" },
-      { label: "Golden Farm Managed Farmland Balanagar", href: "/projects/Golden-Farm" },
-      { label: "Oxy Flora Farmlands Srisailam Highway", href: "/projects/Oxy-Flora" },
-      { label: "Myscape Songs Of The Sun Financial District", href: "/projects/Myscape-Songs-Of-The-Sun" },
-      { label: "Prestige Spring Heights Budvel", href: "/projects/Prestige-Spring-Heights" },
-      { label: "The Prestige City Rajendra Nagar", href: "/projects/The-Prestige-City" },
-    ],
-  },
-  {
-    title: "Buyer Guidelines & Checklists",
-    links: [
-      { label: "Documents to Check Before Buying a Plot", href: "/blogs/documents-to-check-before-buying-a-plot" },
-      { label: "First-Time Plot Buyer Checklist", href: "/blogs/first-time-plot-buyers-checklist" },
-      { label: "HMDA Layout Approval Guide", href: "/blogs/hmda-guide-for-plot-buyers" },
-      { label: "DTCP & RERA Plot Buyer Guide", href: "/blogs/dtcp-rera-guide-for-plot-buyers" },
-      { label: "How to Verify Registration Details", href: "/blogs/how-to-verify-telangana-rera-registration" },
-      { label: "Plot Loan & Home Loan Eligibility Guide", href: "/blogs/plot-loan-home-loan-guide-hyderabad" },
-      { label: "How to Evaluate a Property Location", href: "/blogs/how-to-evaluate-property-location" },
-      { label: "Property Site Visit Planning Guide", href: "/blogs/how-to-plan-property-site-visit" },
-      { label: "NRI Property Buying Guide in Hyderabad", href: "/blogs/nri-property-buying-guide-hyderabad" },
-    ],
-  },
-  {
-    title: "Market Insights & Platform",
-    links: [
-      { label: "Shadnagar vs Kadthal vs Sadashivpet", href: "/blogs/shadnagar-vs-kadthal-vs-sadashivpet-comparison" },
-      { label: "Shadnagar Real Estate Outlook 2027", href: "/blogs/shadnagar-real-estate-outlook-2027" },
-      { label: "Bharat Future City Location Guide", href: "/blogs/bharat-future-city-hyderabad" },
-      { label: "Plots in Shadnagar Buying Guide", href: "/blogs/plots-in-shadnagar-buying-guide" },
-      { label: "Open Plots Long-Term Investment Guide", href: "/blogs/open-plots-investment-guide" },
-      { label: "Villas vs Apartments in Hyderabad", href: "/blogs/villas-vs-apartments-hyderabad" },
-      { label: "Real Estate Advisory & NRI Services", href: "/services" },
-      { label: "Channel Partner Program", href: "/channel-partner" },
-      { label: "Careers at Aarna Infra Developers", href: "/career" },
-      { label: "All Real Estate Insights & Guides", href: "/blogs" },
-      { label: "Book a Guided Site Visit", href: "/contact" },
-    ],
-  },
-];
-
 const propertyCategoryColumns = [
   {
-    title: "Open Plots & Approved Layouts",
+    title: "Open Plots & Approvals",
     links: [
       { label: "HMDA Plots for Sale", href: "/openplots" },
       { label: "HMDA Plots for Sale in Hyderabad", href: "/openplots#projects" },
@@ -93,23 +28,32 @@ const propertyCategoryColumns = [
       { label: "Government Approved Plots for Sale", href: "/hmda-master-plan" },
       { label: "GHMC Plots for Sale", href: "/projects#projects" },
       { label: "Residential Plots for Sale", href: "/open-plots-in-shadnagar" },
-      { label: "Plots for Sale Near Regional Ring Road", href: "/plots-on-bangalore-highway" },
+      { label: "Plots Near Regional Ring Road", href: "/plots-on-bangalore-highway" },
       { label: "Plots for Sale Near RRR", href: "/open-plots-in-balanagar" },
     ],
   },
   {
-    title: "Villas & Villa Plots",
+    title: "Villas & Regions",
     links: [
       { label: "Villa for Sale", href: "/villas-houses" },
       { label: "Villa for Sale in Hyderabad", href: "/villas-houses#villa-projects" },
       { label: "Villa Plots for Sale", href: "/open-plots-in-sadashivpet" },
+      { label: "Villas in Bonguluru · ORR Exit", href: "/projects/SLN-Sundaram-Palm-Villas" },
+      { label: "Sky Villas in Kokapet", href: "/sky-villas-in-kokapet" },
+      { label: "Villas in Tellapur & Mokila", href: "/villas-houses#villa-locations" },
+      { label: "Shamshabad Airport Villa Region", href: "/plots-on-bangalore-highway" },
     ],
   },
   {
-    title: "Farm Lands & Agriculture",
+    title: "Farm Lands & Regions",
     links: [
       { label: "Farmland for Sale", href: "/farmlands" },
       { label: "Agriculture Land for Sale", href: "/farmlands#farm-projects" },
+      { label: "Balanagar & Kallepally Farmlands", href: "/projects/Golden-Farm" },
+      { label: "Nednur & Pharma City Farmlands", href: "/projects/Oxy-Flora" },
+      { label: "Srisailam Highway Region", href: "/plots-on-srisailam-highway" },
+      { label: "Bangalore Highway (NH-44) Region", href: "/plots-on-bangalore-highway" },
+      { label: "Shadnagar & RRR Farmland Belt", href: "/farmlands#farm-locations" },
     ],
   },
   {
@@ -129,10 +73,23 @@ const propertyCategoryColumns = [
     links: [
       { label: "Commercial Property for Sale", href: "/projects" },
       { label: "Commercial Land for Sale", href: "/projects/Golden-Terra" },
-      { label: "Commercial Land for Sale in Hyderabad", href: "/services" },
+      { label: "Commercial Land in Hyderabad", href: "/openplots" },
       { label: "Commercial Building for Sale", href: "/contact" },
     ],
   },
+];
+
+const corridorLinks = [
+  { label: "Shadnagar", href: "/open-plots-in-shadnagar" },
+  { label: "Kadthal", href: "/open-plots-in-kadthal" },
+  { label: "Future City", href: "/plots-near-future-city-hyderabad" },
+  { label: "Sadashivpet", href: "/open-plots-in-sadashivpet" },
+  { label: "Balanagar", href: "/open-plots-in-balanagar" },
+  { label: "Kokapet", href: "/sky-villas-in-kokapet" },
+  { label: "NH-44 Bangalore Hwy", href: "/plots-on-bangalore-highway" },
+  { label: "NH-765 Srisailam Hwy", href: "/plots-on-srisailam-highway" },
+  { label: "NH-65 Mumbai Hwy", href: "/plots-on-mumbai-highway" },
+  { label: "HMDA Master Plan 2031", href: "/hmda-master-plan" },
 ];
 
 export default function Footer() {
@@ -316,16 +273,28 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Popular SEO Searches */}
+        {/* Properties by Category & Regions */}
         <div
-          className="mt-4 border-t border-line pt-4"
+          className="mt-6 rounded-2xl border border-line bg-paper p-5 sm:p-6"
           role="region"
-          aria-label="Popular real estate searches across Hyderabad"
+          aria-label="Properties for sale by category in Hyderabad"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {seoSearchColumns.map((col) => (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-bronze">
+              Curated Portfolio · Hyderabad &amp; Growth Corridors
+            </span>
+            <Link
+              href="/projects"
+              className="text-[12px] font-bold text-olive transition-colors hover:text-maroon"
+            >
+              View All Projects ↗
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-[1.18fr_1.1fr_1.15fr_1fr_1fr] lg:gap-5">
+            {propertyCategoryColumns.map((col) => (
               <div key={col.title}>
-                <h3 className="font-sans text-[15px] font-bold text-[#14532d] pb-2.5 mb-3 border-b border-[#bbf7d0]">
+                <h3 className="font-sans text-[13.5px] font-bold tracking-tight text-[#14532d] pb-2 mb-2.5 border-b border-bronze/35">
                   {col.title}
                 </h3>
                 <nav aria-label={col.title}>
@@ -334,7 +303,7 @@ export default function Footer() {
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="text-[13.5px] leading-relaxed text-ink/80 hover:text-[#14532d] transition-colors"
+                          className="text-[13px] leading-snug text-ink/80 hover:text-maroon transition-colors"
                         >
                           {item.label}
                         </Link>
@@ -345,35 +314,19 @@ export default function Footer() {
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Properties by Category */}
-        <div
-          className="mt-5 border-t border-line pt-4"
-          role="region"
-          aria-label="Properties for sale by category in Hyderabad"
-        >
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-            {propertyCategoryColumns.map((col) => (
-              <div key={col.title}>
-                <h3 className="font-sans text-[15px] font-bold text-[#14532d] pb-2.5 mb-3 border-b border-[#bbf7d0]">
-                  {col.title}
-                </h3>
-                <nav aria-label={col.title}>
-                  <ul className="space-y-1.5">
-                    {col.links.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          className="text-[13.5px] leading-relaxed text-ink/80 hover:text-[#14532d] transition-colors"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-line pt-4">
+            <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.14em] text-olive">
+              Corridors:
+            </span>
+            {corridorLinks.map((corridor) => (
+              <Link
+                key={corridor.label}
+                href={corridor.href}
+                className="rounded-full border border-line bg-ivory px-3 py-1 text-[11.5px] font-semibold text-ink/85 transition-colors hover:border-olive hover:bg-sage/60 hover:text-olive-dark"
+              >
+                {corridor.label}
+              </Link>
             ))}
           </div>
         </div>

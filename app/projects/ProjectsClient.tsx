@@ -131,6 +131,18 @@ const projects: ProjectItem[] = [
     mediaLabel: "Architectural Render",
   },
   {
+    name: "Sanjeevani County",
+    category: "Open Plots",
+    image: "/img/sanjeevani-county/site-1.jpg",
+    alt: "Sanjeevani County HMDA approved open plots in Kothur beside Natco Pharma",
+    location: "Kothur, beside Natco Pharma",
+    spec: "2 Acres · HMDA L.P. No. 52/LO/Plg/HMDA/2008",
+    sold: true,
+    href: "/projects/Sanjeevani-County",
+    mediaType: "photo",
+    mediaLabel: "Site Photo",
+  },
+  {
     name: "Green Meadows",
     category: "Open Plots",
     image: "/img/green-meadows/image-1.jpg",

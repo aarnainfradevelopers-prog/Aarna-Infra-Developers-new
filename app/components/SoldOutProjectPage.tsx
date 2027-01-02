@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { Layers } from "lucide-react";
+import { Camera, Layers } from "lucide-react";
 import { ProjectJsonLd, CorridorRelatedLinks } from "./ProjectStructuredData";
+
+export type SoldOutProjectGalleryItem = {
+  src: string;
+  alt: string;
+  label: string;
+  fit?: "cover" | "contain";
+};
 
 export type SoldOutProjectConfig = {
   slug: string;
@@ -14,10 +21,14 @@ export type SoldOutProjectConfig = {
   spec: string;
   image: string;
   alt: string;
+  mediaType?: "photo" | "render";
+  mediaLabel?: string;
   description: string;
   stats: readonly [string, string][];
   summary: readonly [string, string][];
   overview: string[];
+  highlights?: readonly string[];
+  gallery?: readonly SoldOutProjectGalleryItem[];
   corridorLinks: { label: string; href: string }[];
 };
 
@@ -130,14 +141,18 @@ export default function SoldOutProjectPage({
             <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl">
               <img
                 src={project.image}
-                alt={`${project.alt} (Architectural Render)`}
+                alt={`${project.alt} (${project.mediaLabel ?? "Architectural Render"})`}
                 fetchPriority="high"
                 className="h-[300px] w-full object-cover transition duration-700 hover:scale-105 sm:h-[430px] lg:h-[500px]"
               />
 
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#292321]/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-                <Layers aria-hidden="true" className="h-3.5 w-3.5 text-[#E6C98A]" />
-                Architectural Render
+                {project.mediaType === "photo" ? (
+                  <Camera aria-hidden="true" className="h-3.5 w-3.5 text-emerald-300" />
+                ) : (
+                  <Layers aria-hidden="true" className="h-3.5 w-3.5 text-[#E6C98A]" />
+                )}
+                {project.mediaLabel ?? "Architectural Render"}
               </span>
 
               <span className="absolute right-4 top-4 rounded-full bg-maroon px-4 py-1.5 text-xs font-extrabold tracking-widest text-pearl shadow-lg">
@@ -246,8 +261,62 @@ export default function SoldOutProjectPage({
               </li>
             ))}
           </ul>
+
+          {project.highlights && project.highlights.length > 0 && (
+            <div className="mt-6 rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8E6E3B]">
+                Layout Highlights &amp; Amenities
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {project.highlights.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-[#CBD8CE] bg-[#EFF3EF] px-3 py-1 text-xs font-semibold text-[#285641]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-8 sm:px-8 lg:px-12">
+          <div className="mb-5">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
+              Brochure, Layout &amp; Site Photos
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#292321] sm:text-3xl">
+              {project.name} Project Visuals
+            </h2>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {project.gallery.map((item) => (
+              <figure
+                key={item.src}
+                className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#f7f4ec]">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className={`h-full w-full transition duration-500 hover:scale-105 ${
+                      item.fit === "contain" ? "object-contain p-1.5" : "object-cover"
+                    }`}
+                  />
+                </div>
+                <figcaption className="border-t border-black/10 px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#5D554F]">
+                  {item.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       <CorridorRelatedLinks links={project.corridorLinks} />
     </main>

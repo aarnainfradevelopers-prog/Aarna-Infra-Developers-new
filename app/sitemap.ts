@@ -61,6 +61,7 @@ const projectPages = [
   { path: "/projects/Yuva-Park", priority: 0.75, changeFreq: "monthly" as const },
   { path: "/projects/Karthikeya-Green-County", priority: 0.75, changeFreq: "monthly" as const },
   { path: "/projects/Golden-Valley", priority: 0.75, changeFreq: "monthly" as const },
+  { path: "/projects/Sanjeevani-County", priority: 0.75, changeFreq: "monthly" as const },
   { path: "/projects/GNR-Vasavi-Nirvana", priority: 0.75, changeFreq: "monthly" as const },
   { path: "/projects/Godrej-Madison-Avenue", priority: 0.75, changeFreq: "monthly" as const },
 ];

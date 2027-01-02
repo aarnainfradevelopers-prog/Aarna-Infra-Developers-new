@@ -141,24 +141,32 @@ const locations = [
     type: "SLN Sundaram Palm Villas",
     description:
       "Located near Padmavathi Nagar, offering villa options in a growing residential corridor close to Hyderabad.",
+    href: "/projects/SLN-Sundaram-Palm-Villas",
+    cta: "Explore Bonguluru Villas",
   },
   {
     name: "Tellapur",
     type: "Luxury Villas",
     description:
       "A premium residential corridor close to Gachibowli and the Financial District with villa and villa-plot options.",
+    href: "/sky-villas-in-kokapet",
+    cta: "Explore West Hyderabad Corridor",
   },
   {
     name: "Mokila",
     type: "Gated Communities",
     description:
       "A well-known gated community and villa corridor with proximity to the Financial District and ORR.",
+    href: "/projects/fortune-sonthalia-sky-villas",
+    cta: "Explore Financial District Homes",
   },
   {
     name: "Shamshabad",
     type: "Airport Corridor",
     description:
       "A strategic residential corridor near Rajiv Gandhi International Airport with villa and plot options.",
+    href: "/plots-on-bangalore-highway",
+    cta: "About Airport Corridor Region",
   },
 ];
 
@@ -580,7 +588,10 @@ export default function VillasHousesPage() {
       </section>
 
       {/* LOCATIONS */}
-      <section className="px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8">
+      <section
+        id="villa-locations"
+        className="scroll-mt-24 px-5 pb-5 sm:px-8 sm:pb-7 lg:px-12 lg:pb-8"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-5">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#8E6E3B]">
@@ -599,22 +610,29 @@ export default function VillasHousesPage() {
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {locations.map((loc) => (
-              <article
+              <Link
                 key={loc.name}
-                className="group rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl"
+                href={loc.href}
+                className="group flex flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#780202]/30 hover:shadow-xl"
               >
-                <span className="inline-block rounded-full bg-[#F4ECDD] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#780202]">
-                  {loc.type}
+                <div>
+                  <span className="inline-block rounded-full bg-[#F4ECDD] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#780202]">
+                    {loc.type}
+                  </span>
+
+                  <h3 className="mt-4 text-xl font-extrabold text-[#292321]">
+                    {loc.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#5D554F]">
+                    {loc.description}
+                  </p>
+                </div>
+
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#780202] transition-colors group-hover:text-[#5c6860]">
+                  {loc.cta} ↗
                 </span>
-
-                <h3 className="mt-4 text-xl font-extrabold text-[#292321]">
-                  {loc.name}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-[#5D554F]">
-                  {loc.description}
-                </p>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
