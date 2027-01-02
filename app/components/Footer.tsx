@@ -82,6 +82,59 @@ const seoSearchColumns = [
   },
 ];
 
+const propertyCategoryColumns = [
+  {
+    title: "Open Plots & Approved Layouts",
+    links: [
+      { label: "HMDA Plots for Sale", href: "/openplots" },
+      { label: "HMDA Plots for Sale in Hyderabad", href: "/openplots#projects" },
+      { label: "RERA Approved Plots for Sale", href: "/projects?category=open-plots#projects" },
+      { label: "DTCP Approved Plots for Sale", href: "/open-plots-in-kadthal" },
+      { label: "Government Approved Plots for Sale", href: "/hmda-master-plan" },
+      { label: "GHMC Plots for Sale", href: "/projects#projects" },
+      { label: "Residential Plots for Sale", href: "/open-plots-in-shadnagar" },
+      { label: "Plots for Sale Near Regional Ring Road", href: "/plots-on-bangalore-highway" },
+      { label: "Plots for Sale Near RRR", href: "/open-plots-in-balanagar" },
+    ],
+  },
+  {
+    title: "Villas & Villa Plots",
+    links: [
+      { label: "Villa for Sale", href: "/villas-houses" },
+      { label: "Villa for Sale in Hyderabad", href: "/villas-houses#villa-projects" },
+      { label: "Villa Plots for Sale", href: "/open-plots-in-sadashivpet" },
+    ],
+  },
+  {
+    title: "Farm Lands & Agriculture",
+    links: [
+      { label: "Farmland for Sale", href: "/farmlands" },
+      { label: "Agriculture Land for Sale", href: "/farmlands#farm-projects" },
+    ],
+  },
+  {
+    title: "Apartments & Flats",
+    links: [
+      { label: "Apartment for Sale", href: "/apartments" },
+      { label: "Apartment for Sale in Hyderabad", href: "/apartments#apartment-projects" },
+      { label: "Flat for Sale", href: "/projects?category=apartments#projects" },
+      { label: "Flat for Sale in Hyderabad", href: "/projects/Prestige-Spring-Heights" },
+      { label: "Flat for Sale Near ORR", href: "/projects/The-Prestige-City" },
+      { label: "Apartment for Sale in Kokapet", href: "/sky-villas-in-kokapet" },
+      { label: "Flat for Sale in Kokapet", href: "/projects/Myscape-Songs-Of-The-Sun" },
+    ],
+  },
+  {
+    title: "Commercial Properties",
+    links: [
+      { label: "Commercial Property for Sale", href: "/projects" },
+      { label: "Commercial Land for Sale", href: "/projects/Golden-Terra" },
+      { label: "Commercial Land for Sale in Hyderabad", href: "/services" },
+      { label: "Commercial Building for Sale", href: "/contact" },
+    ],
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-ivory py-6">
@@ -271,6 +324,37 @@ export default function Footer() {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {seoSearchColumns.map((col) => (
+              <div key={col.title}>
+                <h3 className="font-sans text-[15px] font-bold text-[#14532d] pb-2.5 mb-3 border-b border-[#bbf7d0]">
+                  {col.title}
+                </h3>
+                <nav aria-label={col.title}>
+                  <ul className="space-y-1.5">
+                    {col.links.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          className="text-[13.5px] leading-relaxed text-ink/80 hover:text-[#14532d] transition-colors"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Properties by Category */}
+        <div
+          className="mt-5 border-t border-line pt-4"
+          role="region"
+          aria-label="Properties for sale by category in Hyderabad"
+        >
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {propertyCategoryColumns.map((col) => (
               <div key={col.title}>
                 <h3 className="font-sans text-[15px] font-bold text-[#14532d] pb-2.5 mb-3 border-b border-[#bbf7d0]">
                   {col.title}
